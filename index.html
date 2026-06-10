@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>センセイのたまご｜先生レベルアップ育成手帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EC; --card:#FFFFFF; --card-2:#FFFCF4;
+  --ink:#222838; --ink-soft:#5E667C; --ink-faint:#9098AC;
+  --line:#ECE4D3; --line-2:#E2D8C2;
+  --indigo:#2F3B66; --indigo-2:#46589C;
+  --sprout:#4C9A63; --sprout-d:#3C7E50;
+  --ember:#EC9A3F; --ember-d:#D6822A;
+  --rose:#CF6178;
+  --scr-1:#FCF8EC; --scr-2:#EFE7D2; --dot:rgba(150,138,104,.10);
+  --shadow:0 1px 0 rgba(0,0,0,.03), 0 12px 28px -14px rgba(40,48,70,.30);
+  --shadow-sm:0 1px 0 rgba(0,0,0,.03), 0 6px 16px -10px rgba(40,48,70,.25);
+  --r:18px; --r-sm:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+  color:var(--ink); background:var(--paper);
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);
+  background-size:22px 22px;
+  -webkit-font-smoothing:antialiased; line-height:1.6;
+  padding-bottom:40px;
+}
+.wrap{max-width:600px;margin:0 auto;padding:14px 14px 0}
+.mono{font-family:"DotGothic16",monospace;letter-spacing:.02em}
+.maru{font-family:"Zen Maru Gothic",sans-serif}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
+a{color:var(--indigo-2)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 12px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand .logo{width:30px;height:30px;border-radius:9px;background:var(--indigo);display:grid;place-items:center;color:#fff;font-size:16px;box-shadow:var(--shadow-sm)}
+.brand b{font-size:15.5px;font-weight:700;letter-spacing:.01em}
+.brand small{display:block;font-size:10.5px;color:var(--ink-faint);font-weight:500;letter-spacing:.06em}
+.icon-btn{width:38px;height:38px;border-radius:11px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;box-shadow:var(--shadow-sm);transition:transform .12s}
+.icon-btn:active{transform:scale(.93)}
+
+/* ---------- device ---------- */
+.device{
+  background:linear-gradient(160deg,#3a477a,#28335a);
+  border-radius:26px;padding:16px 16px 14px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.device:before{content:"";position:absolute;inset:0;border-radius:26px;border:1px solid rgba(255,255,255,.10);pointer-events:none}
+.screen{
+  background:linear-gradient(180deg,var(--scr-1),var(--scr-2));
+  border-radius:16px;padding:12px;position:relative;overflow:hidden;
+  border:1px solid rgba(0,0,0,.10);
+  box-shadow:inset 0 2px 8px rgba(60,50,20,.10);
+  min-height:188px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.screen:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(120,108,78,.10) 1px,transparent 1px);background-size:7px 7px;pointer-events:none;opacity:.6}
+.daybadge{position:absolute;top:9px;right:11px;font-size:11px;color:#7c724f;font-weight:400}
+.mood-tag{position:absolute;top:9px;left:11px;font-size:11px;color:#8a7d54;background:rgba(255,255,255,.5);border-radius:20px;padding:2px 9px}
+.creature-stage{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;color:#9a8c60}
+.creature{filter:drop-shadow(0 6px 5px rgba(80,60,20,.18));animation:bob 3.2s ease-in-out infinite;z-index:1}
+.creature.happy{animation:hop .6s ease-in-out 2, bob 3.2s ease-in-out infinite .9s}
+.creature svg{display:block;width:128px;height:128px;image-rendering:pixelated}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}70%{transform:translateY(0)}}
+
+.readout{display:flex;align-items:center;gap:10px;margin-top:12px;color:#eef0f7}
+.lv{font-size:13px;font-weight:400;white-space:nowrap}
+.lv b{font-size:21px}
+.xpbar{flex:1;height:13px;border-radius:8px;background:rgba(255,255,255,.16);overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.12)}
+.xpbar i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#ffce6b,var(--ember));border-radius:8px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.xpnum{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:#3a2e10;font-family:"DotGothic16";text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.streak{font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:3px}
+.streak b{font-size:18px}
+
+/* ---------- tabs as device buttons ---------- */
+.tabs{display:flex;gap:9px;margin-top:13px}
+.tab{flex:1;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 4px 8px;text-align:center;box-shadow:var(--shadow-sm);transition:transform .1s, background .15s;position:relative}
+.tab:active{transform:translateY(1px)}
+.tab .t-ico{font-size:17px;line-height:1}
+.tab .t-lab{font-size:11.5px;color:var(--ink-soft);margin-top:3px;font-weight:500}
+.tab.on{background:var(--indigo);border-color:var(--indigo)}
+.tab.on .t-lab{color:#fff;font-weight:700}
+.tab.on .t-ico{filter:none}
+
+/* ---------- generic card / sections ---------- */
+.view{margin-top:16px;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:15px;margin-bottom:14px}
+.eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.pdca-chip{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;font-family:"DotGothic16";flex:none}
+.eyebrow h2{margin:0;font-size:15px;font-weight:700}
+.eyebrow .sub{font-size:11.5px;color:var(--ink-faint);margin-left:auto;font-weight:500}
+
+/* mission cards */
+.m{display:flex;gap:11px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px;background:var(--card-2);transition:border-color .15s, background .15s}
+.m.done{background:#F3F8F1;border-color:#CBE6CC}
+.check{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--line-2);background:#fff;display:grid;place-items:center;font-size:16px;color:transparent;transition:all .15s;margin-top:1px}
+.m.done .check{background:var(--sprout);border-color:var(--sprout);color:#fff}
+.check:active{transform:scale(.9)}
+.m-body{flex:1;min-width:0}
+.m-top{display:flex;align-items:center;gap:7px;margin-bottom:3px;flex-wrap:wrap}
+.cat-chip{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;color:#fff;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.stars{font-size:11px;letter-spacing:1px}
+.m-text{font-size:14.5px;font-weight:500;line-height:1.45}
+.m.done .m-text{color:var(--ink-soft)}
+.m-why{font-size:11.5px;color:var(--ink-faint);margin-top:5px;display:none;line-height:1.5;border-top:1px dashed var(--line-2);padding-top:5px}
+.m-why.show{display:block}
+.m-acts{display:flex;gap:6px;margin-top:7px}
+.mini{font-size:11.5px;color:var(--ink-soft);background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 9px;transition:background .12s}
+.mini:active{background:var(--paper)}
+
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.btn{border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;transition:transform .1s, filter .15s;box-shadow:var(--shadow-sm)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink-soft);font-weight:500}
+.btn.primary{background:var(--indigo);color:#fff;width:100%;padding:14px;font-size:15.5px}
+.btn.primary.go{background:linear-gradient(120deg,var(--sprout),var(--sprout-d))}
+.btn.warn{background:linear-gradient(120deg,var(--ember),var(--ember-d));color:#fff}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btn-row{margin-top:6px}
+
+.field{margin-top:11px}
+.field label{display:block;font-size:12px;color:var(--ink-soft);font-weight:700;margin-bottom:5px}
+.field input,.field textarea{width:100%;border:1px solid var(--line-2);border-radius:11px;padding:10px 12px;background:var(--card-2);resize:vertical;line-height:1.55}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--indigo-2);background:#fff}
+.field .hint{font-size:11px;color:var(--ink-faint);margin-top:4px}
+
+.progress-line{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-soft);margin:2px 2px 12px;font-weight:500}
+.dots{display:flex;gap:5px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+.dots i.on{background:var(--sprout)}
+
+.note{font-size:12px;color:var(--ink-faint);text-align:center;line-height:1.6;margin:14px 6px 4px}
+
+/* rating */
+.rating{display:flex;gap:6px;margin-top:6px}
+.rating button{font-size:24px;filter:grayscale(1) opacity(.4);transition:filter .12s, transform .12s}
+.rating button.on{filter:none}
+.rating button:active{transform:scale(1.15)}
+
+/* done / celebrate */
+.celebrate{text-align:center;padding:6px 4px 2px;position:relative}
+.celebrate .big{font-size:17px;font-weight:900;margin:4px 0 2px}
+.celebrate .gain{font-family:"DotGothic16";font-size:30px;color:var(--ember-d)}
+.lvup{display:inline-block;margin-top:6px;background:linear-gradient(120deg,var(--ember),var(--ember-d));color:#fff;font-weight:700;font-size:13px;padding:5px 14px;border-radius:20px}
+.evo{margin-top:10px;background:#F3F8F1;border:1px solid #CBE6CC;border-radius:14px;padding:12px;font-size:13.5px;color:var(--sprout-d);font-weight:700}
+.breakdown{font-size:12px;color:var(--ink-soft);margin-top:10px;display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--card-2);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.breakdown span{display:flex;justify-content:space-between}
+.quote{background:linear-gradient(160deg,#fff,#FBF7EA);border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:12px;padding:13px 15px;margin-top:12px}
+.quote p{margin:0;font-size:14px;font-weight:500;line-height:1.6}
+.quote cite{display:block;font-size:11px;color:var(--ink-faint);margin-top:7px;font-style:normal}
+
+.confetti{position:absolute;top:0;left:0;right:0;height:1px;pointer-events:none;z-index:5}
+.confetti i{position:absolute;font-size:13px;animation:fall 1.5s ease-in forwards}
+@keyframes fall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(180px) rotate(220deg);opacity:0}}
+
+/* records: calendar heatmap */
+.cal{display:flex;gap:3px;justify-content:center;margin-top:4px;overflow-x:auto;padding-bottom:4px}
+.cal-col{display:flex;flex-direction:column;gap:3px}
+.cal-cell{width:13px;height:13px;border-radius:3px;background:#EFE9DB}
+.cal-cell.t1{background:#CDE6C9}.cal-cell.t2{background:#86C690}.cal-cell.t3{background:var(--sprout)}
+.legend{display:flex;align-items:center;gap:6px;justify-content:center;font-size:10.5px;color:var(--ink-faint);margin-top:8px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.streakrow{display:flex;gap:10px;margin-bottom:14px}
+.stat-box{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;box-shadow:var(--shadow-sm)}
+.stat-box .n{font-family:"DotGothic16";font-size:26px;color:var(--indigo)}
+.stat-box .l{font-size:11px;color:var(--ink-soft);margin-top:2px}
+
+.log-item{border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:9px;background:var(--card-2)}
+.log-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.log-date{font-family:"DotGothic16";font-size:13px;color:var(--ink-soft)}
+.log-meta{font-size:11.5px;color:var(--ink-faint);display:flex;gap:8px;align-items:center}
+.log-kpt{margin-top:8px;font-size:12.5px;display:flex;flex-direction:column;gap:4px}
+.log-kpt b{color:var(--ink-soft);font-weight:700}
+.log-k{display:flex;gap:7px}.log-k .tag{flex:none;width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;font-family:"DotGothic16"}
+.empty{text-align:center;color:var(--ink-faint);font-size:13px;padding:24px 10px;line-height:1.7}
+
+/* growth: radar + badges */
+.radar-wrap{display:grid;place-items:center;margin:2px 0 6px}
+.catlist{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.catrow{display:flex;align-items:center;gap:9px}
+.catrow .ci{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;color:#fff;flex:none}
+.catrow .cn{font-size:13px;font-weight:500;flex:none;width:96px}
+.catrow .cb{flex:1;height:9px;border-radius:6px;background:var(--line);overflow:hidden}
+.catrow .cb i{display:block;height:100%;border-radius:6px;transition:width .8s}
+.catrow .cv{font-family:"DotGothic16";font-size:12px;color:var(--ink-soft);width:34px;text-align:right}
+
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px;margin-top:4px}
+.badge{border:1px solid var(--line);border-radius:13px;padding:11px 8px;text-align:center;background:var(--card-2);opacity:.45;filter:grayscale(.7)}
+.badge.got{opacity:1;filter:none;background:linear-gradient(160deg,#fff,#FBF6E8);border-color:var(--line-2)}
+.badge .bi{font-size:24px}
+.badge .bn{font-size:11px;font-weight:700;margin-top:4px;line-height:1.3}
+.badge .bd{font-size:9.5px;color:var(--ink-faint);margin-top:2px;line-height:1.3}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(28,30,42,.45);backdrop-filter:blur(2px);z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{background:var(--paper);width:100%;max-width:600px;border-radius:22px 22px 0 0;max-height:84vh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px)}to{transform:none}}
+.sheet h3{margin:2px 0 4px;font-size:16px;font-weight:700}
+.sheet .desc{font-size:12.5px;color:var(--ink-soft);margin-bottom:12px}
+.sheet-close{position:sticky;top:0;float:right;font-size:14px;color:var(--ink-soft);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 12px}
+.pick{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;transition:border-color .12s, background .12s}
+.pick:active{background:var(--paper)}
+.pick.cur{border-color:var(--indigo-2);background:#F3F5FC}
+.pick .ptext{font-size:13.5px;font-weight:500;line-height:1.4}
+.cat-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cat-filter button{font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink-soft)}
+.cat-filter button.on{color:#fff}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:10px 18px;border-radius:30px;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);z-index:60;opacity:0;transition:all .3s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* setup */
+.setup{min-height:60vh;display:flex;flex-direction:column;justify-content:center}
+.setup .hero{text-align:center;margin-bottom:6px}
+.setup .hero .egg{display:inline-block;animation:bob 3s ease-in-out infinite}
+.setup h1{font-size:21px;font-weight:900;margin:8px 0 2px;line-height:1.4}
+.setup .lead{font-size:13.5px;color:var(--ink-soft);text-align:center;line-height:1.7;margin-bottom:6px}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.choice{border:1px solid var(--line-2);border-radius:12px;padding:11px;text-align:center;background:#fff;font-size:13.5px;font-weight:500}
+.choice.on{border-color:var(--indigo);background:#F3F5FC;color:var(--indigo);font-weight:700}
+
+/* weekly review */
+.week-grid{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.week-row{background:var(--card-2);border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+.week-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.week-num{font-family:"DotGothic16";font-size:11px;color:var(--ink-faint);flex:none}
+.week-bar{flex:1;height:7px;border-radius:5px;background:var(--line);overflow:hidden}
+.week-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--sprout),var(--sprout-d));transition:width .6s}
+.week-xp{font-family:"DotGothic16";font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.week-cats{display:flex;gap:4px;flex-wrap:wrap}
+.wcat{font-size:10px;padding:2px 7px;border-radius:10px;color:#fff;font-weight:700}
+.week-note-area{margin-top:9px}
+.week-note-area textarea{width:100%;border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;font-size:13px;background:#fff;resize:none;line-height:1.5}
+.week-note-area textarea:focus{outline:none;border-color:var(--indigo-2)}
+.week-note-label{font-size:11px;color:var(--ink-soft);font-weight:700;margin-bottom:4px}
+.week-save-btn{margin-top:6px;font-size:12px;font-weight:700;color:var(--indigo-2);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 12px}
+
+/* mission zukan */
+.zukan-summary{display:flex;gap:8px;align-items:center;margin-bottom:12px;padding:12px;background:linear-gradient(120deg,#F3F8F1,#EBF4E8);border:1px solid #CBE6CC;border-radius:14px}
+.zukan-pct{font-family:"DotGothic16";font-size:30px;color:var(--sprout-d);line-height:1}
+.zukan-sub{font-size:12px;color:var(--sprout-d);font-weight:700;margin-top:2px}
+.zukan-progress{flex:1}
+.zukan-pbar{height:10px;border-radius:6px;background:rgba(76,154,99,.2);overflow:hidden;margin-bottom:5px}
+.zukan-pbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--sprout),var(--sprout-d));transition:width .8s}
+.zukan-txt{font-size:11.5px;color:var(--sprout-d)}
+.zukan-cat{margin-bottom:12px}
+.zukan-cat-head{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.zukan-cat-head .lbl{font-size:13px;font-weight:700}
+.zukan-cat-head .pct{font-family:"DotGothic16";font-size:12px;color:var(--ink-faint)}
+.zukan-items{display:flex;flex-direction:column;gap:5px}
+.zuki{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--card-2);transition:background .15s}
+.zuki.cleared{background:#F3F8F1;border-color:#CBE6CC}
+.zuki .zi{flex:none;font-size:15px;line-height:1;margin-top:1px}
+.zuki .zt{font-size:13px;font-weight:500;line-height:1.4;flex:1}
+.zuki.cleared .zt{color:var(--sprout-d)}
+.zuki .zs{font-size:10.5px;letter-spacing:1px;flex:none}
+.zuki.cleared .zs{color:var(--sprout)}
+
+/* yaraka (failure) records */
+.yaraka-list{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.yaraka-item{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.yaraka-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.yaraka-date{font-family:"DotGothic16";font-size:12px;color:var(--ink-faint)}
+.yaraka-xp{font-family:"DotGothic16";font-size:12px;color:var(--ember-d)}
+.yaraka-what{font-size:13px;font-weight:500;line-height:1.4;margin-bottom:5px}
+.yaraka-next{font-size:12.5px;color:var(--ink-soft);border-left:3px solid var(--ember);padding-left:8px;line-height:1.5}
+
+/* AI prompt copy */
+.ai-prompt-btn{width:100%;margin-bottom:10px;padding:11px 14px;border-radius:13px;background:linear-gradient(120deg,#1a1a2e,#16213e);color:#a8c8ff;font-size:13.5px;font-weight:700;border:1px solid rgba(168,200,255,.25);display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 16px -6px rgba(30,40,80,.4);transition:filter .15s,transform .1s}
+.ai-prompt-btn:active{transform:translateY(1px);filter:brightness(1.15)}
+.ai-prompt-btn .ai-ico{font-size:18px}
+.ai-prompt-btn.copied{background:linear-gradient(120deg,#0d3320,#1a4d30);color:#7be3a8;border-color:rgba(123,227,168,.3)}
+
+/* seasonal mission badge */
+.seasonal-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#7B4A1C;background:linear-gradient(120deg,#FFF4E0,#FFE5B8);border:1px solid #F5C77A;border-radius:20px;padding:3px 10px;margin-bottom:8px}
+
+@media (max-width:380px){
+  .creature svg{width:112px;height:112px}
+  .stat-box .n{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important;transition-duration:.08s !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="modal-root"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   センセイのたまご — 先生レベルアップ育成手帳
+   PDCA × たまごっち / single-file / GitHub Pages ready
+   参考資料：埼玉県教育委員会『教師となって第一歩』(令和8年度)
+   ============================================================ */
+
+/* ---- safe storage (localStorage with in-memory fallback for previews) ---- */
+const _mem = {};
+const store = {
+  get(k){ try{ return localStorage.getItem(k);}catch(e){ return (k in _mem)?_mem[k]:null; } },
+  set(k,v){ try{ localStorage.setItem(k,v);}catch(e){ _mem[k]=v; } },
+  del(k){ try{ localStorage.removeItem(k);}catch(e){ delete _mem[k]; } }
+};
+const KEY = "sensei_egg_v1";
+
+/* ---------------------- categories ---------------------- */
+const CATS = {
+  jugyo:  {label:"授業力",     sub:"学習指導",   icon:"📖", color:"#3A6EA5"},
+  seito:  {label:"児童生徒理解", sub:"生徒指導",   icon:"🌱", color:"#4C9A63"},
+  gakkyu: {label:"学級経営",   sub:"集団づくり", icon:"🏫", color:"#E0902F"},
+  ningen: {label:"人間力",     sub:"自己研鑽",   icon:"✨", color:"#9163AE"},
+  team:   {label:"チーム連携", sub:"保護者・同僚",icon:"🤝", color:"#2E9E96"},
+  anzen:  {label:"安全・倫理", sub:"危機管理",   icon:"🛡️", color:"#CF6178"}
+};
+const ORDER = ["jugyo","seito","gakkyu","ningen","team","anzen"];
+const XP = {1:10, 2:18, 3:28};
+
+/* ---------------------- mission bank ---------------------- */
+/* 資料『教師となって第一歩』の各章をもとにした、毎日できる小さなミッション */
+const MISSIONS = [
+  // 授業力
+  {id:"j1",cat:"jugyo",lv:1,t:"授業の冒頭で本時の「めあて」を板書し、子どもに声に出して読ませる",why:"「導入→展開→まとめ」の見通しが、主体的な学びの土台になる。"},
+  {id:"j2",cat:"jugyo",lv:1,t:"1時間を「導入・展開・まとめ」の3部構成で板書計画してから授業に臨む"},
+  {id:"j3",cat:"jugyo",lv:2,t:"発問を1つ選び、子どもの反応を3パターン予測してから授業に入る",why:"反応を予測しておくと、どんな発言にも応答でき授業が深まる。"},
+  {id:"j4",cat:"jugyo",lv:2,t:"つまずきそうな場面を1つ予想し、乗り越えさせる具体的な手立てを準備する"},
+  {id:"j5",cat:"jugyo",lv:1,t:"板書を写真に撮り、退勤前に「構造的だったか」を1点だけ振り返る"},
+  {id:"j6",cat:"jugyo",lv:2,t:"1人1台端末を1場面で活用し、考えの共有か個別支援に使う",why:"ICTは目的ではなく、子どもの理解や変化に気付くための手段。"},
+  {id:"j7",cat:"jugyo",lv:1,t:"中心活動が「分かる/できる/使える」のどれを狙うか意識して指導する"},
+  {id:"j8",cat:"jugyo",lv:2,t:"挙手の少ない子を1人観察し、「分かっているのに挙げない」のか理由を探る",why:"理由は様々。原因を探り主体的に参加できる働きかけを工夫する。"},
+  {id:"j9",cat:"jugyo",lv:3,t:"明日の授業1単位時間分、指導書・指導要領に当たって教材研究をする"},
+  {id:"j10",cat:"jugyo",lv:1,t:"授業中、子どもの良い発言を1つ価値づけ、学級全体に広げる"},
+  {id:"j11",cat:"jugyo",lv:2,t:"ペアかグループの対話を1場面設け、考えが広がる問いを投げる"},
+  {id:"j12",cat:"jugyo",lv:1,t:"「むずかしいことをやさしく」—1つの説明をかみ砕けないか工夫してみる",why:"井上ひさし氏の言葉。やさしくても浅くならない深い授業を。"},
+
+  // 児童生徒理解・生徒指導
+  {id:"s1",cat:"seito",lv:1,t:"今日、3人以上の子の良い行動を見つけ、その場で具体的にほめる"},
+  {id:"s2",cat:"seito",lv:1,t:"朝、一人一人と目を合わせて名前を呼んで挨拶する",why:"呼名は「あなたの存在を認めています」という意思表示。"},
+  {id:"s3",cat:"seito",lv:2,t:"まだ関わりの薄い子を1人選び、休み時間に短い雑談をする"},
+  {id:"s4",cat:"seito",lv:1,t:"気になる子の様子を1行メモに残す（変化に気付くために）"},
+  {id:"s5",cat:"seito",lv:2,t:"1人の子の能力・性格・友人関係・生活環境のどれか1つを新しく把握する"},
+  {id:"s6",cat:"seito",lv:1,t:"「叱る」前に一呼吸おき、その行動の背景や理由を考える"},
+  {id:"s7",cat:"seito",lv:2,t:"困っていそうな子に「どうしたの?」と声をかけ、まず話を聴く"},
+  {id:"s8",cat:"seito",lv:1,t:"座席表を見ずに全員の名前を言えるかセルフチェックする"},
+  {id:"s9",cat:"seito",lv:1,t:"一日の終わりに、今日あまり話せなかった子はいないか思い返す"},
+  {id:"s10",cat:"seito",lv:3,t:"気になる事案を1件、抱え込まずに学年主任か管理職に相談・報告する",why:"一人で抱えない。チームで子どもを支える第一歩。"},
+  {id:"s11",cat:"seito",lv:2,t:"叱る指導の後に、必ずフォローの一言かフォローの場面をつくる"},
+
+  // 学級経営
+  {id:"g1",cat:"gakkyu",lv:1,t:"朝の会か帰りの会で、今日の良かったことを1つ全体に共有する"},
+  {id:"g2",cat:"gakkyu",lv:1,t:"教室の整理整頓・掲示を1か所だけ整える"},
+  {id:"g3",cat:"gakkyu",lv:2,t:"学級目標に立ち返り、今日の活動と1つ結びつけて語る"},
+  {id:"g4",cat:"gakkyu",lv:1,t:"当番・係活動の働きを1つ見つけて感謝を伝える"},
+  {id:"g5",cat:"gakkyu",lv:2,t:"帰りの会の運営を1つ工夫し、だらだら終わらないようにする"},
+  {id:"g6",cat:"gakkyu",lv:1,t:"机・椅子の状態を整え、学習に向かいやすい環境をつくる"},
+  {id:"g7",cat:"gakkyu",lv:2,t:"学級のルールを1つ取り上げ、なぜ必要かを子どもと確認する"},
+  {id:"g8",cat:"gakkyu",lv:1,t:"明日の予定を黒板かデジタルで子どもに見通しとして示す"},
+  {id:"g9",cat:"gakkyu",lv:3,t:"1週間の学級の様子を振り返り、来週の重点を1つ決める"},
+  {id:"g10",cat:"gakkyu",lv:1,t:"教室で笑顔をつくる場面を1つ意識的に演出する"},
+
+  // 人間力・自己研鑽
+  {id:"n1",cat:"ningen",lv:1,t:"退勤前に、今日の自分の言葉遣い・マナーを1点振り返る"},
+  {id:"n2",cat:"ningen",lv:2,t:"先輩・同僚の指導や授業を意識して見て、盗める技を1つメモする",why:"先輩に学ぶ。良い実践を見て、自分の引き出しを増やす。"},
+  {id:"n3",cat:"ningen",lv:1,t:"職員室で「ありがとう」を1回以上、具体的に伝える"},
+  {id:"n4",cat:"ningen",lv:2,t:"教育書・記事・実践事例を10分読み、明日試すことを1つ決める",why:"インプットとアウトプットを同時に。学びを行動に変える。"},
+  {id:"n5",cat:"ningen",lv:1,t:"今日の自分の良かった対応を1つ、自分で認める"},
+  {id:"n6",cat:"ningen",lv:2,t:"分からないこと・自信がないことを1つ、素直に誰かに質問する"},
+  {id:"n7",cat:"ningen",lv:1,t:"休憩時間に意識して一息つき、心身を整える",why:"心身共に健康で、たくましい教師への歩みを。"},
+  {id:"n8",cat:"ningen",lv:3,t:"学んだことを1つ、短い文章にしてアウトプットする(メモ/note等)"},
+  {id:"n9",cat:"ningen",lv:1,t:"身だしなみ・時間・約束など、社会人としての基本を1つ意識する"},
+
+  // チーム連携
+  {id:"t1",cat:"team",lv:1,t:"自分の校務分掌の仕事を1つ、締切前に前倒しで進める"},
+  {id:"t2",cat:"team",lv:2,t:"報告・連絡・相談を1件、早めに行う（抱え込まない）"},
+  {id:"t3",cat:"team",lv:1,t:"同僚に学級や子どもの良い情報を1つ共有する"},
+  {id:"t4",cat:"team",lv:2,t:"保護者対応の前に、事実と伝え方を整理してから連絡する",why:"事実を整理し、配慮ある言葉で。信頼の基盤をつくる。"},
+  {id:"t5",cat:"team",lv:1,t:"職員室の共有事項・連絡を確認し、抜け漏れを防ぐ"},
+  {id:"t6",cat:"team",lv:2,t:"子どもの良い様子を1件、連絡帳か電話で保護者に前向きに伝える"},
+  {id:"t7",cat:"team",lv:3,t:"学年の打合せで、自分の気付きや提案を1つ発言する"},
+  {id:"t8",cat:"team",lv:1,t:"行事や授業の準備で、誰かと1つ協力・分担する"},
+
+  // 安全・倫理
+  {id:"a1",cat:"anzen",lv:1,t:"朝の健康観察で、全員の表情・様子を意識して見る"},
+  {id:"a2",cat:"anzen",lv:1,t:"教室・廊下・特別教室の危険箇所を1つ見つけて取り除く"},
+  {id:"a3",cat:"anzen",lv:2,t:"個人情報（名簿・端末・USB等）の管理を1つ点検する"},
+  {id:"a4",cat:"anzen",lv:1,t:"子どもとの距離感・言動が適切か、今日の自分を1点振り返る(SNS含む)"},
+  {id:"a5",cat:"anzen",lv:2,t:"ヒヤリ・ハットを1件思い出し、防止策を1つ考える"},
+  {id:"a6",cat:"anzen",lv:3,t:"避難経路・緊急時の対応・初期対応の流れを1つ確認しておく"},
+  {id:"a7",cat:"anzen",lv:2,t:"感情的にならない工夫を1つ実践する（体罰・ハラスメント防止）"},
+  {id:"a8",cat:"anzen",lv:1,t:"退勤前に戸締り・施錠・PC施錠など安全確認を1つ徹底する"}
+];
+const MByCat = {}; ORDER.forEach(c=> MByCat[c]=MISSIONS.filter(m=>m.cat===c));
+const MById = {}; MISSIONS.forEach(m=> MById[m.id]=m);
+
+/* ---- seasonal / event missions ---- */
+const SEASONAL = [
+  // 4月 学級開き
+  {id:"se01",cat:"gakkyu",lv:2,season:"🌸 学級開き",t:"自己紹介の工夫を1つ考え、子どもが興味をもてる見せ方で伝える",from:"0401",to:"0430"},
+  {id:"se02",cat:"seito", lv:1,season:"🌸 学級開き",t:"座席表に全員の名前を書き、今日中に顔と名前を一致させる",from:"0401",to:"0430"},
+  {id:"se03",cat:"team",  lv:2,season:"🌸 学級開き",t:"学年・学校のルールや行事予定を確認し、1つ保護者に丁寧に伝える",from:"0401",to:"0415"},
+  // 5月 授業参観・家庭訪問
+  {id:"se04",cat:"gakkyu",lv:2,season:"👨‍👩‍👧 授業参観",t:"授業参観を想定し、保護者に見せたい子どもの活動場面を1つ設計する",from:"0501",to:"0531"},
+  {id:"se05",cat:"team",  lv:3,season:"🏠 家庭訪問",t:"家庭訪問前に、気になる児童の情報を整理し「聴くこと・伝えること」をメモする",from:"0501",to:"0531"},
+  // 6月 梅雨・衛生
+  {id:"se06",cat:"anzen", lv:1,season:"🌧 梅雨",t:"教室の換気と水分補給を1度意識して呼びかける（熱中症・感染症予防）",from:"0601",to:"0710"},
+  // 7月 学期末
+  {id:"se07",cat:"jugyo", lv:3,season:"📋 学期末",t:"評価の記録を見返し、指導と評価が対応しているか1単元だけ確認する",from:"0701",to:"0720"},
+  {id:"se08",cat:"gakkyu",lv:2,season:"📋 学期末",t:"1学期の学級経営を振り返り、2学期に変えることを1つ書き出す",from:"0710",to:"0720"},
+  // 8月 研修
+  {id:"se09",cat:"ningen",lv:2,season:"☀ 夏季研修",t:"夏季研修で学んだことを1つ、2学期の実践と結びつけてメモする",from:"0801",to:"0831"},
+  // 9月 運動会
+  {id:"se10",cat:"gakkyu",lv:2,season:"🏃 運動会",t:"運動会の練習中、競技より「チームの関係性」に1度目を向ける",from:"0901",to:"1010"},
+  {id:"se11",cat:"seito", lv:1,season:"🏃 運動会",t:"運動が苦手な子の活躍場面を1つ、意図的につくる",from:"0901",to:"1010"},
+  // 10月 学習発表
+  {id:"se12",cat:"jugyo", lv:2,season:"🎭 学習発表",t:"発表活動で子どもが「伝える喜び」を感じる場面を1つ意識して設計する",from:"1001",to:"1031"},
+  // 11月 個人面談
+  {id:"se13",cat:"seito", lv:3,season:"💬 個人面談",t:"面談前に、その子の「強み」と「心配な点」を1つずつ書き出しておく",from:"1101",to:"1130"},
+  {id:"se14",cat:"team",  lv:2,season:"💬 個人面談",t:"面談で聞いた家庭情報を、必要な部分だけ学年で共有する",from:"1101",to:"1130"},
+  // 12月 2学期末
+  {id:"se15",cat:"jugyo", lv:2,season:"📋 学期末",t:"2学期の単元テストや作品を見返し、指導の改善点を1つ記録する",from:"1201",to:"1224"},
+  {id:"se16",cat:"gakkyu",lv:1,season:"🎄 2学期末",t:"2学期にがんばった子・成長した子を1人、具体的に言葉にして伝える",from:"1215",to:"1224"},
+  // 1月 3学期
+  {id:"se17",cat:"gakkyu",lv:1,season:"⛩ 3学期始め",t:"「今年の目標」を自分でも1つ掲げ、子どもの前で宣言してみる",from:"0107",to:"0120"},
+  // 2月 引き継ぎ
+  {id:"se18",cat:"team",  lv:3,season:"📁 引き継ぎ",t:"気になる子の情報を、来年の担任に引き継ぐための記録を1件まとめる",from:"0201",to:"0228"},
+  // 3月 学年末
+  {id:"se19",cat:"gakkyu",lv:2,season:"🌷 学年末",t:"1年間の子どもたちの成長を振り返り、伝えたい言葉を1つ考えておく",from:"0301",to:"0320"},
+  {id:"se20",cat:"ningen",lv:1,season:"🌷 学年末",t:"今年度の自分の成長を1つ記録し、来年度に活かすことを書き出す",from:"0301",to:"0331"},
+];
+const SById = {}; SEASONAL.forEach(m=> SById[m.id]=m);
+function activeSeasonal(){
+  const today = todayStr().slice(5).replace("-","");
+  return SEASONAL.filter(m=>{ const f=m.from, t=m.to; if(f<=t) return today>=f&&today<=t; return today>=f||today<=t; });
+}
+function getMission(id){ return MById[id] || SById[id]; }
+
+/* ---------------------- quotes ---------------------- */
+const QUOTES = [
+  {t:"むずかしいことをやさしく、やさしいことをふかく、ふかいことをおもしろく。", s:"井上ひさし（本書より）"},
+  {t:"「○○さん」と目を合わせて呼ぶことは、「あなたの存在を認めています」という意思表示。", s:"児童生徒理解"},
+  {t:"インプットとアウトプットを、同時に行う。", s:"新規採用教員に贈る言葉"},
+  {t:"その機を逃さず、応答していきましょう。", s:"新規採用教員に贈る言葉"},
+  {t:"子供たちのよさや可能性を引き出す。", s:"新規採用教員に贈る言葉"},
+  {t:"学校は「学びの共同体」。あなたもその大切な一員です。", s:"教育長挨拶"},
+  {t:"あなたの成長は、子ども一人一人の確かな成長につながる。", s:"センター所長"},
+  {t:"思い通りにいかない時こそ、目の前の子どもの姿に立ち返る。", s:"教育長挨拶"},
+  {t:"向上心・情熱・謙虚な姿勢、そして心身の健康を。", s:"センター所長"},
+  {t:"PDCAを回し続けることが、よい授業への近道。", s:"学習指導の基本"},
+  {t:"技術は目的ではなく、子どもの理解や変化に気付くための手段。", s:"教育DXの考え方"},
+  {t:"たくましく、豊かな教師になりたい。", s:"新規採用教員に贈る言葉"},
+  {t:"むりせず、できる日に、できるぶんだけ。続けることが力になる。", s:"このアプリより"}
+];
+
+/* ---------------------- stages ---------------------- */
+const STAGES = [
+  {name:"たまご",     min:0},
+  {name:"ひよこ先生", min:5},
+  {name:"みならい先生",min:10},
+  {name:"かけだし先生",min:18},
+  {name:"一人前先生", min:30},
+  {name:"名人先生",   min:45}
+];
+function stageIndex(level){ let s=0; for(let i=0;i<STAGES.length;i++){ if(level>=STAGES[i].min) s=i; } return s; }
+
+/* ---------------------- leveling ---------------------- */
+function xpReq(level){ return 40 + level*20; }
+function applyXp(p, gain){
+  let levels = 0;
+  p.totalXp += gain; p.xp += gain;
+  while(p.xp >= xpReq(p.level)){ p.xp -= xpReq(p.level); p.level++; levels++; }
+  return levels;
+}
+
+/* ---------------------- badges ---------------------- */
+const BADGES = [
+  {id:"first", ico:"🌱", n:"はじめの一歩", d:"1日記録した",  ok:s=> s.player.daysDone>=1},
+  {id:"three", ico:"🔥", n:"三日坊主、卒業", d:"3日連続",     ok:s=> s.player.bestStreak>=3},
+  {id:"week",  ico:"📅", n:"一週間皆勤",   d:"7日連続",      ok:s=> s.player.bestStreak>=7},
+  {id:"month", ico:"💪", n:"継続は力なり", d:"30日連続",     ok:s=> s.player.bestStreak>=30},
+  {id:"refl",  ico:"📝", n:"ふりかえり名人", d:"振り返り20回", ok:s=> s.player.reflections>=20},
+  {id:"all6",  ico:"🌈", n:"オールラウンダー", d:"全6分野を経験", ok:s=> ORDER.every(c=> (s.stats[c]||0)>0)},
+  {id:"lv10",  ico:"⭐", n:"Lv.10 到達",  d:"レベル10",     ok:s=> s.player.level>=10},
+  {id:"lv20",  ico:"🌟", n:"Lv.20 到達",  d:"レベル20",     ok:s=> s.player.level>=20},
+  {id:"lv30",  ico:"👑", n:"Lv.30 到達",  d:"レベル30",     ok:s=> s.player.level>=30},
+  {id:"d50",   ico:"🏅", n:"歩み50日",    d:"50日記録",     ok:s=> s.player.daysDone>=50},
+  {id:"d100",  ico:"🎖️", n:"歩み100日",   d:"100日記録",    ok:s=> s.player.daysDone>=100},
+  {id:"clear", ico:"💯", n:"パーフェクト", d:"全部クリアの日10回", ok:s=> s.player.perfectDays>=10}
+];
+
+/* ---------------------- date helpers ---------------------- */
+function ymd(d){ const z=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate()); }
+function todayStr(){ return ymd(new Date()); }
+function shift(str, days){ const d=new Date(str+"T00:00:00"); d.setDate(d.getDate()+days); return ymd(d); }
+function dayIndex(str){ return Math.floor(new Date(str+"T00:00:00").getTime()/86400000); }
+function fmtJP(str){ const d=new Date(str+"T00:00:00"); const w=["日","月","火","水","木","金","土"][d.getDay()]; return (d.getMonth()+1)+"/"+d.getDate()+"("+w+")"; }
+
+/* ---------------------- state ---------------------- */
+let state = null;
+function defaultState(){
+  return {
+    setup:false,
+    player:{ name:"たまちゃん", teacher:"", level:1, xp:0, totalXp:0,
+             streak:0, bestStreak:0, lastDone:"", daysDone:0, perfectDays:0, reflections:0,
+             startDate:todayStr(), schoolType:"小" },
+    stats:{ jugyo:0, seito:0, gakkyu:0, ningen:0, team:0, anzen:0 },
+    today:null,
+    tomorrow:null,
+    history:{},
+    tab:"today",
+    yaraka:[],       // [{date, what, next, xp}]
+    weekNotes:{}     // {"2026-W23": "来週の重点テキスト"}
+  };
+}
+function load(){
+  const raw = store.get(KEY);
+  if(raw){ try{ state = JSON.parse(raw); }catch(e){ state = defaultState(); } }
+  else state = defaultState();
+  if(!state.player) state = defaultState();
+  if(state.tab===undefined) state.tab="today";
+  if(!state.yaraka) state.yaraka=[];
+  if(!state.weekNotes) state.weekNotes={};
+}
+function save(){ store.set(KEY, JSON.stringify(state)); }
+
+/* ---------------------- mission generation ---------------------- */
+function pickCategories(n){
+  // weight toward neglected categories (lower accumulated stat = higher chance)
+  const maxv = Math.max(1, ...ORDER.map(c=> state.stats[c]||0));
+  let pool = ORDER.map(c=>({c, w: (maxv-(state.stats[c]||0)) + maxv*0.35 + 1}));
+  const out=[];
+  for(let k=0;k<n && pool.length;k++){
+    const tot = pool.reduce((a,b)=>a+b.w,0);
+    let r=Math.random()*tot, idx=0;
+    for(let i=0;i<pool.length;i++){ r-=pool[i].w; if(r<=0){ idx=i; break; } }
+    out.push(pool[idx].c); pool.splice(idx,1);
+  }
+  return out;
+}
+function pickMission(cat, avoidIds){
+  const list = MByCat[cat].filter(m=> !avoidIds.includes(m.id));
+  const src = list.length? list : MByCat[cat];
+  return src[Math.floor(Math.random()*src.length)].id;
+}
+function generateMissions(){
+  const cats = pickCategories(3);
+  const avoid = recentMissionIds();
+  const ids=[];
+  cats.forEach(c=> ids.push(pickMission(c, avoid.concat(ids))));
+  // 季節ミッション：30%の確率で1枠を差し替え（直近3日に出ていなければ）
+  const seasonal = activeSeasonal();
+  const recentIds = recentMissionIds();
+  const freshSeasonal = seasonal.filter(m=> !recentIds.includes(m.id));
+  if(freshSeasonal.length && Math.random()<0.30){
+    const sm = freshSeasonal[Math.floor(Math.random()*freshSeasonal.length)];
+    ids[Math.floor(Math.random()*ids.length)] = sm.id;
+  }
+  return ids.map(id=>({id, done:false, note:""}));
+}
+function recentMissionIds(){
+  const days = Object.keys(state.history).sort().slice(-3);
+  const ids=[];
+  days.forEach(d=> (state.history[d].missions||[]).forEach(m=> ids.push(m.id)));
+  return ids;
+}
+
+/* ---------------------- daily rollover ---------------------- */
+function rollover(){
+  const t = todayStr();
+  if(state.today && state.today.date===t) return; // already today
+  let missions;
+  if(state.tomorrow && state.tomorrow.length) missions = state.tomorrow.map(m=>({id:m.id,done:false,note:""}));
+  else missions = generateMissions();
+  state.today = { date:t, phase:"active", missions, intention:"",
+                  kpt:{k:"",p:"",t:""}, rating:0, gained:0 };
+  state.tomorrow = null;
+  save();
+}
+
+/* effective streak (broken if a day was missed) */
+function effStreak(){
+  const ld = state.player.lastDone;
+  if(ld===todayStr() || ld===shift(todayStr(),-1)) return state.player.streak;
+  return 0;
+}
+function isReturning(){
+  const ld = state.player.lastDone;
+  return ld && ld!==todayStr() && ld!==shift(todayStr(),-1);
+}
+
+/* ---------------------- pixel creature renderer ---------------------- */
+const PC = {
+  BODY:"#F5C73D", BODY_D:"#E0AA29", BELLY:"#FBE08C", BEAK:"#EC8C3E", BEAK_D:"#D2762C",
+  EYE:"#2B3040", WHT:"#FFFFFF", CHEEK:"#F4A0A8",
+  EGG:"#F2E7C8", EGG_D:"#E2CE99", CRACK:"#B89A5E", SPOT:"#E2CE99",
+  GLASS:"#2B3040", TIE:"#CF6178", COLLAR:"#FFFFFF", CHALK:"#FFFFFF",
+  CAP:"#2E3A5E", CAPTOP:"#46589C", TASSEL:"#EC9A3F", SPARK:"#FFD25E", FEET:"#EC8C3E"
+};
+function Grid(n){ this.n=n; this.g=Array.from({length:n},()=>Array(n).fill(null)); }
+Grid.prototype.set=function(x,y,c){ x=Math.round(x);y=Math.round(y); if(x>=0&&x<this.n&&y>=0&&y<this.n) this.g[y][x]=c; };
+Grid.prototype.rect=function(x,y,w,h,c){ for(let j=0;j<h;j++)for(let i=0;i<w;i++)this.set(x+i,y+j,c); };
+Grid.prototype.ell=function(cx,cy,rx,ry,c){ for(let y=0;y<this.n;y++)for(let x=0;x<this.n;x++){ const dx=(x+0.5-cx)/rx, dy=(y+0.5-cy)/ry; if(dx*dx+dy*dy<=1) this.set(x,y,c);} };
+Grid.prototype.svg=function(cell){
+  cell=cell||10; let r="";
+  for(let y=0;y<this.n;y++)for(let x=0;x<this.n;x++){ const c=this.g[y][x]; if(c) r+='<rect x="'+(x*cell)+'" y="'+(y*cell)+'" width="'+cell+'" height="'+cell+'" fill="'+c+'"/>'; }
+  const sz=this.n*cell;
+  return '<svg viewBox="0 0 '+sz+' '+sz+'" xmlns="http://www.w3.org/2000/svg">'+r+'</svg>';
+};
+
+function eyesMouth(g, lx, rx, ey, mood, mouthY){
+  // eyes
+  if(mood==="happy"){
+    [lx,rx].forEach(x=>{ g.set(x-1,ey,PC.EYE); g.set(x,ey-1,PC.EYE); g.set(x+1,ey,PC.EYE); });
+  } else if(mood==="sleepy"){
+    [lx,rx].forEach(x=>{ g.set(x-1,ey,PC.EYE); g.set(x,ey,PC.EYE); g.set(x+1,ey,PC.EYE); });
+  } else {
+    [lx,rx].forEach(x=>{ g.set(x,ey,PC.EYE); g.set(x,ey-1,PC.EYE); g.set(x+1,ey-1,PC.WHT); });
+  }
+  // mouth / beak handled separately; small smile for non-beak
+  if(mood==="happy" && mouthY){ g.set(lx+1,mouthY,PC.EYE); g.set(lx+2,mouthY+1,PC.EYE); g.set(lx+3,mouthY,PC.EYE); }
+}
+
+function drawCreature(stage, mood){
+  const g = new Grid(18);
+  if(stage===0){
+    // egg with peeking face
+    g.ell(9,10.2,5.4,6.3,PC.EGG);
+    // shading bottom-right
+    for(let y=0;y<18;y++)for(let x=0;x<18;x++){ if(g.g[y][x]===PC.EGG && x>10 && y>11) g.set(x,y,PC.EGG_D); }
+    // spots
+    g.set(6,12,PC.SPOT); g.set(12,9,PC.SPOT); g.set(7,15,PC.SPOT);
+    // crack
+    const crack=[[5,7],[6,8],[7,7],[8,8],[9,7],[10,8],[11,7],[12,8],[13,7]];
+    crack.forEach(p=>{ if(g.g[p[1]][p[0]]) g.set(p[0],p[1],PC.CRACK); });
+    // eyes + smile
+    eyesMouth(g,7,11,10,mood==="idle"?"idle":mood,12);
+    if(mood!=="happy"){ g.set(8,12,PC.EYE); g.set(9,13,PC.EYE); g.set(10,12,PC.EYE); }
+    if(mood==="sleepy"){ g.set(14,8,PC.EYE); g.set(15,7,PC.EYE);} // little z-ish dot
+    return g;
+  }
+  // ---- chick base (stages 1-5) ----
+  // feet
+  g.rect(6,16,2,1,PC.FEET); g.rect(11,16,2,1,PC.FEET);
+  // body
+  g.ell(9,10.5,5.2,5.4,PC.BODY);
+  // belly
+  g.ell(9,12,3.0,3.2,PC.BELLY);
+  // shading
+  for(let y=0;y<18;y++)for(let x=0;x<18;x++){ if(g.g[y][x]===PC.BODY && x>11) g.set(x,y,PC.BODY_D); }
+  // wings
+  g.set(4,11,PC.BODY_D); g.set(4,12,PC.BODY_D); g.set(3,11,PC.BODY_D);
+  g.set(14,11,PC.BODY_D); g.set(14,12,PC.BODY_D); g.set(15,11,PC.BODY_D);
+  // tuft
+  g.set(9,4,PC.BODY); g.set(8,5,PC.BODY); g.set(10,5,PC.BODY);
+  // cheeks
+  if(mood==="happy"){ g.set(6,11,PC.CHEEK); g.set(12,11,PC.CHEEK); }
+  // eyes
+  eyesMouth(g,7,11,9,mood,null);
+  // beak
+  g.set(9,11,PC.BEAK); g.set(8,11,PC.BEAK); g.set(8,12,PC.BEAK_D);
+
+  // stage accessories
+  if(stage>=2){ // chalk in wing
+    g.rect(2,11,1,3,PC.CHALK); g.set(2,14,PC.BEAK_D);
+  }
+  if(stage>=3){ // round glasses
+    [7,11].forEach(cx=>{ g.set(cx-1,8,PC.GLASS); g.set(cx+1,8,PC.GLASS); g.set(cx-1,9,PC.GLASS); g.set(cx+1,9,PC.GLASS); g.set(cx-1,10,PC.GLASS); g.set(cx+1,10,PC.GLASS); g.set(cx,8,PC.GLASS); });
+    g.set(9,9,PC.GLASS); // bridge
+  }
+  if(stage>=4){ // collar + tie
+    g.set(8,14,PC.COLLAR); g.set(10,14,PC.COLLAR);
+    g.set(9,14,PC.TIE); g.set(9,15,PC.TIE); g.set(9,16,PC.TIE); g.set(8,15,PC.TIE); g.set(10,15,PC.TIE);
+  }
+  if(stage>=5){ // graduation cap + sparkle
+    g.rect(4,4,11,1,PC.CAP); g.rect(7,2,4,2,PC.CAPTOP); g.set(9,3,PC.CAP);
+    g.set(14,5,PC.TASSEL); g.set(14,6,PC.TASSEL); g.set(14,7,PC.TASSEL);
+    g.set(2,7,PC.SPARK); g.set(16,9,PC.SPARK); g.set(3,4,PC.SPARK);
+    // tuft hidden under cap; remove
+    g.set(9,4,null); g.set(8,5,null); g.set(10,5,null);
+    g.rect(4,4,11,1,PC.CAP); g.rect(7,2,4,2,PC.CAPTOP);
+  }
+  return g;
+}
+function creatureSVG(level, mood, cell){
+  return drawCreature(stageIndex(level), mood).svg(cell||7);
+}
+
+/* ---------------------- mood ---------------------- */
+function currentMood(){
+  const td = state.today;
+  if(td && td.phase==="done" && td.gained>0) return "happy";
+  if(td){
+    const done = td.missions.filter(m=>m.done).length;
+    if(done>=td.missions.length && done>0) return "happy";
+    if(done>0) return "ok";
+  }
+  if(isReturning()) return "sleepy";
+  return "idle";
+}
+function moodWord(){
+  const m=currentMood();
+  if(m==="happy") return "ごきげん！";
+  if(m==="ok") return "いいかんじ";
+  if(m==="sleepy") return "ねむそう…";
+  if(isReturning()) return "おかえり！";
+  return "おはよう";
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const app = document.getElementById("app");
+let _flash = null; // transient celebration data
+
+function render(){
+  if(!state.setup){ renderSetup(); return; }
+  rollover();
+  let html = renderHeader();
+  html += '<div class="view">';
+  if(state.tab==="today") html += renderToday();
+  else if(state.tab==="records") html += renderRecords();
+  else if(state.tab==="growth") html += renderGrowth();
+  html += '</div>';
+  app.innerHTML = html;
+  // animate xp bar after paint
+  requestAnimationFrame(()=>{ const b=document.querySelector(".xpbar i"); if(b) b.style.width = b.dataset.w+"%"; });
+  bind();
+}
+
+function renderHeader(){
+  const p=state.player, mood=currentMood();
+  const req=xpReq(p.level), pct=Math.min(100,Math.round(p.xp/req*100));
+  const day = (dayIndex(todayStr()) - dayIndex(p.startDate)) + 1;
+  const es = effStreak();
+  const happyCls = (mood==="happy")?" happy":"";
+  return ''
+  + '<div class="topbar">'
+  +   '<div class="brand"><div class="logo">🥚</div><div><b>センセイのたまご</b><small class="mono">TEACHER LV.UP</small></div></div>'
+  +   '<button class="icon-btn" data-act="settings">⚙️</button>'
+  + '</div>'
+  + '<div class="device">'
+  +   '<div class="screen">'
+  +     '<div class="mood-tag">'+moodWord()+'</div>'
+  +     '<div class="daybadge mono">DAY '+day+'</div>'
+  +     '<div class="creature'+happyCls+'">'+creatureSVG(p.level, mood, 7)+'</div>'
+  +     '<div class="creature-stage maru">'+esc(p.name)+'・'+STAGES[stageIndex(p.level)].name+'</div>'
+  +   '</div>'
+  +   '<div class="readout">'
+  +     '<div class="lv mono">Lv.<b>'+p.level+'</b></div>'
+  +     '<div class="xpbar"><i data-w="'+pct+'"></i><div class="xpnum">'+p.xp+' / '+req+'</div></div>'
+  +     '<div class="streak mono">🔥<b>'+es+'</b></div>'
+  +   '</div>'
+  + '</div>'
+  + '<div class="tabs">'
+  +   tabBtn("today","📋","今日")
+  +   tabBtn("records","📅","きろく")
+  +   tabBtn("growth","🌳","せいちょう")
+  + '</div>';
+}
+function tabBtn(id,ico,lab){
+  return '<button class="tab'+(state.tab===id?" on":"")+'" data-tab="'+id+'"><div class="t-ico">'+ico+'</div><div class="t-lab">'+lab+'</div></button>';
+}
+
+/* ---------- TODAY (PDCA) ---------- */
+function renderToday(){
+  const td=state.today;
+  if(td.phase==="active") return renderActive();
+  if(td.phase==="reflect") return renderReflect();
+  return renderDone();
+}
+
+function missionCard(m, opts){
+  opts=opts||{};
+  const def=getMission(m.id), c=CATS[def.cat];
+  const stars="★".repeat(def.lv)+"☆".repeat(3-def.lv);
+  const isS = !!def.season;
+  let acts='';
+  if(opts.checkable){
+    acts = '<div class="m-acts">'
+         + (def.why? '<button class="mini" data-why="'+m.id+'">なぜ?</button>':'')
+         + '<button class="mini" data-swap="'+opts.idx+'" data-mode="'+(opts.tomorrow?'t':'d')+'">かえる</button>'
+         + '</div>'
+         + (def.why? '<div class="m-why" id="why-'+m.id+'">'+esc(def.why)+'</div>':'');
+  } else if(opts.swapOnly){
+    acts = '<div class="m-acts">'
+         + (def.why? '<button class="mini" data-why="'+m.id+'">なぜ?</button>':'')
+         + '<button class="mini" data-swap="'+opts.idx+'" data-mode="t">かえる</button>'
+         + '</div>'
+         + (def.why? '<div class="m-why" id="why-'+m.id+'">'+esc(def.why)+'</div>':'');
+  }
+  const checkEl = opts.checkable
+    ? '<button class="check" data-toggle="'+opts.idx+'">'+(m.done?'✓':'')+'</button>'
+    : '<div class="check" style="border-style:dashed">'+c.icon+'</div>';
+  const seasonBadge = isS ? '<div class="seasonal-badge">'+esc(def.season)+'</div>' : '';
+  return '<div class="m'+(m.done?' done':'')+'">'
+    + checkEl
+    + '<div class="m-body">'
+    + seasonBadge
+    + '<div class="m-top">'
+    +   '<span class="cat-chip" style="background:'+c.color+'">'+c.icon+' '+c.label+'</span>'
+    +   '<span class="stars" style="color:'+c.color+'">'+stars+'</span>'
+    + '</div><div class="m-text">'+esc(def.t)+'</div>'+acts+'</div></div>';
+}
+
+function renderActive(){
+  const td=state.today;
+  const done=td.missions.filter(m=>m.done).length, tot=td.missions.length;
+  let cards = td.missions.map((m,i)=> missionCard(m,{checkable:true,idx:i})).join('');
+  let dots=''; for(let i=0;i<tot;i++) dots+='<i class="'+(i<done?'on':'')+'"></i>';
+  const ret = isReturning()? '<div class="evo" style="margin:0 0 13px;background:#FBF4E6;border-color:#F0DBB0;color:#9a7320">🌤️ おかえりなさい。あいだが空いても大丈夫。今日できるぶんから、また始めましょう。</div>':'';
+  return ret
+  + '<div class="card">'
+  +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--indigo)">P</span><h2>今日のミッション</h2><span class="sub">Plan / 計画</span></div>'
+  +   cards
+  +   '<div class="controls"><button class="btn ghost" data-act="reroll">🎲 ぜんぶ引き直す</button></div>'
+  +   '<div class="field"><label>今日のひとこと目標（任意）</label>'
+  +     '<input id="intention" value="'+esc(td.intention)+'" placeholder="例：一人一人と目を合わせて挨拶する" maxlength="60"></div>'
+  + '</div>'
+  + '<div class="card">'
+  +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--sprout)">D</span><h2>クリアしたらチェック</h2><span class="sub">Do / 実行</span></div>'
+  +   '<div class="progress-line"><span class="mono">'+done+' / '+tot+'</span><div class="dots">'+dots+'</div><span style="margin-left:auto">今日の達成度</span></div>'
+  +   '<button class="btn primary go" data-act="goReflect">今日をふりかえる →</button>'
+  + '</div>'
+  + '<p class="note">むりせず、できる日に、できるぶんだけ。<br>全部できなくても、1つ進めばちゃんと成長します。</p>';
+}
+
+function renderReflect(){
+  const td=state.today;
+  const done=td.missions.filter(m=>m.done);
+  let recap = td.missions.map(m=>{ const def=getMission(m.id); const c=CATS[def.cat];
+    return '<div class="log-k"><span class="tag" style="background:'+(m.done?'var(--sprout)':'var(--line-2)')+'">'+(m.done?'✓':'–')+'</span><span style="font-size:13px;'+(m.done?'':'color:var(--ink-faint)')+'">'+esc(def.t)+'</span></div>';
+  }).join('');
+  let rating=''; for(let i=1;i<=5;i++) rating+='<button data-rate="'+i+'" class="'+(td.rating>=i?'on':'')+'">⭐</button>';
+  const k=td.kpt;
+  return '<div class="card">'
+  +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--ember)">C</span><h2>今日のふりかえり</h2><span class="sub">Check / 評価</span></div>'
+  +   '<div class="log-kpt" style="margin-top:0">'+recap+'</div>'
+  +   '<div class="field"><label>✅ よくできたこと（Keep）</label><textarea id="k_k" rows="2" placeholder="うまくいったこと・続けたいこと">'+esc(k.k)+'</textarea></div>'
+  +   '<div class="field"><label>🤔 むずかしかったこと（Problem）</label><textarea id="k_p" rows="2" placeholder="困ったこと・もやもや">'+esc(k.p)+'</textarea></div>'
+  +   '<div class="field"><label>🚀 明日ためすこと（Try）</label><textarea id="k_t" rows="2" placeholder="次への小さな一手">'+esc(k.t)+'</textarea></div>'
+  +   '<div class="field"><label>今日の満足度</label><div class="rating">'+rating+'</div></div>'
+  + '</div>'
+  + '<div class="card">'
+  +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--rose)">💦</span><h2>やらかし記録</h2><span class="sub">失敗はXPになる・任意</span></div>'
+  +   '<p style="font-size:12px;color:var(--ink-soft);margin:0 0 10px">失敗や後悔を書いて「次の一手」まで書けたら、ボーナス経験値＋5xp。失敗を学びに変えよう。</p>'
+  +   '<div class="field"><label>💦 やってしまったこと・うまくいかなかったこと</label><textarea id="k_yaraka" rows="2" placeholder="例：叱った後にフォローを忘れた">'+esc(td.yaraka||"")+'</textarea></div>'
+  +   '<div class="field"><label>→ 次にどうするか（これを書くとXPボーナス！）</label><textarea id="k_yaraka_next" rows="2" placeholder="例：翌朝、その子に声をかける">'+esc(td.yarakaNext||"")+'</textarea></div>'
+  + '</div>'
+  + '<button class="ai-prompt-btn" id="ai_copy_btn"><span class="ai-ico">🤖</span>AIに相談するプロンプトをコピー</button>'
+  + '<div class="controls btn-row">'
+  +   '<button class="btn ghost" data-act="backActive">← もどる</button>'
+  +   '<button class="btn warn" style="flex:1" data-act="commit">今日を記録する 🌱</button>'
+  + '</div>'
+  + '<p class="note">振り返りを書くと、ボーナス経験値がもらえます（任意）。</p>';
+}
+
+function renderDone(){
+  const td=state.today, f=_flash;
+  const q = QUOTES[ dayIndex(td.date) % QUOTES.length ];
+  // tomorrow preview
+  let tmrCards='';
+  if(state.tomorrow){
+    tmrCards = state.tomorrow.map((m,i)=> missionCard(m,{swapOnly:true,idx:i})).join('')
+      + '<div class="controls"><button class="btn ghost" data-act="rerollTmr">🎲 引き直す</button></div>';
+  } else {
+    tmrCards = '<button class="btn primary" data-act="setupTmr">明日のミッションを準備する</button>';
+  }
+  let celebrate='';
+  if(f){
+    let conf=''; if(f.gained>0){ for(let i=0;i<14;i++){ const left=Math.random()*100, d=(Math.random()*0.5).toFixed(2), e=["✨","⭐","🌟","🎉","🌱"][i%5]; conf+='<i style="left:'+left+'%;animation-delay:'+d+'s">'+e+'</i>'; } }
+    celebrate = '<div class="card celebrate">'
+      + '<div class="confetti">'+conf+'</div>'
+      + '<div class="big maru">🌟 今日もおつかれさま！</div>'
+      + '<div>獲得経験値 <span class="gain">+'+f.gained+'</span></div>'
+      + (f.levels>0? '<div class="lvup">🎊 レベルアップ！ Lv.'+state.player.level+' になった</div>':'')
+      + (f.evolved? '<div class="evo">✨ 進化した！「'+f.toStage+'」に成長しました</div>':'')
+      + '<div class="breakdown">'+f.lines.map(l=>'<span><span>'+l[0]+'</span><span class="mono">+'+l[1]+'</span></span>').join('')+'</div>'
+      + '</div>';
+  } else {
+    celebrate = '<div class="card celebrate"><div class="big maru">🌙 今日は記録ずみ</div><div style="font-size:13px;color:var(--ink-soft);margin-top:4px">ゆっくり休んで、また明日。</div></div>';
+  }
+  return celebrate
+  + '<div class="quote"><p>「'+esc(q.t)+'」</p><cite>— '+esc(q.s)+'</cite></div>'
+  + '<div class="card" style="margin-top:14px">'
+  +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--indigo-2)">A</span><h2>明日への準備</h2><span class="sub">Act / 改善</span></div>'
+  +   '<p style="font-size:12.5px;color:var(--ink-soft);margin:0 0 11px">明日のミッションを今のうちに決めておけます。ランダムでも、自分で選んでもOK。</p>'
+  +   tmrCards
+  + '</div>';
+}
+
+/* ---------- RECORDS ---------- */
+function renderRecords(){
+  const p=state.player;
+  // heatmap last 12 weeks
+  const weeks=12;
+  const today=new Date(); const todayDow=today.getDay();
+  const start=new Date(today); start.setDate(start.getDate()-todayDow-(weeks-1)*7);
+  let cols='';
+  for(let w=0;w<weeks;w++){
+    let cells='';
+    for(let d=0;d<7;d++){
+      const dt=new Date(start); dt.setDate(start.getDate()+w*7+d);
+      const key=ymd(dt); const h=state.history[key];
+      let cls=''; if(dt>today) cls='style="visibility:hidden"';
+      let tier='';
+      if(h){ const x=h.xp||0; tier = x>=61?'t3':x>=31?'t2':'t1'; }
+      cells+='<div class="cal-cell '+tier+'" '+cls+' title="'+key+(h?' / +'+(h.xp||0)+'xp':'')+'"></div>';
+    }
+    cols+='<div class="cal-col">'+cells+'</div>';
+  }
+  const es=effStreak();
+  // reflection log (latest first)
+  const days=Object.keys(state.history).sort().reverse();
+  let log='';
+  if(days.length===0){ log='<div class="empty">まだ記録がありません。<br>今日のミッションをクリアして、最初の1日を刻もう。</div>'; }
+  else {
+    log = days.slice(0,40).map(key=>{ const h=state.history[key]; const k=h.kpt||{k:"",p:"",t:""};
+      const hasK = k.k||k.p||k.t;
+      let kpt='';
+      if(hasK){
+        kpt='<div class="log-kpt">'
+          + (k.k? '<div class="log-k"><span class="tag" style="background:var(--sprout)">K</span><span>'+esc(k.k)+'</span></div>':'')
+          + (k.p? '<div class="log-k"><span class="tag" style="background:var(--ember)">P</span><span>'+esc(k.p)+'</span></div>':'')
+          + (k.t? '<div class="log-k"><span class="tag" style="background:var(--indigo-2)">T</span><span>'+esc(k.t)+'</span></div>':'')
+          + '</div>';
+      }
+      const stars = h.rating? '⭐'.repeat(h.rating):'';
+      return '<div class="log-item"><div class="log-head"><span class="log-date">'+fmtJP(key)+'</span>'
+        + '<span class="log-meta"><span>'+(h.doneCount||0)+'/'+(h.total||0)+' クリア</span><span class="mono">+'+(h.xp||0)+'xp</span></span></div>'
+        + (h.intention? '<div style="font-size:12px;color:var(--ink-soft);margin-top:6px">🎯 '+esc(h.intention)+'</div>':'')
+        + kpt
+        + (stars? '<div style="font-size:12px;margin-top:6px">'+stars+'</div>':'')
+        + '</div>';
+    }).join('');
+  }
+  return '<div class="streakrow">'
+  +   '<div class="stat-box"><div class="n">'+es+'</div><div class="l">連続記録（日）</div></div>'
+  +   '<div class="stat-box"><div class="n">'+p.bestStreak+'</div><div class="l">最高連続</div></div>'
+  +   '<div class="stat-box"><div class="n">'+p.daysDone+'</div><div class="l">記録した日</div></div>'
+  + '</div>'
+  + '<div class="card">'
+  +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--sprout)">🔥</span><h2>あゆみカレンダー</h2><span class="sub">直近12週間</span></div>'
+  +   '<div class="cal">'+cols+'</div>'
+  +   '<div class="legend">すくない <i class="cal-cell"></i><i class="cal-cell t1"></i><i class="cal-cell t2"></i><i class="cal-cell t3"></i> たくさん</div>'
+  + '</div>'
+  + '<div class="card">'
+  +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--ember)">📝</span><h2>ふりかえりログ</h2><span class="sub">新しい順</span></div>'
+  +   log
+  + '</div>'
+  + renderWeeklyReview()
+  + renderYarakaLog();
+}
+
+function isoWeek(str){
+  const d=new Date(str+"T00:00:00");
+  const day=d.getDay()||7;
+  d.setDate(d.getDate()+4-day);
+  const y=d.getFullYear();
+  const start=new Date(y,0,1);
+  return y+"-W"+Math.ceil(((d-start)/86400000+1)/7);
+}
+function weekStart(wk){ // "2026-W23" → "2026-06-01" (Monday)
+  const [y,w]=wk.split("-W").map(Number);
+  const jan4=new Date(y,0,4);
+  const day=jan4.getDay()||7;
+  const firstMon=new Date(jan4); firstMon.setDate(jan4.getDate()-day+1);
+  const d=new Date(firstMon); d.setDate(firstMon.getDate()+(w-1)*7);
+  return ymd(d);
+}
+function renderWeeklyReview(){
+  // gather data for last 12 weeks in weekly buckets
+  const allDays=Object.keys(state.history).sort();
+  if(!allDays.length) return '';
+  const weekMap={}; // wk -> {days:[], xp:0, cats:{}}
+  allDays.forEach(d=>{
+    const h=state.history[d]; const wk=isoWeek(d);
+    if(!weekMap[wk]) weekMap[wk]={days:[],xp:0,cats:{}};
+    weekMap[wk].days.push(d); weekMap[wk].xp+=h.xp||0;
+    (h.missions||[]).forEach(m=>{ if(m.done){ const cat=(getMission(m.id)||{}).cat; if(cat) weekMap[wk].cats[cat]=(weekMap[wk].cats[cat]||0)+1; }});
+  });
+  const weeks=Object.keys(weekMap).sort().reverse().slice(0,12);
+  if(!weeks.length) return '';
+  const maxXp=Math.max(1,...weeks.map(w=>weekMap[w].xp));
+  let rows=weeks.map(wk=>{
+    const wb=weekMap[wk]; const pct=Math.round(wb.xp/maxXp*100);
+    const ws=weekStart(wk); const we=shift(ws,6);
+    const label=fmtJP(ws)+'〜'+fmtJP(we);
+    const cats=Object.keys(wb.cats).map(c=>'<span class="wcat" style="background:'+CATS[c].color+'">'+CATS[c].icon+'</span>').join('');
+    const note=(state.weekNotes[wk]||"").trim();
+    const isOpen=wk===isoWeek(todayStr());
+    return '<div class="week-row">'
+      + '<div class="week-head">'
+      + '<span class="week-num">'+label+'</span>'
+      + '<div class="week-bar"><i style="width:'+pct+'%"></i></div>'
+      + '<span class="week-xp">+'+wb.xp+'xp</span>'
+      + '</div>'
+      + '<div class="week-cats">'+cats+'</div>'
+      + (isOpen?
+          '<div class="week-note-area" style="margin-top:8px">'
+          + '<div class="week-note-label">来週の重点（Act）</div>'
+          + '<textarea id="wn_'+wk+'" rows="2" placeholder="来週、1つだけ変えるとしたら？">'+esc(note)+'</textarea>'
+          + '<button class="week-save-btn" data-wk="'+wk+'">保存</button>'
+          + '</div>'
+        : (note? '<div style="font-size:12px;color:var(--ink-soft);margin-top:6px;border-left:3px solid var(--indigo-2);padding-left:8px">'+esc(note)+'</div>' : '')
+      )
+      + '</div>';
+  }).join('');
+  return '<div class="card">'
+    + '<div class="eyebrow"><span class="pdca-chip" style="background:var(--indigo-2)">📆</span><h2>週次レビュー</h2><span class="sub">Actを記録</span></div>'
+    + '<p style="font-size:12px;color:var(--ink-soft);margin:0 0 10px">今週の欄に「来週の重点」を1つ書けます（Aのサイクル）。</p>'
+    + '<div class="week-grid">'+rows+'</div>'
+    + '</div>';
+}
+
+function renderYarakaLog(){
+  if(!state.yaraka||!state.yaraka.length) return '';
+  let items=state.yaraka.slice(0,20).map(y=>'<div class="yaraka-item">'
+    + '<div class="yaraka-head"><span class="yaraka-date">'+fmtJP(y.date)+'</span><span class="yaraka-xp">+'+y.xp+'xp</span></div>'
+    + '<div class="yaraka-what">💦 '+esc(y.what)+'</div>'
+    + '<div class="yaraka-next">→ '+esc(y.next)+'</div>'
+    + '</div>').join('');
+  return '<div class="card">'
+    + '<div class="eyebrow"><span class="pdca-chip" style="background:var(--rose)">💦</span><h2>やらかし図鑑</h2><span class="sub">失敗はすべて肥やし</span></div>'
+    + '<p style="font-size:12px;color:var(--ink-soft);margin:0 0 10px">あなたのやらかしと「次の一手」の記録。経験値になっています。</p>'
+    + '<div class="yaraka-list">'+items+'</div>'
+    + '</div>';
+}
+
+/* renderRecords ends above */
+
+/* ---------- GROWTH ---------- */
+function renderGrowth(){
+  const p=state.player;
+  // radar
+  const vals=ORDER.map(c=> state.stats[c]||0);
+  const cap=Math.max(60, ...vals);
+  const radar=radarSVG(vals.map(v=> v/cap));
+  // category bars
+  let bars=ORDER.map(c=>{ const v=state.stats[c]||0, w=Math.round(v/cap*100); const cc=CATS[c];
+    return '<div class="catrow"><div class="ci" style="background:'+cc.color+'">'+cc.icon+'</div>'
+      + '<div class="cn">'+cc.label+'</div>'
+      + '<div class="cb"><i style="width:'+w+'%;background:'+cc.color+'"></i></div>'
+      + '<div class="cv">'+v+'</div></div>';
+  }).join('');
+  // badges
+  let badges=BADGES.map(b=>{ const got=b.ok(state);
+    return '<div class="badge'+(got?' got':'')+'"><div class="bi">'+b.ico+'</div><div class="bn">'+b.n+'</div><div class="bd">'+b.d+'</div></div>';
+  }).join('');
+  const gotN=BADGES.filter(b=>b.ok(state)).length;
+  const stg=STAGES[stageIndex(p.level)];
+  return '<div class="card" style="text-align:center">'
+  +   '<div class="creature" style="display:inline-block">'+creatureSVG(p.level,"happy",8)+'</div>'
+  +   '<div class="maru" style="font-size:18px;font-weight:900;margin-top:4px">'+esc(p.name)+'</div>'
+  +   '<div style="font-size:12.5px;color:var(--ink-soft)">'+stg.name+'　/　Lv.'+p.level+'　/　累計 '+p.totalXp+'xp</div>'
+  + '</div>'
+  + '<div class="card">'
+  +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--indigo)">📊</span><h2>6つの力のバランス</h2></div>'
+  +   '<div class="radar-wrap">'+radar+'</div>'
+  +   '<div class="catlist">'+bars+'</div>'
+  +   '<p style="font-size:11.5px;color:var(--ink-faint);margin:11px 2px 0;line-height:1.6">※ ミッションは、のびしろのある分野が出やすくなっています。1年かけて六角形を大きく育てよう。</p>'
+  + '</div>'
+  + '<div class="card">'
+  +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--ember)">🏅</span><h2>称号</h2><span class="sub">'+gotN+' / '+BADGES.length+'</span></div>'
+  +   '<div class="badges">'+badges+'</div>'
+  + '</div>'
+  + renderZukan();
+}
+function renderZukan(){
+  // 全ミッション＋季節ミッションをクリア済みかどうかで表示
+  const allHistory = Object.values(state.history);
+  const clearedIds = new Set();
+  allHistory.forEach(h=>{ (h.missions||[]).forEach(m=>{ if(m.done) clearedIds.add(m.id); }); });
+  const total = MISSIONS.length + SEASONAL.length;
+  const cleared = [...clearedIds].length;
+  const pct = total>0? Math.round(cleared/total*100):0;
+  let cats = ORDER.map(c=>{
+    const ms = MByCat[c];
+    const cs = ms.filter(m=>clearedIds.has(m.id)).length;
+    const cp = ms.length>0? Math.round(cs/ms.length*100):0;
+    const items = ms.map(m=>{
+      const done=clearedIds.has(m.id);
+      const stars="★".repeat(m.lv)+"☆".repeat(3-m.lv);
+      return '<div class="zuki'+(done?' cleared':'')+'"><span class="zi">'+(done?'✅':'🔲')+'</span><span class="zt">'+esc(m.t)+'</span><span class="zs" style="color:'+CATS[c].color+'">'+stars+'</span></div>';
+    }).join('');
+    const cc=CATS[c];
+    return '<div class="zukan-cat">'
+      + '<div class="zukan-cat-head"><div class="ci" style="background:'+cc.color+';width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;color:#fff;flex:none">'+cc.icon+'</div>'
+      + '<span class="lbl">'+cc.label+'</span><span class="pct mono">'+cs+'/'+ms.length+'</span></div>'
+      + '<div class="zukan-items">'+items+'</div>'
+      + '</div>';
+  }).join('');
+  // 季節ミッション
+  const sItems = SEASONAL.map(m=>{
+    const done=clearedIds.has(m.id); const cc=CATS[m.cat]; const stars="★".repeat(m.lv)+"☆".repeat(3-m.lv);
+    return '<div class="zuki'+(done?' cleared':'')+'"><span class="zi">'+(done?'✅':'🔲')+'</span>'
+      + '<span class="zt"><span style="font-size:10px;color:#9a6010;background:#FFF0CC;border-radius:8px;padding:1px 6px;margin-right:5px">'+esc(m.season)+'</span>'+esc(m.t)+'</span>'
+      + '<span class="zs" style="color:'+cc.color+'">'+stars+'</span></div>';
+  }).join('');
+  const sc=SEASONAL.filter(m=>clearedIds.has(m.id)).length;
+  return '<div class="card">'
+    + '<div class="eyebrow"><span class="pdca-chip" style="background:var(--sprout)">📖</span><h2>ミッション図鑑</h2><span class="sub">'+cleared+' / '+total+'</span></div>'
+    + '<div class="zukan-summary">'
+    +   '<div><div class="zukan-pct">'+pct+'%</div><div class="zukan-sub">達成率</div></div>'
+    +   '<div class="zukan-progress"><div class="zukan-pbar"><i style="width:'+pct+'%"></i></div><div class="zukan-txt">'+cleared+' / '+total+' ミッション経験ずみ</div></div>'
+    + '</div>'
+    + cats
+    + '<div class="zukan-cat">'
+    + '<div class="zukan-cat-head"><div class="ci" style="background:#E09A30;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;color:#fff;flex:none">🍂</div>'
+    + '<span class="lbl">季節・行事</span><span class="pct mono">'+sc+'/'+SEASONAL.length+'</span></div>'
+    + '<div class="zukan-items">'+sItems+'</div>'
+    + '</div>'
+    + '</div>';
+}
+
+function radarSVG(norm){ // norm: array of 0..1 for 6 axes
+  const cx=120,cy=118,R=86, N=6;
+  const pt=(i,r)=>{ const a=-Math.PI/2 + i*2*Math.PI/N; return [cx+Math.cos(a)*R*r, cy+Math.sin(a)*R*r]; };
+  let grid='';
+  [0.25,0.5,0.75,1].forEach(r=>{ let pts=[]; for(let i=0;i<N;i++){ const p=pt(i,r); pts.push(p[0].toFixed(1)+','+p[1].toFixed(1)); }
+    grid+='<polygon points="'+pts.join(' ')+'" fill="none" stroke="#E2D8C2" stroke-width="1"/>'; });
+  let spokes=''; for(let i=0;i<N;i++){ const p=pt(i,1); spokes+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#ECE4D3" stroke-width="1"/>'; }
+  let dpts=[]; for(let i=0;i<N;i++){ const p=pt(i,Math.max(0.04,norm[i])); dpts.push(p[0].toFixed(1)+','+p[1].toFixed(1)); }
+  const poly='<polygon points="'+dpts.join(' ')+'" fill="rgba(76,154,99,.22)" stroke="#4C9A63" stroke-width="2"/>';
+  let dots=''; for(let i=0;i<N;i++){ const p=pt(i,Math.max(0.04,norm[i])); dots+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3" fill="'+CATS[ORDER[i]].color+'"/>'; }
+  let labels=''; for(let i=0;i<N;i++){ const p=pt(i,1.2); const cc=CATS[ORDER[i]];
+    labels+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="middle" font-size="13">'+cc.icon+'</text>'; }
+  return '<svg viewBox="0 0 240 248" width="232" xmlns="http://www.w3.org/2000/svg">'+grid+spokes+poly+dots+labels+'</svg>';
+}
+
+/* ---------- SETUP ---------- */
+let setupTmp={name:"たまちゃん", school:"小"};
+function renderSetup(){
+  const egg = drawCreature(0,"idle").svg(8);
+  app.innerHTML = '<div class="setup">'
+  + '<div class="hero"><div class="egg" style="width:150px;margin:0 auto;filter:drop-shadow(0 8px 6px rgba(80,60,20,.18))">'+egg+'</div></div>'
+  + '<h1 class="maru">先生の「たまご」を<br>育てはじめよう</h1>'
+  + '<p class="lead">毎日3つの小さなミッションをクリアして、<br>PDCAを回しながら一緒にレベルアップ。<br>1年後、どんな先生に育つかはあなた次第。</p>'
+  + '<div class="card" style="margin-top:14px">'
+  +   '<div class="field"><label>育てるコの名前</label><input id="su_name" value="'+esc(setupTmp.name)+'" maxlength="12" placeholder="たまちゃん"></div>'
+  +   '<div class="field"><label>担当（ことばが少し変わります）</label>'
+  +     '<div class="choice-grid" id="su_school">'
+  +       ['小','中','高','特'].map(s=>'<button class="choice'+(setupTmp.school===s?' on':'')+'" data-school="'+s+'">'+({小:'小学校',中:'中学校',高:'高校',特:'特別支援'})[s]+'</button>').join('')
+  +     '</div></div>'
+  +   '<button class="btn primary go" style="margin-top:16px" data-act="start">はじめる 🥚</button>'
+  + '</div>'
+  + '<p class="note">データはこの端末のブラウザ内にだけ保存されます。<br>外部に送信されることはありません。</p>'
+  + '</div>';
+  // bind setup
+  app.querySelectorAll("[data-school]").forEach(b=> b.onclick=()=>{ setupTmp.school=b.dataset.school; renderSetup(); });
+  const nm=document.getElementById("su_name"); if(nm) nm.oninput=e=> setupTmp.name=e.target.value;
+  const sb=app.querySelector('[data-act="start"]'); if(sb) sb.onclick=()=>{
+    state.player.name = (setupTmp.name||"たまちゃん").trim() || "たまちゃん";
+    state.player.schoolType = setupTmp.school;
+    state.player.startDate = todayStr();
+    state.setup=true; save(); render();
+  };
+}
+
+/* ============================================================
+   ACTIONS / BINDING
+   ============================================================ */
+function bind(){
+  app.querySelectorAll("[data-tab]").forEach(b=> b.onclick=()=>{ state.tab=b.dataset.tab; _flash=null; save(); render(); });
+  const map={
+    settings:openSettings, reroll:rerollToday, goReflect:goReflect, backActive:()=>{ saveActiveInputs(); state.today.phase="active"; save(); render(); },
+    commit:commitDay, setupTmr:()=>{ state.tomorrow=generateMissions(); save(); render(); },
+    rerollTmr:()=>{ state.tomorrow=generateMissions(); save(); render(); },
+    rerollDone:()=>{}, 
+  };
+  app.querySelectorAll("[data-act]").forEach(b=>{ const fn=map[b.dataset.act]; if(fn) b.onclick=fn; });
+  // toggles
+  app.querySelectorAll("[data-toggle]").forEach(b=> b.onclick=()=>{
+    const i=+b.dataset.toggle; state.today.missions[i].done=!state.today.missions[i].done; save();
+    // light update without losing intention text
+    saveActiveInputs(); render();
+  });
+  app.querySelectorAll("[data-why]").forEach(b=> b.onclick=()=>{ const el=document.getElementById("why-"+b.dataset.why); if(el) el.classList.toggle("show"); });
+  app.querySelectorAll("[data-swap]").forEach(b=> b.onclick=()=>{ openPicker(+b.dataset.swap, b.dataset.mode); });
+  app.querySelectorAll("[data-rate]").forEach(b=> b.onclick=()=>{ state.today.rating=+b.dataset.rate; saveKpt(); save(); render(); });
+  // 週次メモ保存
+  app.querySelectorAll("[data-wk]").forEach(b=> b.onclick=()=>{
+    const wk=b.dataset.wk, el=document.getElementById("wn_"+wk);
+    if(el){ state.weekNotes[wk]=el.value.trim(); save(); toast("来週の重点を保存しました 📆"); }
+  });
+  // AIプロンプトコピーボタン
+  const aib=document.getElementById("ai_copy_btn");
+  if(aib) aib.onclick=()=>{
+    const text=buildAIPrompt();
+    navigator.clipboard.writeText(text).then(()=>{
+      aib.classList.add("copied");
+      aib.innerHTML='<span class="ai-ico">✅</span>コピーしました！Claude.aiに貼り付けてください';
+      toast("プロンプトをコピーしました 🤖");
+      setTimeout(()=>{
+        aib.classList.remove("copied");
+        aib.innerHTML='<span class="ai-ico">🤖</span>AIに相談するプロンプトをコピー';
+      }, 3000);
+    }).catch(()=>{
+      // clipboard API が使えない環境（http等）のフォールバック
+      const ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+      toast("プロンプトをコピーしました 🤖");
+    });
+  };
+  // tomorrow done-screen rerollTmr handled; setupTmr handled
+}
+function saveActiveInputs(){
+  const el=document.getElementById("intention"); if(el) state.today.intention=el.value;
+}
+function saveKpt(){
+  const k=document.getElementById("k_k"), p=document.getElementById("k_p"), t=document.getElementById("k_t");
+  if(k) state.today.kpt.k=k.value; if(p) state.today.kpt.p=p.value; if(t) state.today.kpt.t=t.value;
+  const yw=document.getElementById("k_yaraka"), yn=document.getElementById("k_yaraka_next");
+  if(yw) state.today.yaraka=yw.value; if(yn) state.today.yarakaNext=yn.value;
+}
+
+function buildAIPrompt(){
+  // 最新の入力を確実に取り込む
+  saveKpt();
+  const td=state.today, p=state.player;
+  const schoolLabel={小:"小学校",中:"中学校",高:"高校",特:"特別支援学校"}[p.schoolType||"小"]||"小学校";
+  const stars=td.rating? "★".repeat(td.rating)+"☆".repeat(5-td.rating) : "（未評価）";
+
+  const mLines = td.missions.map(m=>{
+    const def=getMission(m.id);
+    return (m.done ? "✅" : "☐") + " " + def.t;
+  }).join("\n");
+
+  const k=td.kpt||{};
+  const kLine   = (k.k||"").trim() || "（未記入）";
+  const pLine   = (k.p||"").trim() || "（未記入）";
+  const tLine   = (k.t||"").trim() || "（未記入）";
+  const yLine   = (td.yaraka||"").trim();
+  const ynLine  = (td.yarakaNext||"").trim();
+  const intention = (td.intention||"").trim();
+
+  let prompt =
+`あなたは${schoolLabel}教師のメンターです。
+以下は私（${schoolLabel}教師・${p.name}）の本日の振り返りです。
+明日への具体的なアドバイスを1つだけ、短く（3〜5文で）教えてください。
+アドバイスは実践しやすい「小さな一手」にしてください。
+
+【今日の日付】${fmtJP(td.date)}
+【今日のひとこと目標】${intention||"（なし）"}
+
+【今日のミッション】
+${mLines}
+
+【Keep｜うまくいったこと・続けたいこと】
+${kLine}
+
+【Problem｜むずかしかったこと・課題】
+${pLine}
+
+【Try｜明日ためしたいこと】
+${tLine}`;
+
+  if(yLine){
+    prompt += `\n\n【やらかし記録】\n💦 ${yLine}`;
+    if(ynLine) prompt += `\n→ 次の一手：${ynLine}`;
+  }
+
+  prompt += `\n\n【今日の満足度】${stars}`;
+  return prompt;
+}
+function rerollToday(){ saveActiveInputs(); state.today.missions=generateMissions(); save(); render(); toast("ミッションを引き直しました🎲"); }
+function goReflect(){ saveActiveInputs(); state.today.phase="reflect"; save(); render(); }
+
+function commitDay(){
+  saveKpt();
+  const td=state.today, p=state.player;
+  const doneM = td.missions.filter(m=>m.done);
+  if(doneM.length===0 && !td.kpt.k && !td.kpt.p && !td.kpt.t){
+    if(!confirm("まだクリアしたミッションも振り返りもありません。このまま記録しますか？")) return;
+  }
+  // xp breakdown
+  const lines=[]; let base=0;
+  doneM.forEach(m=>{ base+=XP[getMission(m.id).lv]; });
+  if(base>0) lines.push(["ミッション "+doneM.length+"個", base]);
+  let bonus=0;
+  const allDone = doneM.length===td.missions.length && td.missions.length>0;
+  if(allDone){ bonus+=15; lines.push(["全部クリア ボーナス",15]); }
+  let reflBonus=0; ["k","p","t"].forEach(f=>{ if((td.kpt[f]||"").trim()) reflBonus+=5; });
+  if(reflBonus>0){ lines.push(["ふりかえり ボーナス",reflBonus]); }
+  // やらかし記録があればボーナス
+  if((td.yaraka||"").trim()){ reflBonus+=5; lines.push(["やらかし記録 ボーナス",5]); }
+  // streak (effective)
+  let es = effStreak();
+  const willStreak = (p.lastDone===shift(td.date,-1)) ? es+1 : (p.lastDone===td.date? es : 1);
+  let streakBonus = Math.min(willStreak,10)*2;
+  if(streakBonus>0){ lines.push(["連続"+willStreak+"日 ボーナス", streakBonus]); }
+  const gained = base+bonus+reflBonus+streakBonus;
+
+  // apply category stats
+  doneM.forEach(m=>{ const mc=getMission(m.id); state.stats[mc.cat]=(state.stats[mc.cat]||0)+XP[mc.lv]; });
+
+  // やらかし記録を保存
+  saveKpt();
+  if((td.yaraka||"").trim() && (td.yarakaNext||"").trim()){
+    state.yaraka.unshift({date:td.date, what:td.yaraka.trim(), next:td.yarakaNext.trim(), xp:5});
+    if(state.yaraka.length>50) state.yaraka.length=50; // 上限50件
+  }
+
+  // level
+  const prevStage=stageIndex(p.level);
+  const levels=applyXp(p, gained);
+  const newStage=stageIndex(p.level);
+
+  // streak bookkeeping
+  if(p.lastDone!==td.date){
+    p.streak = willStreak;
+    p.lastDone = td.date;
+    p.daysDone += 1;
+    if(allDone) p.perfectDays += 1;
+    if(td.kpt.k||td.kpt.p||td.kpt.t) p.reflections += 1;
+  }
+  p.bestStreak = Math.max(p.bestStreak, p.streak);
+
+  // history
+  state.history[td.date] = {
+    xp:gained, doneCount:doneM.length, total:td.missions.length,
+    missions: td.missions.map(m=>({id:m.id, done:m.done})),
+    kpt:{...td.kpt}, rating:td.rating, intention:td.intention
+  };
+
+  td.phase="done"; td.gained=gained;
+  _flash={ gained, levels, lines, evolved:newStage>prevStage, toStage:STAGES[newStage].name };
+  save(); render();
+  if(levels>0) toast("🎊 レベルアップ！ Lv."+p.level);
+  else toast("今日を記録しました 🌱 +"+gained+"xp");
+}
+
+/* ---------- picker modal ---------- */
+const modalRoot=document.getElementById("modal-root");
+let pickerFilter="all";
+function openPicker(idx, mode){
+  pickerFilter="all";
+  const cur = (mode==="t"? state.tomorrow : state.today.missions)[idx];
+  renderPicker(idx, mode, cur.id);
+}
+function renderPicker(idx, mode, curId){
+  const arr = (mode==="t"? state.tomorrow : state.today.missions);
+  const usedIds = arr.map(m=>m.id);
+  const hasS = activeSeasonal().length>0;
+  let filt='<div class="cat-filter"><button class="'+(pickerFilter==="all"?"on":"")+'" style="'+(pickerFilter==="all"?"background:var(--indigo);border-color:var(--indigo)":"")+'" data-f="all">すべて</button>'
+    + ORDER.map(c=>'<button class="'+(pickerFilter===c?"on":"")+'" style="'+(pickerFilter===c?"background:"+CATS[c].color+";border-color:"+CATS[c].color:"")+'" data-f="'+c+'">'+CATS[c].icon+' '+CATS[c].label+'</button>').join('')
+    + (hasS?'<button class="'+(pickerFilter==="seasonal"?"on":"")+'" style="'+(pickerFilter==="seasonal"?"background:#E09A30;border-color:#E09A30":"")+'" data-f="seasonal">🍂 季節</button>':'')
+    + '</div>';
+  let pool;
+  if(pickerFilter==="seasonal") pool = activeSeasonal();
+  else pool = MISSIONS.filter(m=> pickerFilter==="all"||m.cat===pickerFilter);
+  let items=pool.map(m=>{ const c=CATS[m.cat]; const isCur=m.id===curId; const used=usedIds.includes(m.id)&&!isCur;
+    const stars="★".repeat(m.lv);
+    const sb = m.season?'<span style="font-size:10px;color:#9a6010;background:#FFF0CC;border-radius:8px;padding:1px 6px;margin-left:5px">'+esc(m.season)+'</span>':'';
+    return '<div class="pick'+(isCur?' cur':'')+'" data-pick="'+m.id+'" style="'+(used?'opacity:.4':'')+'">'
+      + '<span class="cat-chip" style="background:'+c.color+';align-self:flex-start">'+c.icon+'</span>'
+      + '<div style="flex:1"><div class="ptext">'+esc(m.t)+'</div>'
+      + '<div style="font-size:11px;color:var(--ink-faint);margin-top:2px">'+c.label+sb+'　<span style="color:'+c.color+'">'+stars+'</span>'+(used?'　（選択中の別ミッション）':'')+'</div></div></div>';
+  }).join('');
+  modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet" id="sheet">'
+    + '<button class="sheet-close" id="pclose">とじる</button>'
+    + '<h3 class="maru">ミッションをえらぶ</h3>'
+    + '<div class="desc">タップで入れ替え。分野でしぼりこめます。</div>'
+    + filt
+    + items
+    + '</div></div>';
+  document.getElementById("scrim").onclick=e=>{ if(e.target.id==="scrim") closeModal(); };
+  document.getElementById("pclose").onclick=closeModal;
+  modalRoot.querySelectorAll("[data-f]").forEach(b=> b.onclick=()=>{ pickerFilter=b.dataset.f; renderPicker(idx,mode,curId); });
+  modalRoot.querySelectorAll("[data-pick]").forEach(b=> b.onclick=()=>{
+    const id=b.dataset.pick;
+    if(mode==="t") state.tomorrow[idx]={id,done:false,note:""};
+    else { if(state.today.phase==="active") saveActiveInputs(); state.today.missions[idx]={id,done:false,note:""}; }
+    save(); closeModal(); render();
+  });
+}
+function closeModal(){ modalRoot.innerHTML=""; }
+
+/* ---------- settings modal ---------- */
+function openSettings(){
+  const p=state.player;
+  modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet" id="sheet">'
+    + '<button class="sheet-close" id="pclose">とじる</button>'
+    + '<h3 class="maru">設定</h3>'
+    + '<div class="field"><label>育てるコの名前</label><input id="set_name" value="'+esc(p.name)+'" maxlength="12"></div>'
+    + '<div class="field"><label>あなたの名前（任意・記録用）</label><input id="set_teacher" value="'+esc(p.teacher||"")+'" maxlength="20" placeholder="未設定でもOK"></div>'
+    + '<button class="btn primary" style="margin-top:14px" id="set_save">保存する</button>'
+    + '<div style="border-top:1px solid var(--line);margin:18px 0 14px"></div>'
+    + '<div class="desc">バックアップ：データを書き出して保管・別端末へ移せます。</div>'
+    + '<div class="controls"><button class="btn ghost" id="set_export">⬇️ 書き出し</button><button class="btn ghost" id="set_import">⬆️ 読み込み</button></div>'
+    + '<input type="file" id="set_file" accept="application/json" style="display:none">'
+    + '<div style="border-top:1px solid var(--line);margin:18px 0 14px"></div>'
+    + '<button class="btn ghost" id="set_reset" style="color:var(--rose);border-color:#f0c9d1;width:100%">最初からやり直す（全データ削除）</button>'
+    + '<p class="note" style="margin-top:14px">© 野村晃一 All rights reserved.<br>参考：埼玉県教育委員会『教師となって第一歩』</p>'
+    + '</div></div>';
+  document.getElementById("scrim").onclick=e=>{ if(e.target.id==="scrim") closeModal(); };
+  document.getElementById("pclose").onclick=closeModal;
+  document.getElementById("set_save").onclick=()=>{
+    state.player.name=(document.getElementById("set_name").value||"たまちゃん").trim()||"たまちゃん";
+    state.player.teacher=document.getElementById("set_teacher").value.trim();
+    save(); closeModal(); render(); toast("保存しました");
+  };
+  document.getElementById("set_export").onclick=()=>{
+    const blob=new Blob([JSON.stringify(state)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="sensei-egg-backup-"+todayStr()+".json"; a.click();
+  };
+  document.getElementById("set_import").onclick=()=> document.getElementById("set_file").click();
+  document.getElementById("set_file").onchange=e=>{
+    const f=e.target.files[0]; if(!f) return; const r=new FileReader();
+    r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d&&d.player){ state=d; save(); closeModal(); render(); toast("読み込みました"); } else toast("ファイル形式が違います"); }catch(err){ toast("読み込みに失敗しました"); } };
+    r.readAsText(f);
+  };
+  document.getElementById("set_reset").onclick=()=>{
+    if(confirm("本当に全データを削除して最初からやり直しますか？この操作は元に戻せません。")){
+      store.del(KEY); state=defaultState(); _flash=null; closeModal(); render();
+    }
+  };
+}
+
+/* ---------- toast ---------- */
+let toastTimer=null;
+function toast(msg){
+  const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=> el.classList.remove("show"),2200);
+}
+
+/* ---------- util ---------- */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ---------- init ---------- */
+load();
+render();
+</script>
+</body>
+</html>
