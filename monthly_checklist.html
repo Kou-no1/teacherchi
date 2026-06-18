@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学級経営 12か月チェックリスト一覧</title>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&family=DotGothic16&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #faf6ec;
+      color: #2a2a2a;
+      font-family: "Zen Kaku Gothic New", sans-serif;
+      padding: 16px;
+      line-height: 1.6;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding: 20px 0;
+      border-bottom: 3px solid #2f3b66;
+    }
+    h1 {
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-size: 28px;
+      color: #2f3b66;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #666;
+      font-weight: 400;
+    }
+    .month-section {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+      page-break-inside: avoid;
+    }
+    .month-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+    .month-emoji {
+      font-size: 32px;
+      line-height: 1;
+    }
+    .month-info h2 {
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-size: 18px;
+      color: #2f3b66;
+      margin-bottom: 3px;
+      font-weight: 700;
+    }
+    .month-info .theme {
+      font-size: 13px;
+      color: #555;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .month-info .lead {
+      font-size: 11.5px;
+      color: #777;
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f9f9f9;
+      border-radius: 10px;
+      border-left: 3px solid #ccc;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .item.lv1 { border-left-color: #90c695; }
+    .item.lv1 .stars { color: #90c695; }
+    .item.lv2 { border-left-color: #4c9a63; }
+    .item.lv2 .stars { color: #4c9a63; }
+    .item.lv3 { border-left-color: #2a7a4a; }
+    .item.lv3 .stars { color: #2a7a4a; }
+    .item-box {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #ddd;
+      border-radius: 4px;
+      margin-top: 2px;
+    }
+    .item-text {
+      flex: 1;
+    }
+    .stars {
+      font-family: "DotGothic16", monospace;
+      font-size: 11px;
+      margin-left: 6px;
+      font-weight: 700;
+    }
+    .cat-badge {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 8px;
+      background: #e8f0fb;
+      color: #2f3b66;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    .cat-badge.jugyo { background: #fce4ec; color: #880e4f; }
+    .cat-badge.seito { background: #e3f2fd; color: #0d47a1; }
+    .cat-badge.gakkyu { background: #f3e5f5; color: #4a148c; }
+    .cat-badge.ningen { background: #fff3e0; color: #e65100; }
+    .cat-badge.team { background: #e0f2f1; color: #004d40; }
+    .cat-badge.anzen { background: #fce4ec; color: #880e4f; }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid #ddd;
+      font-size: 11px;
+      color: #999;
+    }
+    .print-note {
+      background: #fff9e6;
+      border: 1px solid #ffe082;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      color: #6a5d00;
+    }
+    .print-note strong { display: block; margin-bottom: 4px; }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .container { max-width: 100%; }
+      .month-section { page-break-inside: avoid; box-shadow: none; border: 1px solid #eee; }
+      .print-note { display: none; }
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 22px; }
+      .month-info h2 { font-size: 16px; }
+      .item { font-size: 12px; padding: 9px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 学級経営 12か月チェックリスト</h1>
+      <p class="subtitle">小学校担任向け・学級運営の定番業務＆セオリー一覧</p>
+    </header>
+
+    <div class="print-note">
+      <strong>📖 使い方</strong>
+      このチェックリストは「センセイのたまご」アプリと連動しています。
+      プリントアウトして職員室に掲示するか、スクリーンショットでシェアしてください。
+    </div>
+
+    <!-- 4月 -->
+    <div class="month-section">
+      <div class="month-header">
+        <div class="month-emoji">🌸</div>
+        <div class="month-info">
+          <h2>4月 — 黄金の3日間</h2>
+          <div class="theme">出会いと仕組みづくり</div>
+          <div class="lead">最初の3日間で1年が決まると言われます。叱るより「できた」を見つけ、生活と学習の型を丁寧に共有する月。</div>
+        </div>
+      </div>
+      <div class="items-list">
+        <div class="item lv3"><div class="item-box"></div><div class="item-text"><span class="cat-badge jugyo">授業力</span>出会いの演出を準備する（黒板メッセージ・自己紹介・最初の語り）<span class="stars">★★★</span></div></div>
+        <div class="item lv3"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>学級のルール・1日の流れ・係/当番の仕組みを子どもと確認する<span class="stars">★★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>全員の名前と顔を一致させ、1人ずつ目を見て呼名する<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>学級目標づくりに向けて、子どもの願いを聞く場をもつ<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge jugyo">授業力</span>授業の約束事（聞き方・話し方・ノート）を共有し型をつくる<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge team">チーム連携</span>保護者への最初の通信/挨拶で、担任の方針と連絡手段を伝える<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge anzen">安全・倫理</span>避難経路・通学路・アレルギー/健康情報を確認する<span class="stars">★★</span></div></div>
+        <div class="item lv1"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>気になる子・配慮が必要な子の前年度情報を引き継ぎ確認する<span class="stars">★</span></div></div>
+      </div>
+    </div>
+
+    <!-- 5月 -->
+    <div class="month-section">
+      <div class="month-header">
+        <div class="month-emoji">🌿</div>
+        <div class="month-info">
+          <h2>5月 — 関係づくり</h2>
+          <div class="theme">つながりを耕す</div>
+          <div class="lead">型が定着し始める時期。連休明けの不安定さに気を配りつつ、子ども同士・教師との関係を深める。</div>
+        </div>
+      </div>
+      <div class="items-list">
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>連休明けの子どもの様子（表情・欠席・人間関係）を丁寧に観察する<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>学級目標を掲示し、日々の声かけで繰り返し意識づける<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>班・グループ活動を取り入れ、関わり合う場を意図的につくる<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge team">チーム連携</span>授業参観・懇談で、保護者と顔の見える関係をつくる<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge jugyo">授業力</span>4月の型が崩れていないか点検し、必要なら再指導する<span class="stars">★★</span></div></div>
+        <div class="item lv1"><div class="item-box"></div><div class="item-text"><span class="cat-badge ningen">人間力</span>運動会など行事に向け、子どもと一緒に目標を共有する<span class="stars">★</span></div></div>
+      </div>
+    </div>
+
+    <!-- 6月 -->
+    <div class="month-section">
+      <div class="month-header">
+        <div class="month-emoji">🌧</div>
+        <div class="month-info">
+          <h2>6月 — 魔の6月</h2>
+          <div class="theme">緩みへの手当て</div>
+          <div class="lead">緊張がほどけ学級が乱れやすい時期。小さなほころびを早めに見つけ、関係と規律を立て直す。</div>
+        </div>
+      </div>
+      <div class="items-list">
+        <div class="item lv3"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>私語・忘れ物・トラブルの兆しを早めに察知し、対応する<span class="stars">★★★</span></div></div>
+        <div class="item lv3"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>いじめ/孤立のサインに注意し、人間関係を見取る（アンケート等）<span class="stars">★★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>うまくいっている行動を価値づけ、肯定的な空気を取り戻す<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge jugyo">授業力</span>授業に変化（活動・ペア・ICT）を入れ、だれる時間を減らす<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge anzen">安全・倫理</span>梅雨・熱中症・衛生に配慮し、室内環境と健康観察を整える<span class="stars">★★</span></div></div>
+        <div class="item lv1"><div class="item-box"></div><div class="item-text"><span class="cat-badge team">チーム連携</span>気になる事案を学年・管理職に早めに報告・相談する<span class="stars">★</span></div></div>
+      </div>
+    </div>
+
+    <!-- 7月 -->
+    <div class="month-section">
+      <div class="month-header">
+        <div class="month-emoji">📋</div>
+        <div class="month-info">
+          <h2>7月 — 1学期のまとめ</h2>
+          <div class="theme">評価と振り返り</div>
+          <div class="lead">成果を見取り言葉で返す月。指導と評価の一体化を確認し、1学期を子どもと共に振り返る。</div>
+        </div>
+      </div>
+      <div class="items-list">
+        <div class="item lv3"><div class="item-box"></div><div class="item-text"><span class="cat-badge jugyo">授業力</span>指導と評価が対応しているか確認し、所見/通知表の材料を整理する<span class="stars">★★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>一人一人の成長を具体的な言葉で本人に伝える<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>学級全体で1学期を振り返り、2学期のめあてにつなげる<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge team">チーム連携</span>通知表/懇談で、保護者に成長と次の課題を丁寧に伝える<span class="stars">★★</span></div></div>
+        <div class="item lv1"><div class="item-box"></div><div class="item-text"><span class="cat-badge anzen">安全・倫理</span>夏休みの安全・生活について具体的に指導する<span class="stars">★</span></div></div>
+      </div>
+    </div>
+
+    <!-- 8月 -->
+    <div class="month-section">
+      <div class="month-header">
+        <div class="month-emoji">☀</div>
+        <div class="month-info">
+          <h2>8月 — 充電と仕込み</h2>
+          <div class="theme">教師自身の学び</div>
+          <div class="lead">立ち止まって学び、2学期を構想する時期。無理せず休みつつ、研修と準備で力を蓄える。</div>
+        </div>
+      </div>
+      <div class="items-list">
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge ningen">人間力</span>研修・読書で学んだことを、2学期の実践プランに落とし込む<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge jugyo">授業力</span>2学期最初の単元の教材研究・授業構想を進める<span class="stars">★★</span></div></div>
+        <div class="item lv1"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>1学期の学級経営を振り返り、2学期に変える1点を決める<span class="stars">★</span></div></div>
+        <div class="item lv1"><div class="item-box"></div><div class="item-text"><span class="cat-badge ningen">人間力</span>心身を休め、自分の健康とコンディションを整える<span class="stars">★</span></div></div>
+      </div>
+    </div>
+
+    <!-- 9月 -->
+    <div class="month-section">
+      <div class="month-header">
+        <div class="month-emoji">🍂</div>
+        <div class="month-info">
+          <h2>9月 — 再スタート</h2>
+          <div class="theme">関係の再構築</div>
+          <div class="lead">長期休み明けは黄金の3日間の再現を。生活リズムを戻し、行事を通じて学級の結束を高める。</div>
+        </div>
+      </div>
+      <div class="items-list">
+        <div class="item lv3"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>始業の語りと仕組みの再確認で、学級を再起動する<span class="stars">★★★</span></div></div>
+        <div class="item lv3"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>夏休み明けの子どもの心身の変化に注意を払う（不登校の芽含む）<span class="stars">★★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>行事（運動会・発表会）を学級づくりに生かし、活躍の場を配る<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge jugyo">授業力</span>生活リズムと学習の型を、焦らず丁寧に戻す<span class="stars">★★</span></div></div>
+        <div class="item lv1"><div class="item-box"></div><div class="item-text"><span class="cat-badge team">チーム連携</span>行事の予定・持ち物を保護者に分かりやすく連絡する<span class="stars">★</span></div></div>
+      </div>
+    </div>
+
+    <!-- 10月 -->
+    <div class="month-section">
+      <div class="month-header">
+        <div class="month-emoji">🎨</div>
+        <div class="month-info">
+          <h2>10月 — 深まりと自治</h2>
+          <div class="theme">子どもに任せる</div>
+          <div class="lead">学級が成熟する時期。教師が抱えすぎず、子どもの自治・係活動・話し合いの力を育てる。</div>
+        </div>
+      </div>
+      <div class="items-list">
+        <div class="item lv3"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>係/当番/学級会など、子どもが自分たちで動く場面を増やす<span class="stars">★★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge jugyo">授業力</span>対話的な学び（話し合い・発表）の質を一段引き上げる<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>中だるみ・人間関係の固定化に目を向け、関わりを編み直す<span class="stars">★★</span></div></div>
+        <div class="item lv1"><div class="item-box"></div><div class="item-text"><span class="cat-badge ningen">人間力</span>行事の振り返りを次の成長につなげる場をもつ<span class="stars">★</span></div></div>
+      </div>
+    </div>
+
+    <!-- 11月 -->
+    <div class="month-section">
+      <div class="month-header">
+        <div class="month-emoji">💬</div>
+        <div class="month-info">
+          <h2>11月 — 個への眼差し</h2>
+          <div class="theme">一人一人を見取る</div>
+          <div class="lead">個人面談・教育相談の時期。集団の中で見えにくい一人一人の内面に、丁寧に目を向ける。</div>
+        </div>
+      </div>
+      <div class="items-list">
+        <div class="item lv3"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>面談前に各児童の「強み」と「気がかり」を整理しておく<span class="stars">★★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge team">チーム連携</span>面談で得た家庭情報を、必要な範囲で学年と共有・連携する<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>気になる子に個別の声かけ・関わりの時間を意識的につくる<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>学級の人間関係を点検し、孤立を生まない手立てを打つ<span class="stars">★★</span></div></div>
+        <div class="item lv1"><div class="item-box"></div><div class="item-text"><span class="cat-badge jugyo">授業力</span>つまずいている子への個別支援・補充を計画する<span class="stars">★</span></div></div>
+      </div>
+    </div>
+
+    <!-- 12月 -->
+    <div class="month-section">
+      <div class="month-header">
+        <div class="month-emoji">🎄</div>
+        <div class="month-info">
+          <h2>12月 — 2学期のまとめ</h2>
+          <div class="theme">感謝と成長の確認</div>
+          <div class="lead">1年で最も学級が育つ時期。2学期の成長を価値づけ、感謝で締めくくり、冬休みへ送り出す。</div>
+        </div>
+      </div>
+      <div class="items-list">
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge jugyo">授業力</span>2学期の評価を整理し、成長を所見/通知表で具体的に伝える<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>2学期の成長を学級全体・個人に具体的な言葉で価値づける<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>全員に「あなたを見ている」というメッセージを届ける<span class="stars">★★</span></div></div>
+        <div class="item lv1"><div class="item-box"></div><div class="item-text"><span class="cat-badge anzen">安全・倫理</span>冬休みの安全・生活・SNS等について具体的に指導する<span class="stars">★</span></div></div>
+        <div class="item lv1"><div class="item-box"></div><div class="item-text"><span class="cat-badge ningen">人間力</span>2学期の自分の実践を振り返り、3学期の重点を1つ決める<span class="stars">★</span></div></div>
+      </div>
+    </div>
+
+    <!-- 1月 -->
+    <div class="month-section">
+      <div class="month-header">
+        <div class="month-emoji">⛩</div>
+        <div class="month-info">
+          <h2>1月 — まとめへの助走</h2>
+          <div class="theme">1年の集大成へ</div>
+          <div class="lead">3学期は短く密度が高い。「学年のまとめ」を意識し、次学年に向けた力と自覚を育てる。</div>
+        </div>
+      </div>
+      <div class="items-list">
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>3学期/1年のめあてを子どもと共有し、まとめの意識をもたせる<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge jugyo">授業力</span>学年の学習内容の定着を点検し、補充の計画を立てる<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>冬休み明けの子どもの様子を観察し、生活リズムを整える<span class="stars">★★</span></div></div>
+        <div class="item lv1"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>高学年は次学年・進学を見据えた自覚づくりを意識する<span class="stars">★</span></div></div>
+      </div>
+    </div>
+
+    <!-- 2月 -->
+    <div class="month-section">
+      <div class="month-header">
+        <div class="month-emoji">📁</div>
+        <div class="month-info">
+          <h2>2月 — 自立への準備</h2>
+          <div class="theme">任せて、引き継ぐ</div>
+          <div class="lead">次の学年に向けて子どもの自立を促し、教師は引き継ぎの準備を始める。別れを少しずつ意識する月。</div>
+        </div>
+      </div>
+      <div class="items-list">
+        <div class="item lv3"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>子どもが自分たちで動ける場面を最大化し、自立を後押しする<span class="stars">★★★</span></div></div>
+        <div class="item lv3"><div class="item-box"></div><div class="item-text"><span class="cat-badge team">チーム連携</span>気になる子の情報を、次の担任への引き継ぎ資料として整理する<span class="stars">★★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge jugyo">授業力</span>未定着の学習内容を洗い出し、年度内の到達を目指す<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>1年での一人一人の成長を確認し、伝える準備をする<span class="stars">★★</span></div></div>
+      </div>
+    </div>
+
+    <!-- 3月 -->
+    <div class="month-section">
+      <div class="month-header">
+        <div class="month-emoji">🌷</div>
+        <div class="month-info">
+          <h2>3月 — 別れと感謝</h2>
+          <div class="theme">1年を締めくくる</div>
+          <div class="lead">集大成の月。成長を子ども自身が実感できるように振り返り、感謝とともに次へ送り出す。</div>
+        </div>
+      </div>
+      <div class="items-list">
+        <div class="item lv3"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>1年の成長を学級全体・個人で振り返り、価値づける場をもつ<span class="stars">★★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge seito">児童理解</span>一人一人に、成長と次への期待を言葉で伝える<span class="stars">★★</span></div></div>
+        <div class="item lv3"><div class="item-box"></div><div class="item-text"><span class="cat-badge team">チーム連携</span>指導要録・引き継ぎ資料を漏れなく整え、次担任へつなぐ<span class="stars">★★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge gakkyu">学級経営</span>教室・掲示・備品を整理し、気持ちよく次年度へ引き渡す<span class="stars">★★</span></div></div>
+        <div class="item lv2"><div class="item-box"></div><div class="item-text"><span class="cat-badge ningen">人間力</span>1年間の自分の実践を振り返り、来年度の成長課題を言語化する<span class="stars">★★</span></div></div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 学級経営 12か月チェックリスト | 「センセイのたまご」アプリと連動</p>
+      <p style="margin-top: 8px; font-size: 10px;">参考：埼玉県教育委員会『令和8年度 教師となって第一歩』</p>
+    </footer>
+  </div>
+</body>
+</html>
