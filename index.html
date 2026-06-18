@@ -275,6 +275,41 @@ a{color:var(--indigo-2)}
 .yaraka-what{font-size:13px;font-weight:500;line-height:1.4;margin-bottom:5px}
 .yaraka-next{font-size:12.5px;color:var(--ink-soft);border-left:3px solid var(--ember);padding-left:8px;line-height:1.5}
 
+/* monthly review */
+.month-hero{background:linear-gradient(135deg,#2F3B66,#3d4a7a);border-radius:16px;padding:16px 16px 14px;color:#fff;margin-bottom:13px;position:relative;overflow:hidden}
+.month-hero .mh-emoji{position:absolute;right:-6px;top:-10px;font-size:74px;opacity:.16;transform:rotate(-8deg)}
+.month-hero .mh-label{font-family:"DotGothic16";font-size:12px;color:#aeb8e0;letter-spacing:1px}
+.month-hero .mh-theme{font-family:"Zen Maru Gothic";font-weight:700;font-size:17px;margin:3px 0 6px;line-height:1.35}
+.month-hero .mh-lead{font-size:11.5px;line-height:1.65;color:#d9deef}
+.month-prog{display:flex;align-items:center;gap:9px;margin-top:11px}
+.month-prog .mp-bar{flex:1;height:8px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}
+.month-prog .mp-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#8fd6a8,#5fc285);transition:width .7s}
+.month-prog .mp-txt{font-family:"DotGothic16";font-size:12px;color:#cfe8d8;white-space:nowrap}
+.mcheck-list{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.mcheck{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card-2);cursor:pointer;transition:background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.mcheck:active{background:var(--line)}
+.mcheck.on{background:#F3F8F1;border-color:#C2E2C8}
+.mcheck .mc-box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--line-2);background:#fff;display:grid;place-items:center;font-size:14px;color:#fff;margin-top:1px;transition:background .15s,border-color .15s}
+.mcheck.on .mc-box{background:var(--sprout);border-color:var(--sprout)}
+.mcheck .mc-cat{font-size:14px;flex:none;margin-top:2px}
+.mcheck .mc-body{flex:1}
+.mcheck .mc-text{font-size:13px;line-height:1.45;font-weight:500}
+.mcheck.on .mc-text{color:var(--sprout-d)}
+.mcheck .mc-meta{font-size:10.5px;color:var(--ink-faint);margin-top:3px;display:flex;align-items:center;gap:6px}
+.mcheck .mc-xp{font-family:"DotGothic16";color:var(--sprout-d)}
+.month-review-area{margin-top:12px;padding-top:13px;border-top:1px dashed var(--line-2)}
+.month-review-area .mra-h{font-size:13px;font-weight:700;color:var(--indigo-2);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.month-review-area .field{margin-bottom:10px}
+.month-review-area label{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft);margin-bottom:4px}
+.month-review-area textarea{width:100%;border:1px solid var(--line-2);border-radius:10px;padding:9px 11px;font-size:13px;background:#fff;resize:none;line-height:1.55;font-family:inherit}
+.month-review-area textarea:focus{outline:none;border-color:var(--indigo-2)}
+.month-save{font-size:12.5px;font-weight:700;color:#fff;background:var(--indigo-2);border:none;border-radius:9px;padding:8px 16px}
+.month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.month-nav button{font-size:12px;font-weight:700;color:var(--indigo-2);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.month-nav button:disabled{opacity:.32;cursor:default}
+.month-nav .mn-cur{font-family:"DotGothic16";font-size:13px;color:var(--ink)}
+.mcomplete-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#1a6d3a;background:#dff4e6;border:1px solid #b6e3c4;border-radius:20px;padding:3px 11px;margin-top:8px}
+
 /* AI prompt copy */
 .ai-prompt-btn{width:100%;margin-bottom:10px;padding:11px 14px;border-radius:13px;background:linear-gradient(120deg,#1a1a2e,#16213e);color:#a8c8ff;font-size:13.5px;font-weight:700;border:1px solid rgba(168,200,255,.25);display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 16px -6px rgba(30,40,80,.4);transition:filter .15s,transform .1s}
 .ai-prompt-btn:active{transform:translateY(1px);filter:brightness(1.15)}
@@ -445,6 +480,131 @@ function activeSeasonal(){
 }
 function getMission(id){ return MById[id] || SById[id]; }
 
+/* ============================================================
+   12か月 学級経営チェックリスト（4月始まり）
+   日本の学級経営の定番セオリー × 月の定番業務 のハイブリッド。
+   theme: その月の核となる考え方 / items: チェック項目（cat=6分野に対応）
+   ============================================================ */
+const MONTHLY = {
+  4:{ key:"04", label:"4月", emoji:"🌸", theme:"黄金の3日間 — 出会いと仕組みづくり",
+      lead:"最初の3日間で1年が決まると言われます。叱るより「できた」を見つけ、生活と学習の型を丁寧に共有する月。",
+      items:[
+        {id:"m04a",cat:"gakkyu",lv:3,t:"出会いの演出を準備する（黒板メッセージ・自己紹介・最初の語り）"},
+        {id:"m04b",cat:"gakkyu",lv:3,t:"学級のルール・1日の流れ・係/当番の仕組みを子どもと確認する"},
+        {id:"m04c",cat:"seito", lv:2,t:"全員の名前と顔を一致させ、1人ずつ目を見て呼名する"},
+        {id:"m04d",cat:"gakkyu",lv:2,t:"学級目標づくりに向けて、子どもの願いを聞く場をもつ"},
+        {id:"m04e",cat:"jugyo", lv:2,t:"授業の約束事（聞き方・話し方・ノート）を共有し型をつくる"},
+        {id:"m04f",cat:"team",  lv:2,t:"保護者への最初の通信/挨拶で、担任の方針と連絡手段を伝える"},
+        {id:"m04g",cat:"anzen", lv:2,t:"避難経路・通学路・アレルギー/健康情報を確認する"},
+        {id:"m04h",cat:"seito", lv:1,t:"気になる子・配慮が必要な子の前年度情報を引き継ぎ確認する"},
+      ]},
+  5:{ key:"05", label:"5月", emoji:"🌿", theme:"関係づくり — つながりを耕す",
+      lead:"型が定着し始める時期。連休明けの不安定さに気を配りつつ、子ども同士・教師との関係を深める。",
+      items:[
+        {id:"m05a",cat:"seito", lv:2,t:"連休明けの子どもの様子（表情・欠席・人間関係）を丁寧に観察する"},
+        {id:"m05b",cat:"gakkyu",lv:2,t:"学級目標を掲示し、日々の声かけで繰り返し意識づける"},
+        {id:"m05c",cat:"seito", lv:2,t:"班・グループ活動を取り入れ、関わり合う場を意図的につくる"},
+        {id:"m05d",cat:"team",  lv:2,t:"授業参観・懇談で、保護者と顔の見える関係をつくる"},
+        {id:"m05e",cat:"jugyo", lv:2,t:"4月の型が崩れていないか点検し、必要なら再指導する"},
+        {id:"m05f",cat:"ningen",lv:1,t:"運動会など行事に向け、子どもと一緒に目標を共有する"},
+      ]},
+  6:{ key:"06", label:"6月", emoji:"🌧", theme:"魔の6月 — 緩みへの手当て",
+      lead:"緊張がほどけ学級が乱れやすい時期。小さなほころびを早めに見つけ、関係と規律を立て直す。",
+      items:[
+        {id:"m06a",cat:"gakkyu",lv:3,t:"私語・忘れ物・トラブルの兆しを早めに察知し、対応する"},
+        {id:"m06b",cat:"seito", lv:3,t:"いじめ/孤立のサインに注意し、人間関係を見取る（アンケート等）"},
+        {id:"m06c",cat:"gakkyu",lv:2,t:"うまくいっている行動を価値づけ、肯定的な空気を取り戻す"},
+        {id:"m06d",cat:"jugyo", lv:2,t:"授業に変化（活動・ペア・ICT）を入れ、だれる時間を減らす"},
+        {id:"m06e",cat:"anzen", lv:2,t:"梅雨・熱中症・衛生に配慮し、室内環境と健康観察を整える"},
+        {id:"m06f",cat:"team",  lv:1,t:"気になる事案を学年・管理職に早めに報告・相談する"},
+      ]},
+  7:{ key:"07", label:"7月", emoji:"📋", theme:"1学期のまとめ — 評価と振り返り",
+      lead:"成果を見取り言葉で返す月。指導と評価の一体化を確認し、1学期を子どもと共に振り返る。",
+      items:[
+        {id:"m07a",cat:"jugyo", lv:3,t:"指導と評価が対応しているか確認し、所見/通知表の材料を整理する"},
+        {id:"m07b",cat:"seito", lv:2,t:"一人一人の成長を具体的な言葉で本人に伝える"},
+        {id:"m07c",cat:"gakkyu",lv:2,t:"学級全体で1学期を振り返り、2学期のめあてにつなげる"},
+        {id:"m07d",cat:"team",  lv:2,t:"通知表/懇談で、保護者に成長と次の課題を丁寧に伝える"},
+        {id:"m07e",cat:"anzen", lv:1,t:"夏休みの安全・生活について具体的に指導する"},
+      ]},
+  8:{ key:"08", label:"8月", emoji:"☀", theme:"充電と仕込み — 教師自身の学び",
+      lead:"立ち止まって学び、2学期を構想する時期。無理せず休みつつ、研修と準備で力を蓄える。",
+      items:[
+        {id:"m08a",cat:"ningen",lv:2,t:"研修・読書で学んだことを、2学期の実践プランに落とし込む"},
+        {id:"m08b",cat:"jugyo", lv:2,t:"2学期最初の単元の教材研究・授業構想を進める"},
+        {id:"m08c",cat:"gakkyu",lv:1,t:"1学期の学級経営を振り返り、2学期に変える1点を決める"},
+        {id:"m08d",cat:"ningen",lv:1,t:"心身を休め、自分の健康とコンディションを整える"},
+      ]},
+  9:{ key:"09", label:"9月", emoji:"🍂", theme:"再スタート — 関係の再構築",
+      lead:"長期休み明けは黄金の3日間の再現を。生活リズムを戻し、行事を通じて学級の結束を高める。",
+      items:[
+        {id:"m09a",cat:"gakkyu",lv:3,t:"始業の語りと仕組みの再確認で、学級を再起動する"},
+        {id:"m09b",cat:"seito", lv:3,t:"夏休み明けの子どもの心身の変化に注意を払う（不登校の芽含む）"},
+        {id:"m09c",cat:"gakkyu",lv:2,t:"行事（運動会・発表会）を学級づくりに生かし、活躍の場を配る"},
+        {id:"m09d",cat:"jugyo", lv:2,t:"生活リズムと学習の型を、焦らず丁寧に戻す"},
+        {id:"m09e",cat:"team",  lv:1,t:"行事の予定・持ち物を保護者に分かりやすく連絡する"},
+      ]},
+  10:{ key:"10", label:"10月", emoji:"🎨", theme:"深まりと自治 — 子どもに任せる",
+      lead:"学級が成熟する時期。教師が抱えすぎず、子どもの自治・係活動・話し合いの力を育てる。",
+      items:[
+        {id:"m10a",cat:"gakkyu",lv:3,t:"係/当番/学級会など、子どもが自分たちで動く場面を増やす"},
+        {id:"m10b",cat:"jugyo", lv:2,t:"対話的な学び（話し合い・発表）の質を一段引き上げる"},
+        {id:"m10c",cat:"seito", lv:2,t:"中だるみ・人間関係の固定化に目を向け、関わりを編み直す"},
+        {id:"m10d",cat:"ningen",lv:1,t:"行事の振り返りを次の成長につなげる場をもつ"},
+      ]},
+  11:{ key:"11", label:"11月", emoji:"💬", theme:"個への眼差し — 一人一人を見取る",
+      lead:"個人面談・教育相談の時期。集団の中で見えにくい一人一人の内面に、丁寧に目を向ける。",
+      items:[
+        {id:"m11a",cat:"seito", lv:3,t:"面談前に各児童の「強み」と「気がかり」を整理しておく"},
+        {id:"m11b",cat:"team",  lv:2,t:"面談で得た家庭情報を、必要な範囲で学年と共有・連携する"},
+        {id:"m11c",cat:"seito", lv:2,t:"気になる子に個別の声かけ・関わりの時間を意識的につくる"},
+        {id:"m11d",cat:"gakkyu",lv:2,t:"学級の人間関係を点検し、孤立を生まない手立てを打つ"},
+        {id:"m11e",cat:"jugyo", lv:1,t:"つまずいている子への個別支援・補充を計画する"},
+      ]},
+  12:{ key:"12", label:"12月", emoji:"🎄", theme:"2学期のまとめ — 感謝と成長の確認",
+      lead:"1年で最も学級が育つ時期。2学期の成長を価値づけ、感謝で締めくくり、冬休みへ送り出す。",
+      items:[
+        {id:"m12a",cat:"jugyo", lv:2,t:"2学期の評価を整理し、成長を所見/通知表で具体的に伝える"},
+        {id:"m12b",cat:"gakkyu",lv:2,t:"2学期の成長を学級全体・個人に具体的な言葉で価値づける"},
+        {id:"m12c",cat:"seito", lv:2,t:"全員に「あなたを見ている」というメッセージを届ける"},
+        {id:"m12d",cat:"anzen", lv:1,t:"冬休みの安全・生活・SNS等について具体的に指導する"},
+        {id:"m12e",cat:"ningen",lv:1,t:"2学期の自分の実践を振り返り、3学期の重点を1つ決める"},
+      ]},
+  1:{ key:"01", label:"1月", emoji:"⛩", theme:"まとめへの助走 — 1年の集大成へ",
+      lead:"3学期は短く密度が高い。「学年のまとめ」を意識し、次学年に向けた力と自覚を育てる。",
+      items:[
+        {id:"m01a",cat:"gakkyu",lv:2,t:"3学期/1年のめあてを子どもと共有し、まとめの意識をもたせる"},
+        {id:"m01b",cat:"jugyo", lv:2,t:"学年の学習内容の定着を点検し、補充の計画を立てる"},
+        {id:"m01c",cat:"seito", lv:2,t:"冬休み明けの子どもの様子を観察し、生活リズムを整える"},
+        {id:"m01d",cat:"gakkyu",lv:1,t:"高学年は次学年・進学を見据えた自覚づくりを意識する"},
+      ]},
+  2:{ key:"02", label:"2月", emoji:"📁", theme:"自立への準備 — 任せて、引き継ぐ",
+      lead:"次の学年に向けて子どもの自立を促し、教師は引き継ぎの準備を始める。別れを少しずつ意識する月。",
+      items:[
+        {id:"m02a",cat:"gakkyu",lv:3,t:"子どもが自分たちで動ける場面を最大化し、自立を後押しする"},
+        {id:"m02b",cat:"team",  lv:3,t:"気になる子の情報を、次の担任への引き継ぎ資料として整理する"},
+        {id:"m02c",cat:"jugyo", lv:2,t:"未定着の学習内容を洗い出し、年度内の到達を目指す"},
+        {id:"m02d",cat:"seito", lv:2,t:"1年での一人一人の成長を確認し、伝える準備をする"},
+      ]},
+  3:{ key:"03", label:"3月", emoji:"🌷", theme:"別れと感謝 — 1年を締めくくる",
+      lead:"集大成の月。成長を子ども自身が実感できるように振り返り、感謝とともに次へ送り出す。",
+      items:[
+        {id:"m03a",cat:"gakkyu",lv:3,t:"1年の成長を学級全体・個人で振り返り、価値づける場をもつ"},
+        {id:"m03b",cat:"seito", lv:2,t:"一人一人に、成長と次への期待を言葉で伝える"},
+        {id:"m03c",cat:"team",  lv:3,t:"指導要録・引き継ぎ資料を漏れなく整え、次担任へつなぐ"},
+        {id:"m03d",cat:"gakkyu",lv:2,t:"教室・掲示・備品を整理し、気持ちよく次年度へ引き渡す"},
+        {id:"m03e",cat:"ningen",lv:2,t:"1年間の自分の実践を振り返り、来年度の成長課題を言語化する"},
+      ]},
+};
+// 月キー("2026-04")→月番号(4)
+function monthOf(ymStr){ return parseInt(ymStr.slice(5,7),10); }
+function curMonthKey(){ return todayStr().slice(0,7); }
+function monthData(ymStr){ return MONTHLY[monthOf(ymStr)]; }
+function monthItemById(itemId){
+  for(const k in MONTHLY){ const f=MONTHLY[k].items.find(i=>i.id===itemId); if(f) return f; }
+  return null;
+}
+
 /* ---------------------- quotes ---------------------- */
 const QUOTES = [
   {t:"むずかしいことをやさしく、やさしいことをふかく、ふかいことをおもしろく。", s:"井上ひさし（本書より）"},
@@ -482,6 +642,52 @@ function applyXp(p, gain){
   return levels;
 }
 
+/* 月次チェックの ON/OFF トグル（XP連動） */
+function toggleMonthCheck(mk, itemId){
+  const it = monthItemById(itemId); if(!it) return;
+  if(!state.monthChecks[mk]) state.monthChecks[mk]={};
+  const checks = state.monthChecks[mk];
+  const p = state.player;
+  const wasOn = !!checks[itemId];
+  const prevLevel = p.level;
+  const gain = XP[it.lv];
+
+  if(wasOn){
+    // OFF に戻す：XP・統計を巻き戻し（レベルは下げない・simの安全のため）
+    delete checks[itemId];
+    p.totalXp = Math.max(0, p.totalXp - gain);
+    p.xp = Math.max(0, p.xp - gain);
+    state.stats[it.cat] = Math.max(0, (state.stats[it.cat]||0) - gain);
+    save(); render(); toast("チェックを外しました（-"+gain+"xp）");
+    return;
+  }
+
+  // ON にする：XP付与
+  checks[itemId] = true;
+  const levels = applyXp(p, gain);
+  state.stats[it.cat] = (state.stats[it.cat]||0) + gain;
+
+  // 月コンプリート判定（初回のみボーナス）
+  const md = MONTHLY[ monthOf(mk) ];
+  const allDone = md.items.every(i=> checks[i.id]);
+  let bonusMsg = "";
+  if(allDone && !state.monthBonus[mk]){
+    state.monthBonus[mk] = true;
+    const bonus = 40;
+    const bl = applyXp(p, bonus);
+    bonusMsg = "🎖 "+md.label+"の全項目達成！ボーナス +"+bonus+"xp";
+    save(); render();
+    // お祝い（レベルアップも反映）
+    setTimeout(()=> toast(bonusMsg), 100);
+    if((levels+bl)>0) setTimeout(()=> toast("🎊 レベルアップ！ Lv."+p.level), 1400);
+    return;
+  }
+
+  save(); render();
+  if(levels>0){ toast("🎊 レベルアップ！ Lv."+p.level+"（+"+gain+"xp）"); }
+  else { toast("チェック！ +"+gain+"xp"); }
+}
+
 /* ---------------------- badges ---------------------- */
 const BADGES = [
   {id:"first", ico:"🌱", n:"はじめの一歩", d:"1日記録した",  ok:s=> s.player.daysDone>=1},
@@ -507,6 +713,7 @@ function fmtJP(str){ const d=new Date(str+"T00:00:00"); const w=["日","月","�
 
 /* ---------------------- state ---------------------- */
 let state = null;
+let viewMonthKey = null; // 月次レビューで表示中の月キー（null=今月）
 function defaultState(){
   return {
     setup:false,
@@ -519,7 +726,10 @@ function defaultState(){
     history:{},
     tab:"today",
     yaraka:[],       // [{date, what, next, xp}]
-    weekNotes:{}     // {"2026-W23": "来週の重点テキスト"}
+    weekNotes:{},    // {"2026-W23": "来週の重点テキスト"}
+    monthChecks:{},  // {"2026-04": {itemId:true,...}}
+    monthNotes:{},   // {"2026-04": {review:"今月の所感", outlook:"翌月の見通し"}}
+    monthBonus:{}    // {"2026-04": true}  ← 月コンプボーナス受領済み
   };
 }
 function load(){
@@ -530,6 +740,9 @@ function load(){
   if(state.tab===undefined) state.tab="today";
   if(!state.yaraka) state.yaraka=[];
   if(!state.weekNotes) state.weekNotes={};
+  if(!state.monthChecks) state.monthChecks={};
+  if(!state.monthNotes) state.monthNotes={};
+  if(!state.monthBonus) state.monthBonus={};
 }
 function save(){ store.set(KEY, JSON.stringify(state)); }
 
@@ -953,12 +1166,90 @@ function renderRecords(){
   +   '<div class="cal">'+cols+'</div>'
   +   '<div class="legend">すくない <i class="cal-cell"></i><i class="cal-cell t1"></i><i class="cal-cell t2"></i><i class="cal-cell t3"></i> たくさん</div>'
   + '</div>'
+  + renderMonthly()
+  + renderWeeklyReview()
   + '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--ember)">📝</span><h2>ふりかえりログ</h2><span class="sub">新しい順</span></div>'
   +   log
   + '</div>'
-  + renderWeeklyReview()
   + renderYarakaLog();
+}
+
+/* ---------- MONTHLY REVIEW ---------- */
+function renderMonthly(){
+  const nowKey = curMonthKey();
+  const vk = viewMonthKey || nowKey;
+  const md = monthData(vk);
+  if(!md) return '';
+  const checks = state.monthChecks[vk] || {};
+  const doneN = md.items.filter(it=> checks[it.id]).length;
+  const totN = md.items.length;
+  const pct = totN>0? Math.round(doneN/totN*100):0;
+  const isComplete = doneN===totN && totN>0;
+
+  // 月ナビ（前月/翌月）— start月(4月始まり,前年4月)より前と、今月より後ろには行かない
+  const prevK = shiftMonth(vk,-1), nextK = shiftMonth(vk,1);
+  const minK = startMonthKey();
+  const canPrev = prevK >= minK;
+  const canNext = nextK <= nowKey;
+  const yy = vk.slice(0,4), mm = parseInt(vk.slice(5,7),10);
+
+  let items = md.items.map(it=>{
+    const on = !!checks[it.id]; const c=CATS[it.cat];
+    const stars="★".repeat(it.lv)+"☆".repeat(3-it.lv);
+    return '<div class="mcheck'+(on?' on':'')+'" data-mcheck="'+it.id+'" data-mk="'+vk+'">'
+      + '<div class="mc-box">'+(on?'✓':'')+'</div>'
+      + '<span class="mc-cat">'+c.icon+'</span>'
+      + '<div class="mc-body"><div class="mc-text">'+esc(it.t)+'</div>'
+      + '<div class="mc-meta"><span style="color:'+c.color+'">'+c.label+'</span><span style="color:'+c.color+'">'+stars+'</span><span class="mc-xp">+'+XP[it.lv]+'xp</span></div>'
+      + '</div></div>';
+  }).join('');
+
+  const notes = state.monthNotes[vk] || {review:"",outlook:""};
+  // 翌月の見通しのリード（次月のテーマを示す）
+  const nextMd = MONTHLY[ monthOf(nextK) ];
+  const outlookHint = nextMd ? '次は「'+nextMd.label+'：'+nextMd.theme.split(" — ")[0]+'」' : '';
+
+  return '<div class="card">'
+    + '<div class="eyebrow"><span class="pdca-chip" style="background:var(--indigo-2)">📅</span><h2>月次レビュー</h2><span class="sub">学級経営の12か月</span></div>'
+    + '<div class="month-nav">'
+    +   '<button data-mnav="'+prevK+'"'+(canPrev?'':' disabled')+'>← 前の月</button>'
+    +   '<span class="mn-cur">'+yy+'年 '+mm+'月</span>'
+    +   '<button data-mnav="'+nextK+'"'+(canNext?'':' disabled')+'>次の月 →</button>'
+    + '</div>'
+    + '<div class="month-hero">'
+    +   '<div class="mh-emoji">'+md.emoji+'</div>'
+    +   '<div class="mh-label">'+md.label+' の学級経営</div>'
+    +   '<div class="mh-theme">'+esc(md.theme)+'</div>'
+    +   '<div class="mh-lead">'+esc(md.lead)+'</div>'
+    +   '<div class="month-prog"><div class="mp-bar"><i style="width:'+pct+'%"></i></div><span class="mp-txt">'+doneN+' / '+totN+'</span></div>'
+    + '</div>'
+    + (isComplete? '<div style="text-align:center"><span class="mcomplete-badge">🎖 今月のチェックリスト達成！</span></div>':'')
+    + '<div class="mcheck-list">'+items+'</div>'
+    + '<div class="month-review-area">'
+    +   '<div class="mra-h">✍️ 今月の振り返り・翌月の見通し</div>'
+    +   '<div class="field"><label>今月の所感（C：何が育ったか・課題は何か）</label>'
+    +     '<textarea id="mrev_'+vk+'" rows="3" placeholder="例：6月の緩みに早く気づけた。授業の中だるみが課題。">'+esc(notes.review)+'</textarea></div>'
+    +   '<div class="field"><label>翌月の見通し（A：来月の重点を1つ）'+(outlookHint?'　<span style="color:var(--ink-faint);font-weight:400">'+outlookHint+'</span>':'')+'</label>'
+    +     '<textarea id="mout_'+vk+'" rows="3" placeholder="例：7月は評価と1学期のまとめ。所見の材料を毎週ためる。">'+esc(notes.outlook)+'</textarea></div>'
+    +   '<button class="month-save" data-msave="'+vk+'">この月の振り返りを保存</button>'
+    + '</div>'
+    + '</div>';
+}
+
+// 月キー演算
+function shiftMonth(ymStr, n){
+  let y=parseInt(ymStr.slice(0,4),10), m=parseInt(ymStr.slice(5,7),10)+n;
+  while(m<1){ m+=12; y--; } while(m>12){ m-=12; y++; }
+  return y+"-"+String(m).padStart(2,"0");
+}
+// 利用開始月（記録開始月、なければ今月）。前年4月まで遡れれば十分。
+function startMonthKey(){
+  const days=Object.keys(state.history).sort();
+  let base = days.length? days[0].slice(0,7) : (state.player.startDate||todayStr()).slice(0,7);
+  // 最大でも12か月前までしか遡らせない
+  const limit = shiftMonth(curMonthKey(), -11);
+  return base < limit ? limit : base;
 }
 
 function isoWeek(str){
@@ -1191,6 +1482,17 @@ function bind(){
   app.querySelectorAll("[data-wk]").forEach(b=> b.onclick=()=>{
     const wk=b.dataset.wk, el=document.getElementById("wn_"+wk);
     if(el){ state.weekNotes[wk]=el.value.trim(); save(); toast("来週の重点を保存しました 📆"); }
+  });
+  // 月次チェック（XP連動）
+  app.querySelectorAll("[data-mcheck]").forEach(b=> b.onclick=()=>{ toggleMonthCheck(b.dataset.mk, b.dataset.mcheck); });
+  // 月ナビ
+  app.querySelectorAll("[data-mnav]").forEach(b=> b.onclick=()=>{ if(b.disabled) return; viewMonthKey=b.dataset.mnav; render(); });
+  // 月次レビュー保存
+  app.querySelectorAll("[data-msave]").forEach(b=> b.onclick=()=>{
+    const mk=b.dataset.msave;
+    const rev=document.getElementById("mrev_"+mk), out=document.getElementById("mout_"+mk);
+    state.monthNotes[mk]={ review:(rev?rev.value.trim():""), outlook:(out?out.value.trim():"") };
+    save(); toast("今月の振り返りを保存しました 📅");
   });
   // AIプロンプトコピーボタン
   const aib=document.getElementById("ai_copy_btn");
