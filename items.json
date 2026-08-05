@@ -1,0 +1,2175 @@
+{
+ "version": "1.0",
+ "title": "心理的安全性のある学級・学年づくり 実践チェックリスト",
+ "schema": {
+  "type": {
+   "setup": "一度やれば完了する仕込み。年度内はチェックを保持",
+   "routine": "継続する行動。チェックは月初にリセット",
+   "review": "定期的に発生する実施・点検。該当月に自動で立つ"
+  },
+  "months": "実行月。4=4月。8月は長期休業のためroutineからは除外",
+  "reviewMonths": "setupで作った仕組みを見直す月。月別ビューにリマインドとして出す",
+  "cycle": "routineの回転周期。daily/weekly/monthly",
+  "core": "初期表示に出す最小セット。falseは「もっと見る」の内側",
+  "scope": "class=担任個人でチェック / grade=学年でチェック",
+  "week": "4月のsetupのみ。1=始業式週 / 2=第2週 / 3=第3〜4週"
+ },
+ "categories": [
+  {
+   "id": 1,
+   "name": "学級開き",
+   "subtitle": "年度スタートの2〜3週間で基盤をつくるフェーズ"
+  },
+  {
+   "id": 2,
+   "name": "日常の仕掛け",
+   "subtitle": "毎日・毎週の積み重ねで安心感を育てるフェーズ"
+  },
+  {
+   "id": 3,
+   "name": "まちがい大歓迎",
+   "subtitle": "挑戦と失敗を安全にするための仕込み"
+  },
+  {
+   "id": 4,
+   "name": "多様な参加",
+   "subtitle": "発言・表現のハードルを下げる工夫"
+  },
+  {
+   "id": 5,
+   "name": "早期発見",
+   "subtitle": "孤立や排除を見逃さないためのしくみ"
+  },
+  {
+   "id": 6,
+   "name": "学年連携",
+   "subtitle": "学級を越えて安心感を支える体制づくり"
+  },
+  {
+   "id": 7,
+   "name": "教師のかかわり方",
+   "subtitle": "日々の言葉かけと姿勢の積み重ね"
+  }
+ ],
+ "items": [
+  {
+   "id": "1-1-1",
+   "cat": 1,
+   "block": "学級目標を子どもの言葉でつくる",
+   "text": "学級目標づくりの時間を年度始め1週目の時間割に確保する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04d"
+  },
+  {
+   "id": "1-1-2",
+   "cat": 1,
+   "block": "学級目標を子どもの言葉でつくる",
+   "text": "「どんなクラスにしたいか」を一人1枚ふせんに書かせる",
+   "prep": "ふせん(人数分)",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04d"
+  },
+  {
+   "id": "1-1-3",
+   "cat": 1,
+   "block": "学級目標を子どもの言葉でつくる",
+   "text": "ふせんを黒板や模造紙に貼り出し、似た意見をグループ化する",
+   "prep": "模造紙・マグネット",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04d"
+  },
+  {
+   "id": "1-1-4",
+   "cat": 1,
+   "block": "学級目標を子どもの言葉でつくる",
+   "text": "グループ化したキーワードから候補を3〜5個に絞り込む",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04d"
+  },
+  {
+   "id": "1-1-5",
+   "cat": 1,
+   "block": "学級目標を子どもの言葉でつくる",
+   "text": "候補について話し合い、多数決かコンセンサスで1つに決定する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04d"
+  },
+  {
+   "id": "1-1-6",
+   "cat": 1,
+   "block": "学級目標を子どもの言葉でつくる",
+   "text": "決定した目標を大きな文字で画用紙などに書く",
+   "prep": "画用紙・マーカー",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04d"
+  },
+  {
+   "id": "1-1-7",
+   "cat": 1,
+   "block": "学級目標を子どもの言葉でつくる",
+   "text": "教室内の目立つ場所に掲示する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04d"
+  },
+  {
+   "id": "1-1-8",
+   "cat": 1,
+   "block": "学級目標を子どもの言葉でつくる",
+   "text": "目標を振り返る日を学期末など年間予定に入れておく",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "reviewMonths": [
+    7,
+    12,
+    3
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04d"
+  },
+  {
+   "id": "1-2-1",
+   "cat": 1,
+   "block": "ルールを子ども自身が考えてつくる",
+   "text": "「困ったときどうする?」というテーマで小グループ討議の時間を設定する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04b"
+  },
+  {
+   "id": "1-2-2",
+   "cat": 1,
+   "block": "ルールを子ども自身が考えてつくる",
+   "text": "グループごとの意見を短冊に書かせて黒板に集める",
+   "prep": "短冊・マジック",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04b"
+  },
+  {
+   "id": "1-2-3",
+   "cat": 1,
+   "block": "ルールを子ども自身が考えてつくる",
+   "text": "重複する意見を整理し5〜7項目程度にまとめる",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04b"
+  },
+  {
+   "id": "1-2-4",
+   "cat": 1,
+   "block": "ルールを子ども自身が考えてつくる",
+   "text": "まとめたルール案を学級全体で確認し合意を取る",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04b"
+  },
+  {
+   "id": "1-2-5",
+   "cat": 1,
+   "block": "ルールを子ども自身が考えてつくる",
+   "text": "決定したルールを掲示物として作成する",
+   "prep": "画用紙・マーカー",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04b"
+  },
+  {
+   "id": "1-2-6",
+   "cat": 1,
+   "block": "ルールを子ども自身が考えてつくる",
+   "text": "掲示物を教室の見やすい位置に掲示する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04b"
+  },
+  {
+   "id": "1-2-7",
+   "cat": 1,
+   "block": "ルールを子ども自身が考えてつくる",
+   "text": "月1回、ルールが機能しているか振り返る時間を学級会に組み込む",
+   "prep": "",
+   "type": "review",
+   "months": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "monthly",
+   "core": true,
+   "scope": "class",
+   "parent": "m04b"
+  },
+  {
+   "id": "1-3-1",
+   "cat": 1,
+   "block": "関係づくりワークを最初の2週間に配置する",
+   "text": "週案に関係づくりワークの時間を最初の2週間分、具体的に書き込む",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m05c"
+  },
+  {
+   "id": "1-3-2",
+   "cat": 1,
+   "block": "関係づくりワークを最初の2週間に配置する",
+   "text": "他己紹介のペアをくじ引きなど恣意性のない方法で決めておく",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m05c"
+  },
+  {
+   "id": "1-3-3",
+   "cat": 1,
+   "block": "関係づくりワークを最初の2週間に配置する",
+   "text": "インタビュー用の質問項目シートを作成し人数分印刷する",
+   "prep": "インタビューシート",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m05c"
+  },
+  {
+   "id": "1-3-4",
+   "cat": 1,
+   "block": "関係づくりワークを最初の2週間に配置する",
+   "text": "インタビュー→発表の時間配分を決めておく",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m05c"
+  },
+  {
+   "id": "1-3-5",
+   "cat": 1,
+   "block": "関係づくりワークを最初の2週間に配置する",
+   "text": "実施後に一言感想を共有する時間を設ける",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m05c"
+  },
+  {
+   "id": "1-4-1",
+   "cat": 1,
+   "block": "係活動・当番活動を全員参加型にする",
+   "text": "昨年度までの係一覧を見直し、人数に対して役割数が足りているか確認する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04b"
+  },
+  {
+   "id": "1-4-2",
+   "cat": 1,
+   "block": "係活動・当番活動を全員参加型にする",
+   "text": "一人一役になるよう係・当番の種類と人数を設計し直す",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04b"
+  },
+  {
+   "id": "1-4-3",
+   "cat": 1,
+   "block": "係活動・当番活動を全員参加型にする",
+   "text": "係活動の内容を一覧表にして掲示する",
+   "prep": "一覧表(模造紙など)",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04b"
+  },
+  {
+   "id": "1-4-4",
+   "cat": 1,
+   "block": "係活動・当番活動を全員参加型にする",
+   "text": "係活動が機能しているか月1回学級会で振り返る",
+   "prep": "",
+   "type": "review",
+   "months": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "monthly",
+   "core": true,
+   "scope": "class",
+   "parent": "m04b"
+  },
+  {
+   "id": "1-4-5",
+   "cat": 1,
+   "block": "係活動・当番活動を全員参加型にする",
+   "text": "係活動の交代・見直しのタイミングを学期ごとなど、あらかじめ決めておく",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "reviewMonths": [
+    9,
+    1
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04b"
+  },
+  {
+   "id": "1-5-1",
+   "cat": 1,
+   "block": "構成的グループエンカウンター(SGE)を取り入れる",
+   "text": "書籍や研修資料からSGEのエクササイズを3〜5個選定する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 3,
+   "parent": "m05c"
+  },
+  {
+   "id": "1-5-2",
+   "cat": 1,
+   "block": "構成的グループエンカウンター(SGE)を取り入れる",
+   "text": "年間指導計画に実施時期を割り振る(学級開き直後、長期休み明けなど)",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 3,
+   "parent": "m05c"
+  },
+  {
+   "id": "1-5-3",
+   "cat": 1,
+   "block": "構成的グループエンカウンター(SGE)を取り入れる",
+   "text": "各エクササイズに必要な用紙やタイマーなどを準備する",
+   "prep": "エクササイズ教材",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "reviewMonths": [
+    8
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 3,
+   "parent": "m05c"
+  },
+  {
+   "id": "1-5-4",
+   "cat": 1,
+   "block": "構成的グループエンカウンター(SGE)を取り入れる",
+   "text": "実施後の振り返りシートを用意する",
+   "prep": "振り返りシート",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 3,
+   "parent": "m05c"
+  },
+  {
+   "id": "1-5-5",
+   "cat": 1,
+   "block": "構成的グループエンカウンター(SGE)を取り入れる",
+   "text": "実施記録を残し、学年会で他クラスと共有する",
+   "prep": "",
+   "type": "review",
+   "months": [
+    5,
+    9,
+    1
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "grade",
+   "parent": "m05c"
+  },
+  {
+   "id": "2-1-1",
+   "cat": 2,
+   "block": "朝・帰りの会での「いいことシェア」",
+   "text": "朝の会・帰りの会に「今日のいいこと」の時間を1分程度組み込む",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04i"
+  },
+  {
+   "id": "2-1-2",
+   "cat": 2,
+   "block": "朝・帰りの会での「いいことシェア」",
+   "text": "発表順(日直・出席番号順など)をあらかじめ決めておく",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04i"
+  },
+  {
+   "id": "2-1-3",
+   "cat": 2,
+   "block": "朝・帰りの会での「いいことシェア」",
+   "text": "「言えなければパスもOK」というルールを子どもに伝える",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04i"
+  },
+  {
+   "id": "2-1-4",
+   "cat": 2,
+   "block": "朝・帰りの会での「いいことシェア」",
+   "text": "継続したい場合は「いいこと」を記録する一覧表を教室に用意する",
+   "prep": "記録用紙",
+   "type": "setup",
+   "months": [
+    5
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "parent": "m04i"
+  },
+  {
+   "id": "2-2-1",
+   "cat": 2,
+   "block": "振り返りジャーナルへの個別返信",
+   "text": "ジャーナル用のノートまたはプリントを人数分用意する",
+   "prep": "ジャーナルノート",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 2,
+   "parent": "m04j"
+  },
+  {
+   "id": "2-2-2",
+   "cat": 2,
+   "block": "振り返りジャーナルへの個別返信",
+   "text": "記入の頻度(毎日/週2回など)を決めて時間割に組み込む",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 2,
+   "parent": "m04j"
+  },
+  {
+   "id": "2-2-3",
+   "cat": 2,
+   "block": "振り返りジャーナルへの個別返信",
+   "text": "一言でも必ず全員に返信するというルールを自分に課す",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "daily",
+   "core": true,
+   "scope": "class",
+   "mission": "ps1",
+   "parent": "m04j"
+  },
+  {
+   "id": "2-2-4",
+   "cat": 2,
+   "block": "振り返りジャーナルへの個別返信",
+   "text": "返信にかける時間を確保する(昼休みや放課後15分など)",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "weekly",
+   "core": false,
+   "scope": "class",
+   "mission": "ps2",
+   "parent": "m04j"
+  },
+  {
+   "id": "2-2-5",
+   "cat": 2,
+   "block": "振り返りジャーナルへの個別返信",
+   "text": "気になる記述があった場合の相談先(養護教諭・管理職)を確認しておく",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 2,
+   "parent": "m04j"
+  },
+  {
+   "id": "2-3-1",
+   "cat": 2,
+   "block": "「ふわふわ言葉・ちくちく言葉」の掲示",
+   "text": "ふわふわ言葉・ちくちく言葉の具体例を子どもと一緒に出し合う",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 2,
+   "parent": "m04k"
+  },
+  {
+   "id": "2-3-2",
+   "cat": 2,
+   "block": "「ふわふわ言葉・ちくちく言葉」の掲示",
+   "text": "出てきた言葉を画用紙や模造紙にまとめる",
+   "prep": "画用紙・模造紙",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 2,
+   "parent": "m04k"
+  },
+  {
+   "id": "2-3-3",
+   "cat": 2,
+   "block": "「ふわふわ言葉・ちくちく言葉」の掲示",
+   "text": "掲示物を教室内の目立つ場所に貼る",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 2,
+   "parent": "m04k"
+  },
+  {
+   "id": "2-3-4",
+   "cat": 2,
+   "block": "「ふわふわ言葉・ちくちく言葉」の掲示",
+   "text": "月1回など定期的に、掲示内容を振り返る時間を学級会に組み込む",
+   "prep": "",
+   "type": "review",
+   "months": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "monthly",
+   "core": false,
+   "scope": "class",
+   "parent": "m04k"
+  },
+  {
+   "id": "2-4-1",
+   "cat": 2,
+   "block": "ほめ言葉のシャワー/サンクスカード",
+   "text": "サンクスカード用の小さなカードを人数分×複数枚印刷しカットする",
+   "prep": "カード用紙",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "reviewMonths": [
+    9,
+    1
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 3,
+   "parent": "m05g"
+  },
+  {
+   "id": "2-4-2",
+   "cat": 2,
+   "block": "ほめ言葉のシャワー/サンクスカード",
+   "text": "カードを渡すボックスや掲示スペースを教室に設置する",
+   "prep": "回収ボックス",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 3,
+   "parent": "m05g"
+  },
+  {
+   "id": "2-4-3",
+   "cat": 2,
+   "block": "ほめ言葉のシャワー/サンクスカード",
+   "text": "実施頻度(週1回など)を決めて時間割・帯時間に組み込む",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 3,
+   "parent": "m05g"
+  },
+  {
+   "id": "2-4-4",
+   "cat": 2,
+   "block": "ほめ言葉のシャワー/サンクスカード",
+   "text": "「ほめ言葉のシャワー」の対象児童を決める順番表を作る",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    5
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "parent": "m05g"
+  },
+  {
+   "id": "2-4-5",
+   "cat": 2,
+   "block": "ほめ言葉のシャワー/サンクスカード",
+   "text": "カードを定期的に回収・整理し、対象児童に渡すタイミングを決める",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "weekly",
+   "core": false,
+   "scope": "class",
+   "mission": "ps3",
+   "parent": "m05g"
+  },
+  {
+   "id": "2-5-1",
+   "cat": 2,
+   "block": "クラス会議",
+   "text": "クラス会議の頻度(週1回など)を年間計画に組み込む",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 3,
+   "parent": "m10a"
+  },
+  {
+   "id": "2-5-2",
+   "cat": 2,
+   "block": "クラス会議",
+   "text": "議題を集める「議題箱」を教室に設置する",
+   "prep": "議題箱",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 3,
+   "parent": "m10a"
+  },
+  {
+   "id": "2-5-3",
+   "cat": 2,
+   "block": "クラス会議",
+   "text": "司会・記録などの役割分担表を作る",
+   "prep": "役割分担表",
+   "type": "setup",
+   "months": [
+    5
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "parent": "m10a"
+  },
+  {
+   "id": "2-5-4",
+   "cat": 2,
+   "block": "クラス会議",
+   "text": "話し合いの基本フォーマット(問題共有→意見出し→解決策決定)を掲示物にする",
+   "prep": "掲示物",
+   "type": "setup",
+   "months": [
+    5
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "parent": "m10a"
+  },
+  {
+   "id": "2-5-5",
+   "cat": 2,
+   "block": "クラス会議",
+   "text": "決定事項を記録し、次回実施状況を確認するしくみを作る",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    5
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "parent": "m10a"
+  },
+  {
+   "id": "3-1-1",
+   "cat": 3,
+   "block": "「まちがいは宝物」をスローガンとして明示する",
+   "text": "スローガンを子どもと一緒に掲示物として作成する",
+   "prep": "画用紙・マーカー",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04l"
+  },
+  {
+   "id": "3-1-2",
+   "cat": 3,
+   "block": "「まちがいは宝物」をスローガンとして明示する",
+   "text": "教室の目立つ場所(黒板上部など)に掲示する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04l"
+  },
+  {
+   "id": "3-1-3",
+   "cat": 3,
+   "block": "「まちがいは宝物」をスローガンとして明示する",
+   "text": "学級開きの際にスローガンの意味を説明する時間を設ける",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04l"
+  },
+  {
+   "id": "3-2-1",
+   "cat": 3,
+   "block": "誤答時のリアクションルールを事前に決めておく",
+   "text": "誤答が出たときにどう反応するかを子どもと話し合う時間を設定する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04e"
+  },
+  {
+   "id": "3-2-2",
+   "cat": 3,
+   "block": "誤答時のリアクションルールを事前に決めておく",
+   "text": "決まったリアクション(拍手・「ナイスチャレンジ」など)を掲示物にする",
+   "prep": "掲示物",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04e"
+  },
+  {
+   "id": "3-2-3",
+   "cat": 3,
+   "block": "誤答時のリアクションルールを事前に決めておく",
+   "text": "教師自身がリアクション例をロールプレイで示す",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 1,
+   "parent": "m04e"
+  },
+  {
+   "id": "3-2-4",
+   "cat": 3,
+   "block": "誤答時のリアクションルールを事前に決めておく",
+   "text": "実際に誤答が出た際、決めたリアクションを教師が率先して行う",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "daily",
+   "core": true,
+   "scope": "class",
+   "mission": "ps4",
+   "parent": "m04e"
+  },
+  {
+   "id": "3-3-1",
+   "cat": 3,
+   "block": "教師自身が失敗とリカバリーを見せる",
+   "text": "意図的に間違えたり困った様子を見せる場面を授業内に用意する",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "monthly",
+   "core": false,
+   "scope": "class",
+   "mission": "ps5",
+   "parent": "m05h"
+  },
+  {
+   "id": "3-3-2",
+   "cat": 3,
+   "block": "教師自身が失敗とリカバリーを見せる",
+   "text": "間違えたときにどう修正するかを声に出して見せる",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "weekly",
+   "core": false,
+   "scope": "class",
+   "mission": "ps6",
+   "parent": "m05h"
+  },
+  {
+   "id": "3-3-3",
+   "cat": 3,
+   "block": "教師自身が失敗とリカバリーを見せる",
+   "text": "自分の失敗談を子どもに話す機会を年に数回設ける",
+   "prep": "",
+   "type": "review",
+   "months": [
+    5,
+    9,
+    12
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "parent": "m05h"
+  },
+  {
+   "id": "3-4-1",
+   "cat": 3,
+   "block": "結果よりプロセス・努力を認める言葉かけ",
+   "text": "プロセスを認める言葉かけの具体例リストを自分用に作っておく",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 2,
+   "parent": "m06c"
+  },
+  {
+   "id": "3-4-2",
+   "cat": 3,
+   "block": "結果よりプロセス・努力を認める言葉かけ",
+   "text": "授業中、取り組み方に触れる声かけを1日1回は意識して行う",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "daily",
+   "core": true,
+   "scope": "class",
+   "mission": "ps7",
+   "parent": "m06c"
+  },
+  {
+   "id": "3-4-3",
+   "cat": 3,
+   "block": "結果よりプロセス・努力を認める言葉かけ",
+   "text": "通知表や個人面談のコメントでも、過程に触れる記述を心がける",
+   "prep": "",
+   "type": "review",
+   "months": [
+    7,
+    12,
+    3
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "parent": "m06c"
+  },
+  {
+   "id": "4-1-1",
+   "cat": 4,
+   "block": "挙手以外の意思表示手段を用意する",
+   "text": "賛成・反対・保留を示すカードを人数分作成する",
+   "prep": "色分けカード",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 3,
+   "parent": "m06d"
+  },
+  {
+   "id": "4-1-2",
+   "cat": 4,
+   "block": "挙手以外の意思表示手段を用意する",
+   "text": "ホワイトボードやミニボードを人数分用意する",
+   "prep": "ミニホワイトボード",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 3,
+   "parent": "m06d"
+  },
+  {
+   "id": "4-1-3",
+   "cat": 4,
+   "block": "挙手以外の意思表示手段を用意する",
+   "text": "使用するタイミングを授業計画に組み込む",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    5
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "parent": "m06d"
+  },
+  {
+   "id": "4-1-4",
+   "cat": 4,
+   "block": "挙手以外の意思表示手段を用意する",
+   "text": "使い方のルールを子どもに説明する時間を設ける",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    5
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "parent": "m06d"
+  },
+  {
+   "id": "4-2-1",
+   "cat": 4,
+   "block": "ペア→グループ→全体の順で発言のハードルを下げる",
+   "text": "発問の際、まずペアで話す時間を1分程度確保する型を授業案に組み込む",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    5
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "parent": "m10b"
+  },
+  {
+   "id": "4-2-2",
+   "cat": 4,
+   "block": "ペア→グループ→全体の順で発言のハードルを下げる",
+   "text": "ペア→グループ(4人)→全体という流れを週案に明記する",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "weekly",
+   "core": false,
+   "scope": "class",
+   "mission": "ps8",
+   "parent": "m10b"
+  },
+  {
+   "id": "4-2-3",
+   "cat": 4,
+   "block": "ペア→グループ→全体の順で発言のハードルを下げる",
+   "text": "「ペアで確認できたことを言うだけでいい」というルールを共有する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    5
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "parent": "m10b"
+  },
+  {
+   "id": "4-3-1",
+   "cat": 4,
+   "block": "書く・話す・作るなど選べる課題設計",
+   "text": "単元ごとに複数の表現方法(書く/話す/作る)を用意できないか教材研究の際に検討する",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "monthly",
+   "core": false,
+   "scope": "class",
+   "mission": "ps9",
+   "parent": "m05i"
+  },
+  {
+   "id": "4-3-2",
+   "cat": 4,
+   "block": "書く・話す・作るなど選べる課題設計",
+   "text": "選択制の課題プリントやワークシートを準備する",
+   "prep": "選択制プリント",
+   "type": "routine",
+   "months": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "monthly",
+   "core": false,
+   "scope": "class",
+   "mission": "ps10",
+   "parent": "m05i"
+  },
+  {
+   "id": "4-3-3",
+   "cat": 4,
+   "block": "書く・話す・作るなど選べる課題設計",
+   "text": "選んだ理由を確認する時間を設ける",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "monthly",
+   "core": false,
+   "scope": "class",
+   "mission": "ps11",
+   "parent": "m05i"
+  },
+  {
+   "id": "5-1-1",
+   "cat": 5,
+   "block": "Q-U(学級満足度調査)を学期に1〜2回実施",
+   "text": "Q-U実施の日程を学年の年間計画に組み込む",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "grade",
+   "week": 3,
+   "parent": "m06b"
+  },
+  {
+   "id": "5-1-2",
+   "cat": 5,
+   "block": "Q-U(学級満足度調査)を学期に1〜2回実施",
+   "text": "質問紙を人数分印刷する(学年でまとめて準備できるか確認する)",
+   "prep": "Q-U質問紙",
+   "type": "review",
+   "months": [
+    6,
+    11
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "grade",
+   "parent": "m06b"
+  },
+  {
+   "id": "5-1-3",
+   "cat": 5,
+   "block": "Q-U(学級満足度調査)を学期に1〜2回実施",
+   "text": "実施のねらいを子どもに説明する文言を用意する",
+   "prep": "",
+   "type": "review",
+   "months": [
+    6,
+    11
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "parent": "m06b"
+  },
+  {
+   "id": "5-1-4",
+   "cat": 5,
+   "block": "Q-U(学級満足度調査)を学期に1〜2回実施",
+   "text": "実施時間を確保する(20〜30分程度)",
+   "prep": "",
+   "type": "review",
+   "months": [
+    6,
+    11
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "parent": "m06b"
+  },
+  {
+   "id": "5-1-5",
+   "cat": 5,
+   "block": "Q-U(学級満足度調査)を学期に1〜2回実施",
+   "text": "集計し、孤立傾向・要配慮の児童をリストアップする",
+   "prep": "",
+   "type": "review",
+   "months": [
+    6,
+    11
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "parent": "m06b"
+  },
+  {
+   "id": "5-1-6",
+   "cat": 5,
+   "block": "Q-U(学級満足度調査)を学期に1〜2回実施",
+   "text": "結果を学年会・生徒指導部などで共有する",
+   "prep": "",
+   "type": "review",
+   "months": [
+    6,
+    11
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "grade",
+   "parent": "m06b"
+  },
+  {
+   "id": "5-1-7",
+   "cat": 5,
+   "block": "Q-U(学級満足度調査)を学期に1〜2回実施",
+   "text": "気になる児童への具体的対応(声かけ・座席配慮など)を計画する",
+   "prep": "",
+   "type": "review",
+   "months": [
+    6,
+    11
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "parent": "m06b"
+  },
+  {
+   "id": "5-2-1",
+   "cat": 5,
+   "block": "「なやみポスト」の設置",
+   "text": "ポスト(箱)を用意し教室内に設置する",
+   "prep": "箱",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 2,
+   "parent": "m04m"
+  },
+  {
+   "id": "5-2-2",
+   "cat": 5,
+   "block": "「なやみポスト」の設置",
+   "text": "相談用紙(無記名可)を近くに常備する",
+   "prep": "相談用紙",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 2,
+   "parent": "m04m"
+  },
+  {
+   "id": "5-2-3",
+   "cat": 5,
+   "block": "「なやみポスト」の設置",
+   "text": "確認する頻度(毎日/週2回など)を自分の中で決める",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 2,
+   "parent": "m04m"
+  },
+  {
+   "id": "5-2-4",
+   "cat": 5,
+   "block": "「なやみポスト」の設置",
+   "text": "内容に応じた対応フロー(担任対応・管理職・SC連携)を事前に確認しておく",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 2,
+   "parent": "m04m"
+  },
+  {
+   "id": "5-3-1",
+   "cat": 5,
+   "block": "座席替え・班替え時の孤立防止配慮",
+   "text": "現在の友人関係・トラブル関係をメモとして記録しておく",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "monthly",
+   "core": true,
+   "scope": "class",
+   "mission": "ps12",
+   "parent": "m10c"
+  },
+  {
+   "id": "5-3-2",
+   "cat": 5,
+   "block": "座席替え・班替え時の孤立防止配慮",
+   "text": "座席替えの方法(くじ引き+教師配慮など)を決めておく",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 3,
+   "parent": "m10c"
+  },
+  {
+   "id": "5-3-3",
+   "cat": 5,
+   "block": "座席替え・班替え時の孤立防止配慮",
+   "text": "配慮が必要な組み合わせ(離す/近づける)を事前にリストアップする",
+   "prep": "",
+   "type": "review",
+   "months": [
+    6,
+    9,
+    11,
+    1
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "parent": "m10c"
+  },
+  {
+   "id": "5-3-4",
+   "cat": 5,
+   "block": "座席替え・班替え時の孤立防止配慮",
+   "text": "座席替え後、しばらく様子を観察する期間を設ける",
+   "prep": "",
+   "type": "review",
+   "months": [
+    6,
+    9,
+    11,
+    1
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "parent": "m10c"
+  },
+  {
+   "id": "5-4-1",
+   "cat": 5,
+   "block": "傍観者にならないための指導",
+   "text": "「見て見ぬふりをしない」ことを伝える時間を確保する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "reviewMonths": [
+    10
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 2,
+   "parent": "m11d"
+  },
+  {
+   "id": "5-4-2",
+   "cat": 5,
+   "block": "傍観者にならないための指導",
+   "text": "「大人に伝えるのは告げ口ではない」ことを具体的な言葉で説明する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "reviewMonths": [
+    10
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 2,
+   "parent": "m11d"
+  },
+  {
+   "id": "5-4-3",
+   "cat": 5,
+   "block": "傍観者にならないための指導",
+   "text": "行動レベル(「先生に伝える」「その場で止める」など)を子どもと確認する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "reviewMonths": [
+    10
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 2,
+   "parent": "m11d"
+  },
+  {
+   "id": "5-4-4",
+   "cat": 5,
+   "block": "傍観者にならないための指導",
+   "text": "学級通信・学年通信で同様のメッセージを保護者にも伝える",
+   "prep": "学級通信",
+   "type": "review",
+   "months": [
+    4,
+    10
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "parent": "m11d"
+  },
+  {
+   "id": "6-1-1",
+   "cat": 6,
+   "block": "学年内でルール・声かけの基準をそろえる",
+   "text": "学年会でルール・指導基準のすり合わせ議題を設定する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "grade",
+   "week": 1,
+   "parent": "m04n"
+  },
+  {
+   "id": "6-1-2",
+   "cat": 6,
+   "block": "学年内でルール・声かけの基準をそろえる",
+   "text": "各クラスのルールを持ち寄り、共通項目を整理する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "grade",
+   "week": 1,
+   "parent": "m04n"
+  },
+  {
+   "id": "6-1-3",
+   "cat": 6,
+   "block": "学年内でルール・声かけの基準をそろえる",
+   "text": "共通ルールを文書化し学年内で共有する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "grade",
+   "week": 1,
+   "parent": "m04n"
+  },
+  {
+   "id": "6-1-4",
+   "cat": 6,
+   "block": "学年内でルール・声かけの基準をそろえる",
+   "text": "学期に1回、運用状況を学年会で振り返る",
+   "prep": "",
+   "type": "review",
+   "months": [
+    7,
+    12,
+    3
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "grade",
+   "parent": "m04n"
+  },
+  {
+   "id": "6-2-1",
+   "cat": 6,
+   "block": "クラスの枠を越えた合同活動",
+   "text": "学年行事・合同活動の候補を学年会でリストアップする",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "grade",
+   "week": 3,
+   "parent": "m05j"
+  },
+  {
+   "id": "6-2-2",
+   "cat": 6,
+   "block": "クラスの枠を越えた合同活動",
+   "text": "実施時期を学年の年間計画に組み込む",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "grade",
+   "week": 3,
+   "parent": "m05j"
+  },
+  {
+   "id": "6-2-3",
+   "cat": 6,
+   "block": "クラスの枠を越えた合同活動",
+   "text": "必要な準備物・役割分担を決めておく",
+   "prep": "",
+   "type": "review",
+   "months": [
+    5,
+    9,
+    11
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "grade",
+   "parent": "m05j"
+  },
+  {
+   "id": "6-2-4",
+   "cat": 6,
+   "block": "クラスの枠を越えた合同活動",
+   "text": "実施後、振り返りを学年会で共有する",
+   "prep": "",
+   "type": "review",
+   "months": [
+    6,
+    10,
+    12
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "grade",
+   "parent": "m05j"
+  },
+  {
+   "id": "6-3-1",
+   "cat": 6,
+   "block": "「気になる子」情報共有の場",
+   "text": "情報共有の頻度(月1回など)を学年会の定例議題に組み込む",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "grade",
+   "week": 3,
+   "parent": "m04h"
+  },
+  {
+   "id": "6-3-2",
+   "cat": 6,
+   "block": "「気になる子」情報共有の場",
+   "text": "共有用のフォーマットシートを用意する",
+   "prep": "共有シート",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "grade",
+   "week": 3,
+   "parent": "m04h"
+  },
+  {
+   "id": "6-3-3",
+   "cat": 6,
+   "block": "「気になる子」情報共有の場",
+   "text": "個人情報の扱いについて学年で確認しておく",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "grade",
+   "week": 3,
+   "parent": "m04h"
+  },
+  {
+   "id": "6-3-4",
+   "cat": 6,
+   "block": "「気になる子」情報共有の場",
+   "text": "共有した内容へのフォローアップ状況を次回学年会で確認する",
+   "prep": "",
+   "type": "review",
+   "months": [
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "monthly",
+   "core": true,
+   "scope": "grade",
+   "parent": "m04h"
+  },
+  {
+   "id": "7-1-1",
+   "cat": 7,
+   "block": "「一日一褒め」で全員に声かけが届くように",
+   "text": "クラス名簿をコピーし、声かけした児童にチェックを入れる記録表を作る",
+   "prep": "名簿コピー",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 2,
+   "parent": "m04c"
+  },
+  {
+   "id": "7-1-2",
+   "cat": 7,
+   "block": "「一日一褒め」で全員に声かけが届くように",
+   "text": "一日の中で意識的に声かけする時間帯を決めておく(朝・休み時間など)",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": false,
+   "scope": "class",
+   "week": 2,
+   "parent": "m04c"
+  },
+  {
+   "id": "7-1-3",
+   "cat": 7,
+   "block": "「一日一褒め」で全員に声かけが届くように",
+   "text": "週末に記録表を見返し、声かけできていない児童を確認する",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "weekly",
+   "core": true,
+   "scope": "class",
+   "mission": "ps13",
+   "parent": "m04c"
+  },
+  {
+   "id": "7-1-4",
+   "cat": 7,
+   "block": "「一日一褒め」で全員に声かけが届くように",
+   "text": "翌週、優先的に声かけする児童をリストアップする",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "weekly",
+   "core": false,
+   "scope": "class",
+   "mission": "ps14",
+   "parent": "m04c"
+  },
+  {
+   "id": "7-2-1",
+   "cat": 7,
+   "block": "個別フィードバック(人前での比較・叱責を避ける)",
+   "text": "個別に伝える内容と全体に伝える内容の基準を自分の中で整理する",
+   "prep": "",
+   "type": "setup",
+   "months": [
+    4
+   ],
+   "cycle": null,
+   "core": true,
+   "scope": "class",
+   "week": 2,
+   "parent": "m04o"
+  },
+  {
+   "id": "7-2-2",
+   "cat": 7,
+   "block": "個別フィードバック(人前での比較・叱責を避ける)",
+   "text": "個別に話す場所・タイミング(休み時間・放課後など)を確保する",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "weekly",
+   "core": false,
+   "scope": "class",
+   "mission": "ps15",
+   "parent": "m04o"
+  },
+  {
+   "id": "7-2-3",
+   "cat": 7,
+   "block": "個別フィードバック(人前での比較・叱責を避ける)",
+   "text": "叱る場合も感情的にならないよう、一呼吸置くルールを自分に課す",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "daily",
+   "core": true,
+   "scope": "class",
+   "mission": "ps16",
+   "parent": "m04o"
+  },
+  {
+   "id": "7-3-1",
+   "cat": 7,
+   "block": "傾聴の姿勢",
+   "text": "子どもの話を最後まで聞く時間を1日の中に意識的に確保する(朝の会前など)",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "daily",
+   "core": true,
+   "scope": "class",
+   "mission": "ps17",
+   "parent": "m04p"
+  },
+  {
+   "id": "7-3-2",
+   "cat": 7,
+   "block": "傾聴の姿勢",
+   "text": "相づち・オウム返しなど傾聴のスキルを意識して使う",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "daily",
+   "core": false,
+   "scope": "class",
+   "mission": "ps18",
+   "parent": "m04p"
+  },
+  {
+   "id": "7-3-3",
+   "cat": 7,
+   "block": "傾聴の姿勢",
+   "text": "忙しくて聞けないときは「後で必ず聞く」と伝え、実際に時間を確保する",
+   "prep": "",
+   "type": "routine",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "cycle": "daily",
+   "core": false,
+   "scope": "class",
+   "mission": "ps19",
+   "parent": "m04p"
+  }
+ ],
+ "weekLabels": {
+  "1": "始業式の週",
+  "2": "第2週",
+  "3": "第3〜4週"
+ }
+}
