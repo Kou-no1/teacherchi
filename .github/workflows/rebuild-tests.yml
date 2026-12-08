@@ -1,0 +1,41 @@
+name: Teacherchi tests
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - 'rebuild/**'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/rebuild.test.cjs
+  browser-cta:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Prepare v2.1 before screenshot source
+        run: |
+          mkdir -p qa-screenshots
+          git show 891165e93426adbcc06e50f66e80611a2c45a61b:index.html > qa-screenshots/before.html
+      - run: node tests/browser-cta.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: teacherchi-cta-screenshots
+          path: |
+            qa-screenshots/*.png
+            qa-screenshots/layout-results.json
