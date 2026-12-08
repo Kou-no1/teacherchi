@@ -9,3 +9,22 @@ test("XP gain and reversal",()=>{assert.equal(run("(()=>{const p={level:1,xp:0,t
 test("legacy backup normalization",()=>{assert.equal(run("(()=>{const d=defaultState();delete d.practiceChecks;delete d.drafts;delete d.version;const n=normalizeState(d);return !!n.practiceChecks&&!!n.drafts&&n.version===2})()"),true);assert.throws(()=>run("normalizeState({setup:true,player:{startDate:'invalid',totalXp:10}})"));assert.throws(()=>run("normalizeMissions([{id:'__proto__'}])"));});
 test("fiscal year and practice cycles",()=>{assert.equal(run("practiceYear('2027-03-31')"),2026);assert.equal(run("practiceYear('2027-04-01')"),2027);assert.equal(run("practiceKey({id:'x',type:'setup'},'2027-03-31')"),"FY2026|x");assert.notEqual(run("practiceKey({id:'x',type:'routine',cycle:'daily'},'2026-12-07')"),run("practiceKey({id:'x',type:'routine',cycle:'daily'},'2026-12-08')"));assert.equal(run("practiceKey({id:'x',type:'routine',cycle:'weekly'},'2026-12-07')"),run("practiceKey({id:'x',type:'routine',cycle:'weekly'},'2026-12-08')"));assert.equal(run("practiceKey({id:'x',type:'setup'},'2026-12-08',true)"),"R2026-12|x");});
 test("data references",()=>{assert.equal(run("Object.values(MONTHLY).every(m=>m.items.every(i=>CATS[i.cat]&&XP[i.lv]&&(!i.sub||i.sub.every(id=>PRACTICE_BY_ID[id]))))"),true);assert.equal(run("PRACTICE.items.every(i=>Array.isArray(i.months)&&(!i.mission||getMission(i.mission)))"),true);});
+
+test("30 original role missions have unique IDs and valid categories",()=>{
+ assert.equal(run("MISSIONS.filter(m=>m.role).length"),30);
+ assert.equal(run("MISSIONS.filter(m=>m.role).every(m=>Object.hasOwn(ROLES,m.role)&&CATS[m.cat]&&XP[m.lv])"),true);
+});
+test("old backups preserve profile defaults; current profiles survive backup",()=>{
+ assert.equal(run("(()=>{let d=defaultState();delete d.profile;const p=normalizeState(d).profile;return p.role==='general'&&p.course==='balanced'&&p.load==='3'&&p.focus==='all'})()"),true);
+ assert.equal(run("(()=>{let d=defaultState();d.profile={role:'support',course:'veteran',load:'1',focus:'anzen'};const p=normalizeState(d).profile;return p.role==='support'&&p.course==='veteran'&&p.load==='1'&&p.focus==='anzen'})()"),true);
+});
+test("recommendations preserve requested count, role and unique categories",()=>{
+ assert.equal(run("(()=>{state=defaultState();for(const role of Object.keys(ROLES))for(const course of Object.keys(COURSES))for(const load of ['1','2','3'])for(let i=0;i<12;i++){const list=generateMissions('2026-12-08',{role,course,load,focus:'jugyo'});const defs=list.map(m=>getMission(m.id));if(list.length!==Number(load)||new Set(list.map(m=>m.id)).size!==list.length||new Set(defs.map(m=>m.cat)).size!==list.length||defs.some(m=>m.role&&m.role!==role)||(role!=='general'&&!defs.some(m=>m.role===role)))return false;}return true})()"),true);
+});
+test("seasonal missions use target date and cycle excludes already completed missions",()=>{
+ assert.equal(run("activeSeasonal('2026-12-08').some(m=>m.id==='se15')&&!activeSeasonal('2026-12-08').some(m=>m.id==='se01')&&activeSeasonal('2027-04-01').some(m=>m.id==='se01')"),true);
+ assert.equal(run("(()=>{state=defaultState();state.history['2026-12-07']={missions:[{id:'ps2',done:true}]};return !missionCycleAvailable(getMission('ps2'),'2026-12-08')&&missionCycleAvailable(getMission('ps2'),'2026-12-14')})()"),true);
+});
+test("home rendering and compact navigation include profile and quick links",()=>{
+ assert.equal(run("(()=>{state=defaultState();state.setup=true;state.profile=normalizeProfile({course:'middle',role:'coordinator',load:'2',focus:'team'});state.today={date:todayStr(),phase:'active',missions:generateMissions(),intention:'',kpt:{k:'',p:'',t:''},rating:0,gained:0};const home=renderHeader()+renderToday();state.tab='records';return home.includes('主任・校務分掌')&&home.includes('目的から選ぶ')&&home.includes('2件')&&renderHeader().includes('mini-player')&&!renderHeader().includes('class=\"device\"')})()"),true);
+});
