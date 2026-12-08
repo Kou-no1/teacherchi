@@ -363,6 +363,30 @@ button:disabled{cursor:not-allowed}
 .quick-tile{display:flex;align-items:center;gap:10px;text-align:left;min-height:76px;padding:11px;border:1px solid var(--line);border-radius:14px;background:#fff}
 .quick-tile:hover{border-color:var(--indigo);background:#f7f8fb}.quick-tile b,.quick-tile small{display:block}.quick-tile b{font-size:13px}.quick-tile small{font-size:11px;color:var(--ink-soft);margin-top:4px}.quick-icon{font-size:24px}
 @media(max-width:390px){.quick-grid{grid-template-columns:1fr}.profile-line{align-items:flex-start}.profile-option b{font-size:13px}}
+
+/* v2.3 CTA hierarchy: teacher's field notebook, compact dashboard */
+:root{--cta-primary:#285d4b;--cta-ink:#26354b;--cta-border:#a0a9b8;--cta-focus:#295fb3;--cta-gap:8px}
+.wrap{max-width:960px;padding:12px 12px 0}.topbar{padding:0 0 8px;gap:8px}.brand-home{padding:4px 6px 4px 0;text-align:left;min-height:48px;border-radius:12px;max-width:calc(100% - 56px)}
+.brand-home .logo{flex:none}.brand-home small{letter-spacing:0;line-height:1.35}.brand-home b{font-size:17px}.icon-btn{width:48px;height:48px;flex:none}.view{margin-top:10px}
+.home-lead{display:flex;align-items:center;gap:8px;margin-bottom:10px}.home-lead>div:first-child{flex:1;min-width:0}.home-kicker{font-size:12px;color:var(--ink-soft);margin:0}.home-lead h1{font-size:clamp(21px,4.8vw,30px);line-height:1.3;margin:4px 0;color:var(--cta-ink)}.home-copy{font-size:13px;color:var(--ink-soft);margin:0}.home-pet{flex:none;width:72px;height:72px}.home-pet svg{width:72px;height:72px;display:block}
+.action-card{display:flex;flex-direction:column;gap:7px;text-align:left;border:1px solid var(--cta-border);border-radius:16px;padding:14px;background:#fff;min-height:112px;width:100%;min-width:0;box-shadow:0 3px 10px #28344712;transition:background .12s,transform .1s}
+.action-card:active{transform:translateY(2px)}.action-card:hover{background:#eef2f8}.action-card:focus-visible{outline:3px solid var(--cta-focus);outline-offset:3px}
+.action-primary{background:var(--cta-primary);border-color:var(--cta-primary);color:#fff;padding:16px;margin-bottom:12px}.action-primary:hover{background:#214d3e}.action-primary .action-title{font-size:clamp(17px,4.1vw,23px);color:#fff}.action-primary .action-desc{color:#edf5ef}
+.action-title{font-size:15px;font-weight:800;color:var(--cta-ink);line-height:1.4;display:flex;align-items:center;justify-content:space-between;gap:8px}.action-title>span{flex:none;font-size:22px}.action-desc{font-size:12px;color:var(--ink-soft);line-height:1.45}
+.action-preview{display:flex;align-items:center;gap:8px;min-height:43px;background:#f0f3f7;color:#36475d;border-radius:9px;padding:8px;overflow:hidden}.mission-preview{display:grid;gap:3px;background:#fff;color:#26354b;padding:9px}.preview-line{display:flex;gap:6px;font-size:11px;align-items:center}.preview-line>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.preview-check{font-weight:800;color:#526579;flex:none}.preview-check.on{color:#285d4b}
+.home-links h2{font-size:16px;margin:10px 0 8px;color:var(--cta-ink)}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mini-calendar{display:grid;gap:3px}.mini-calendar b{font-size:14px}.mini-calendar>span{display:flex;gap:2px}.mini-calendar i{font-style:normal;font-size:8px;background:#fff;padding:2px;border-radius:3px}.preview-meter{height:6px;flex:1;min-width:12px;background:#d7e1e7;border-radius:6px;overflow:hidden}.preview-meter i{display:block;height:100%;background:#285d4b}.mini-checklist{display:grid;font-size:10px;line-height:1.3}.mini-kpt{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.mini-kpt i{font-size:12px;font-style:normal;font-weight:700;background:#e0e8f7;padding:3px 6px;border-radius:4px}.mini-kpt span{font-size:10px}.mini-bars{height:32px;display:flex;align-items:flex-end;gap:3px}.mini-bars i{display:block;width:8px;background:#46658a;border-radius:3px}.preview-level{font-weight:700;font-size:12px}
+.pet-status{margin-top:12px;display:flex;gap:12px;align-items:center}.pet-status>div{flex:1}.pet-status small{display:block;font-size:12px;color:var(--ink-soft)}.pet-status .day-track{margin:6px 0}.pet-days{font-size:24px;font-weight:700;text-align:center}
+.btn,.check,.mini,.sheet-close,.month-nav button,.cat-filter button,.practice-filters button,.week-save-btn,.month-save,.ai-prompt-btn,.choice,.profile-option,.rating button,.tab{min-height:48px}
+.btn.primary,.btn.primary.go{background:var(--cta-primary);color:#fff}.btn.ghost{border-color:var(--cta-border);color:var(--cta-ink)}
+.check{width:48px;min-width:48px;color:var(--cta-ink);border-color:#7c8799;font-size:20px}.m.done .check{color:white;background:var(--cta-primary);border-color:var(--cta-primary)}
+.m-text{font-size:15px;line-height:1.6}.m-acts{gap:8px}.mini{min-width:48px;border:1px solid var(--cta-border);color:var(--cta-ink)}.rating{gap:8px;flex-wrap:wrap}.rating button{min-width:48px;border:1px solid var(--cta-border);border-radius:10px;color:var(--cta-ink);font-size:14px;filter:none;background:#fff}.rating button span{display:block;font-size:15px}.rating button.on{border-color:var(--cta-primary);background:#e2eee6}.rating button[aria-pressed=true]{outline:2px solid var(--cta-primary)}
+.tabs{gap:8px;position:static;margin-top:6px;padding:4px 0}.tab{min-width:48px;min-height:52px;border-color:var(--cta-border)}.tab.on{background:#2f3b66}.tab .t-lab{font-size:11px}
+.profile-summary{font-size:12px;color:var(--ink-soft);margin:0 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.text-link{font-size:12px;text-decoration:underline;color:var(--cta-ink);min-height:48px;padding:4px 8px}
+.setup{min-height:0;display:block}.setup .hero .egg{width:76px!important}.setup .hero .egg svg{width:76px;height:76px}.setup h1{text-align:center}.setup-options,.danger-zone{border:1px solid var(--cta-border);border-radius:12px;padding:8px 12px;margin:12px 0}.setup-options summary,.danger-zone summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;font-size:14px}.setup-options summary::before,.danger-zone summary::before{content:"＋";margin-right:6px}.setup-options[open] summary::before,.danger-zone[open] summary::before{content:"−"}.setup-restore{width:100%;margin-top:8px}.danger-zone{border-color:#b87878}.danger-zone #set_reset{color:#9a2525;width:100%}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);outline-offset:3px}#main-view:focus{outline:none}button:disabled{cursor:not-allowed;opacity:.65}
+@media(max-width:375px){.wrap{padding-inline:9px}.tabs{gap:4px}.tab{min-width:48px}.tab .t-lab{font-size:10px}.action-secondary{padding:10px;gap:6px}.action-secondary .action-title{font-size:13px}.action-desc{font-size:11px}.home-pet,.home-pet svg{width:56px;height:56px}}
+@media(min-width:768px){.wrap{padding:18px 20px 0}.home-lead{margin-bottom:14px}.home-pet,.home-pet svg{width:92px;height:92px}.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.action-secondary{min-height:150px}.action-primary{padding:20px}.action-preview{min-height:52px}.tab .t-lab{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.action-card,.creature,.view,.setup .egg{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -663,7 +687,7 @@ function defaultState(){
     today:null,
     tomorrow:null,
     history:{},
-    tab:"today",
+    tab:"home",
     yaraka:[],       // [{date, what, next, xp}]
     weekNotes:{},    // {"2026-W23": "来週の重点テキスト"}
     monthChecks:{},  // {"2026-04": {itemId:true,...}}
@@ -694,7 +718,7 @@ function normalizeState(v){
  for(const k of ["streak","bestStreak","daysDone","perfectDays","reflections"])d.player[k]=nat(p[k]);
  syncXp(d.player);
  for(const c of ORDER)d.stats[c]=nat(v.stats?.[c]);
- d.tab=["today","records","growth","monthly","practice"].includes(v.tab)?v.tab:"today";
+ d.tab=["home","today","records","growth","monthly","practice"].includes(v.tab)?v.tab:"home";
  if(v.today!=null)d.today=normalizeDay(v.today);
  if(v.tomorrow!=null)d.tomorrow=normalizeMissions(v.tomorrow);
  function entries(value){if(value==null)return [];if(!isObj(value))throw Error("record map");return Object.entries(value);}
@@ -896,14 +920,14 @@ function currentMood(){
     if(done>=td.missions.length && done>0) return "happy";
     if(done>0) return "ok";
   }
-  if(isReturning()) return "sleepy";
+  if(isReturning()) return "idle";
   return "idle";
 }
 function moodWord(){
   const m=currentMood();
   if(m==="happy") return "ごきげん！";
   if(m==="ok") return "いいかんじ";
-  if(m==="sleepy") return "ねむそう…";
+  if(m==="sleepy") return "おかえり！";
   if(isReturning()) return "おかえり！";
   return "おはよう";
 }
@@ -918,13 +942,14 @@ function render(){
   if(!state.setup){ renderSetup(); return; }
   rollover();
   let html = renderHeader();
-  html += '<div class="view">';
-  if(state.tab==="today") html += renderToday();
+  html += '<main id="main-view" class="view" tabindex="-1">';
+  if(state.tab==="home") html += renderHome();
+  else if(state.tab==="today") html += renderToday();
   else if(state.tab==="records") html += renderRecords();
   else if(state.tab==="growth") html += renderGrowth();
   else if(state.tab==="monthly") html += renderMonthly();
   else if(state.tab==="practice") html += renderPractice();
-  html += '</div><p id="storage-status" class="storage-status" role="status"></p>';
+  html += '</main><p id="storage-status" class="storage-status" role="status"></p>';
   app.innerHTML = html;
   storageStatus();
   // animate xp bar after paint
@@ -933,36 +958,19 @@ function render(){
 }
 
 function renderHeader(){
-  const p=state.player, mood=currentMood();
-  const req=xpReq(p.level), pct=Math.min(100,Math.round(p.xp/req*100));
-  const day = (dayIndex(todayStr()) - dayIndex(p.startDate)) + 1;
-  const es = effStreak();
-  const happyCls = (mood==="happy")?" happy":"";
-  return ''
-  + '<div class="topbar">'
-  +   '<div class="brand"><div class="logo">🥚</div><div><b>先生っち</b><small>まなびたね｜先生の成長手帳</small></div></div>'
-  +   '<button class="icon-btn" data-act="settings" aria-label="設定">⚙️</button>'
-  + '</div>'
-  + (state.tab==="today"?'<div class="device">'
-  +   '<div class="screen">'
-  +     '<div class="mood-tag">'+moodWord()+'</div>'
-  +     '<div class="daybadge mono">DAY '+day+'</div>'
-  +     '<div class="creature'+happyCls+'">'+creatureSVG(p.level, mood, 7)+'</div>'
-  +     '<div class="creature-stage maru">'+esc(p.name)+'・'+STAGES[stageIndex(p.level)].name+'</div>'
-  +   '</div>'
-  +   '<div class="readout">'
-  +     '<div class="lv mono">Lv.<b>'+p.level+'</b></div>'
-  +     '<div class="xpbar"><i data-w="'+pct+'"></i><div class="xpnum">'+p.xp+' / '+req+'</div></div>'
-  +     '<div class="streak mono">🔥<b>'+es+'</b></div>'
-  +   '</div>'
-  + '</div>':'<div class="mini-player"><span>🥚</span><div><b>'+esc(p.name)+'</b><small>'+STAGES[stageIndex(p.level)].name+' · Lv.'+p.level+'</small></div><b class="mini-xp">'+p.totalXp+' XP</b></div>')
-  + '<nav class="tabs" aria-label="メインナビゲーション">'
-  +   tabBtn("today","📋","今日")
-  +   tabBtn("monthly","🗓️","月の実践")
-  +   tabBtn("practice","🤝","安心づくり")
-  +   tabBtn("records","📝","記録")
-  +   tabBtn("growth","🌱","成長")
-  + '</nav>';
+ const p=state.player,mood=currentMood(),req=xpReq(p.level),pct=Math.min(100,Math.round(p.xp/req*100));
+ return '<header class="topbar"><button class="brand brand-home" data-tab="home" aria-label="先生っち ホームに戻る"><span class="logo" aria-hidden="true">🥚</span><span><b>先生っち</b><small>まなびたね｜先生の成長手帳</small></span></button><button class="icon-btn" data-act="settings" aria-label="育成設定">⚙️</button></header>'
+ +(state.tab==="home"?'':'<div class="mini-player"><span aria-hidden="true">🥚</span><div><b>'+esc(p.name)+'</b><small>'+STAGES[stageIndex(p.level)].name+' · Lv.'+p.level+'</small></div><b class="mini-xp">'+p.totalXp+' XP</b></div><nav class="tabs" aria-label="メインナビゲーション">'+tabBtn("today","📋","今日の実践")+tabBtn("monthly","🗓️","月の実践")+tabBtn("practice","🤝","安心づくり")+tabBtn("records","📝","記録")+tabBtn("growth","🌱","成長")+'</nav>');
+}
+function renderHome(){
+ const p=state.player,td=state.today,done=td.missions.filter(m=>m.done).length,total=td.missions.length,req=xpReq(p.level),pct=Math.min(100,Math.round(p.xp/req*100));
+ const action=td.phase==="done"?"明日の実践を準備する":td.phase==="reflect"?"振り返りの続きを書く":"今日の実践をチェックする";
+ const status=td.phase==="done"?"今日の記録は完了":td.phase==="reflect"?"振り返りの途中":"今日 "+done+" / "+total+" 件達成";
+ const preview=td.missions.map(m=>'<span class="preview-line"><span class="preview-check'+(m.done?' on':'')+'">'+(m.done?'✓':'□')+'</span><span>'+esc(getMission(m.id).t)+'</span></span>').join("");
+ return '<section class="home-lead"><div><p class="home-kicker">'+esc(fmtJP(td.date))+'｜小さな実践を、確かな成長へ</p><h1>今日の一歩を記録しよう</h1><p class="home-copy">先生自身のための、毎日使える成長手帳。</p></div><div class="home-pet" aria-hidden="true">'+creatureSVG(p.level,currentMood(),4)+'</div></section>'
+ +'<button class="action-card action-primary" data-tab="today"><span class="action-title">'+action+' <span aria-hidden="true">→</span></span><span class="action-desc">'+status+' · '+(td.phase==="done"?"明日に向けたミッションを選ぶ":td.phase==="reflect"?"よかったこと・次の一手を残す":"できた実践を選び、振り返りへ進む")+'</span><span class="action-preview mission-preview" aria-hidden="true">'+preview+'</span></button>'
+ +'<section class="home-links" aria-label="目的から選ぶ">'+renderQuickActions()+'</section>'
+ +'<section class="card pet-status"><div><b>'+esc(p.name)+' · Lv.'+p.level+'</b><small>'+STAGES[stageIndex(p.level)].name+'｜累計 '+p.totalXp+' XP</small><div class="day-track"><i style="width:'+pct+'%"></i></div><small>次のレベルまで '+(req-p.xp)+' XP</small></div><span class="pet-days">'+p.daysDone+'<small>記録日数</small></span></section>';
 }
 function tabBtn(id,ico,lab){
   return '<button class="tab'+(state.tab===id?" on":"")+'" data-tab="'+id+'"><div class="t-ico">'+ico+'</div><div class="t-lab">'+lab+'</div></button>';
@@ -971,15 +979,23 @@ function tabBtn(id,ico,lab){
 /* ---------- TODAY (PDCA) ---------- */
 function renderToday(){
   const td=state.today;
-  if(td.phase==="active") return renderActive()+renderQuickActions();
+  if(td.phase==="active") return renderActive();
   if(td.phase==="reflect") return renderReflect();
-  return renderDone()+renderQuickActions();
+  return renderDone();
 }
 
+function actionCard(tab,title,desc,preview){
+ return '<button type="button" class="action-card action-secondary" data-tab="'+tab+'"><span class="action-preview" aria-hidden="true">'+preview+'</span><span class="action-title">'+title+' <span aria-hidden="true">›</span></span><span class="action-desc">'+desc+'</span></button>';
+}
 function renderQuickActions(){
- const m=monthData(curMonthKey()),checks=state.monthChecks[curMonthKey()]||{},a=practiceEntries(todayStr());
- const tiles=[["monthly","🗓️","今月の学級経営",m.items.filter(x=>checks[x.id]).length+" / "+m.items.length+" 項目"],["practice","🤝","安心づくり",a.filter(x=>state.practiceChecks[x.key]).length+" / "+a.length+" 対象項目"],["records","📝","実践の記録",state.player.daysDone+" 日記録"],["growth","🌱","先生っちの成長","Lv."+state.player.level+" · "+state.player.totalXp+" XP"]];
- return '<section class="card"><h2>目的から選ぶ</h2><div class="quick-grid">'+tiles.map(([tab,ico,label,desc])=>'<button class="quick-tile" data-tab="'+tab+'"><span class="quick-icon">'+ico+'</span><span><b>'+label+'</b><small>'+desc+'</small></span></button>').join("")+'</div></section>';
+ const m=monthData(curMonthKey()),checks=state.monthChecks[curMonthKey()]||{},a=practiceEntries(todayStr()),md=m.items.filter(x=>checks[x.id]).length,ad=a.filter(x=>state.practiceChecks[x.key]).length;
+ const bars=ORDER.map(c=>'<i style="height:'+Math.max(5,Math.round((state.stats[c]||0)/Math.max(1,...ORDER.map(x=>state.stats[x]||0))*29))+'px"></i>').join("");
+ return '<h2>目的から選ぶ</h2><div class="quick-grid">'
+ +actionCard("monthly","今月の学級経営を確認する",m.label+"の実践 "+md+" / "+m.items.length+" 項目",'<span class="mini-calendar"><b>'+m.label+'</b><span>'+["月","火","水","木","金","土","日"].map(x=>'<i>'+x+'</i>').join("")+'</span></span><span class="preview-meter"><i style="width:'+Math.round(md/m.items.length*100)+'%"></i></span>')
+ +actionCard("practice","安心できる学級をつくる","心理的安全性 "+ad+" / "+a.length+" 対象項目",'<span class="mini-checklist"><span>☑ 学級の仕組み</span><span>□ 日々のかかわり</span><span>□ 定期的な見直し</span></span>')
+ +actionCard("records","実践の記録を振り返る",state.player.daysDone+" 日記録 · 週次の改善",'<span class="mini-kpt"><i>K</i><i>P</i><i>T</i><span>次の一手</span></span>')
+ +actionCard("growth","先生っちの成長を見る","6分野・称号・ミッション図鑑",'<span class="mini-bars">'+bars+'</span><span class="preview-level">Lv.'+state.player.level+'</span>')
+ +'</div>';
 }
 function profileLabel(p){return COURSES[p.course].label+" / "+ROLES[p.role].label+" / "+p.load+"件";}
 function missionCard(m, opts){
@@ -990,19 +1006,19 @@ function missionCard(m, opts){
   let acts='';
   if(opts.checkable){
     acts = '<div class="m-acts">'
-         + (def.why? '<button class="mini" data-why="'+m.id+'">なぜ?</button>':'')
-         + '<button class="mini" data-swap="'+opts.idx+'" data-mode="'+(opts.tomorrow?'t':'d')+'">かえる</button>'
+         + (def.why? '<button class="mini" data-why="'+m.id+'">実践のねらい</button>':'')
+         + '<button class="mini" data-swap="'+opts.idx+'" data-mode="'+(opts.tomorrow?'t':'d')+'">入れ替える</button>'
          + '</div>'
          + (def.why? '<div class="m-why" id="why-'+m.id+'">'+esc(def.why)+'</div>':'');
   } else if(opts.swapOnly){
     acts = '<div class="m-acts">'
-         + (def.why? '<button class="mini" data-why="'+m.id+'">なぜ?</button>':'')
-         + '<button class="mini" data-swap="'+opts.idx+'" data-mode="t">かえる</button>'
+         + (def.why? '<button class="mini" data-why="'+m.id+'">実践のねらい</button>':'')
+         + '<button class="mini" data-swap="'+opts.idx+'" data-mode="t">入れ替える</button>'
          + '</div>'
          + (def.why? '<div class="m-why" id="why-'+m.id+'">'+esc(def.why)+'</div>':'');
   }
   const checkEl = opts.checkable
-    ? '<button class="check" aria-label="ミッションの達成" aria-pressed="'+m.done+'" data-toggle="'+opts.idx+'">'+(m.done?'✓':'')+'</button>'
+    ? '<button class="check" aria-label="'+(m.done?'達成済み：':'未達成：')+esc(def.t)+'" aria-pressed="'+m.done+'" data-toggle="'+opts.idx+'">'+(m.done?'✓':'□')+'</button>'
     : '<div class="check" style="border-style:dashed">'+c.icon+'</div>';
   const seasonBadge = isS ? '<div class="seasonal-badge">'+esc(def.season)+'</div>' : def.cycle? '<div class="seasonal-badge">🤝 心理的安全性 · '+({daily:"毎日",weekly:"週ごと",monthly:"月ごと"}[def.cycle]||"")+'</div>':'';
   return '<div class="m'+(m.done?' done':'')+'">'
@@ -1026,16 +1042,16 @@ function renderActive(){
   + '<div class="card day-overview"><div class="day-label">'+esc(fmtJP(td.date))+' の小さな一歩</div><div class="day-count"><b>'+done+'</b> / '+tot+' 達成</div><div class="day-track"><i style="width:'+Math.round(done/tot*100)+'%"></i></div><p>全部できなくても大丈夫。できることから始めよう。</p></div>'
   + '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--indigo)">P</span><h2>今日のミッション</h2><span class="sub">Plan / 計画</span></div>'
-  +   '<div class="profile-line"><div><b>'+esc(profileLabel(state.profile))+'</b><small>設定変更だけでは現在のリストは消えません。</small></div><button class="btn ghost" data-act="settings">育成設定</button></div>'
+  +   '<p class="profile-summary">'+esc(profileLabel(state.profile))+' <button class="text-link" data-act="settings">育成設定を変更</button></p>'
   +   cards
-  +   '<div class="controls"><button class="btn ghost" data-act="reroll">🎲 ぜんぶ引き直す</button></div>'
+  +   '<div class="controls"><button class="btn ghost" data-act="reroll">ミッションを引き直す</button></div>'
   +   '<div class="field"><label>今日のひとこと目標（任意）</label>'
   +     '<input id="intention" value="'+esc(td.intention)+'" placeholder="例：一人一人と目を合わせて挨拶する" maxlength="60"></div>'
   + '</div>'
   + '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--sprout)">D</span><h2>クリアしたらチェック</h2><span class="sub">Do / 実行</span></div>'
   +   '<div class="progress-line"><span class="mono">'+done+' / '+tot+'</span><div class="dots">'+dots+'</div><span style="margin-left:auto">今日の達成度</span></div>'
-  +   '<button class="btn primary go" data-act="goReflect">今日をふりかえる →</button>'
+  +   '<button class="btn primary go" data-act="goReflect">振り返りを書く →</button>'
   + '</div>'
   + '<p class="note">むりせず、できる日に、できるぶんだけ。<br>全部できなくても、1つ進めばちゃんと成長します。</p>';
 }
@@ -1046,7 +1062,7 @@ function renderReflect(){
   let recap = td.missions.map(m=>{ const def=getMission(m.id); const c=CATS[def.cat];
     return '<div class="log-k"><span class="tag" style="background:'+(m.done?'var(--sprout)':'var(--line-2)')+'">'+(m.done?'✓':'–')+'</span><span style="font-size:13px;'+(m.done?'':'color:var(--ink-faint)')+'">'+esc(def.t)+'</span></div>';
   }).join('');
-  let rating=''; for(let i=1;i<=5;i++) rating+='<button data-rate="'+i+'" class="'+(td.rating>=i?'on':'')+'">⭐</button>';
+  let rating=''; for(let i=1;i<=5;i++) rating+='<button data-rate="'+i+'" aria-label="満足度 '+i+' / 5" aria-pressed="'+(td.rating===i)+'" class="'+(td.rating>=i?'on':'')+'">'+i+'<span aria-hidden="true">★</span></button>';
   const k=td.kpt;
   return '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--ember)">C</span><h2>今日のふりかえり</h2><span class="sub">Check / 評価</span></div>'
@@ -1057,7 +1073,7 @@ function renderReflect(){
   +   '<div class="field"><label>今日の満足度</label><div class="rating">'+rating+'</div></div>'
   + '</div>'
   + '<div class="card">'
-  +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--rose)">💦</span><h2>やらかし記録</h2><span class="sub">失敗はXPになる・任意</span></div>'
+  +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--rose)">💦</span><h2>次に生かす気づき</h2><span class="sub">失敗はXPになる・任意</span></div>'
   +   '<p style="font-size:12px;color:var(--ink-soft);margin:0 0 10px">失敗や後悔を書いて「次の一手」まで書けたら、ボーナス経験値＋5xp。失敗を学びに変えよう。</p>'
   +   '<div class="field"><label>💦 やってしまったこと・うまくいかなかったこと</label><textarea id="k_yaraka" rows="2" placeholder="例：叱った後にフォローを忘れた">'+esc(td.yaraka||"")+'</textarea></div>'
   +   '<div class="field"><label>→ 次にどうするか（これを書くとXPボーナス！）</label><textarea id="k_yaraka_next" rows="2" placeholder="例：翌朝、その子に声をかける">'+esc(td.yarakaNext||"")+'</textarea></div>'
@@ -1066,8 +1082,8 @@ function renderReflect(){
   + '<label class="privacy-opt"><input type="checkbox" id="ai_include_notes"> 匿名化済みの振り返りも含める（任意）</label>'
   + '<button class="ai-prompt-btn" id="ai_copy_btn"><span class="ai-ico">🤖</span>AI相談用プロンプトをコピー</button>'
   + '<div class="controls btn-row">'
-  +   '<button class="btn ghost" data-act="backActive">← もどる</button>'
-  +   '<button class="btn warn" style="flex:1" data-act="commit">今日を記録する 🌱</button>'
+  +   '<button class="btn ghost" data-act="backActive">← 実践へ戻る</button>'
+  +   '<button class="btn primary go" style="flex:1" data-act="commit">今日の振り返りを確定</button>'
   + '</div>'
   + '<p class="note">振り返りを書くと、ボーナス経験値がもらえます（任意）。</p>';
 }
@@ -1347,7 +1363,7 @@ function renderGrowth(){
   }).join('');
   const gotN=BADGES.filter(b=>b.ok(state)).length;
   const stg=STAGES[stageIndex(p.level)];
-  return '<div class="card" style="text-align:center">'
+  return '<div class="card growth-hero" style="text-align:center">'
   +   '<div class="creature" style="display:inline-block">'+creatureSVG(p.level,"happy",8)+'</div>'
   +   '<div class="maru" style="font-size:18px;font-weight:900;margin-top:4px">'+esc(p.name)+'</div>'
   +   '<div style="font-size:12.5px;color:var(--ink-soft)">'+stg.name+'　/　Lv.'+p.level+'　/　累計 '+p.totalXp+'xp</div>'
@@ -1450,24 +1466,32 @@ function renderSetup(){
   app.innerHTML = '<div class="setup">'
   + '<div class="hero"><div class="egg" style="width:150px;margin:0 auto;filter:drop-shadow(0 8px 6px rgba(80,60,20,.18))">'+egg+'</div></div>'
   + '<h1 class="maru">先生っち<br>小さな実践から成長しよう</h1>'
-  + '<p class="lead">毎日1〜3つの小さなミッションをクリアして、<br>PDCAを回しながら一緒にレベルアップ。<br>1年後、どんな先生に育つかはあなた次第。</p>'
+  + '<p class="lead">毎日1〜3つの小さな実践を記録して、先生っちと一緒に成長しよう。</p>'
   + '<div class="card" style="margin-top:14px">'
   +   '<div class="field"><label>育てるコの名前</label><input id="su_name" value="'+esc(setupTmp.name)+'" maxlength="12" placeholder="たまちゃん"></div>'
-  +   '<div class="field"><label>担当（ことばが少し変わります）</label>'
+  +   '<details class="setup-options"><summary>校種・担当・育成コースを設定する（任意）</summary>'
+  +   '<div class="field"><label>校種</label>'
   +     '<div class="choice-grid" id="su_school">'
   +       ['小','中','高','特'].map(s=>'<button class="choice'+(setupTmp.school===s?' on':'')+'" data-school="'+s+'">'+({小:'小学校',中:'中学校',高:'高校',特:'特別支援'})[s]+'</button>').join('')
   +     '</div></div>'
   +   profileFields(setupTmp.profile,setupTmp.school,false)
-  +   '<button class="btn primary go" style="margin-top:16px" data-act="start">はじめる 🥚</button>'
+  +   '</details>'
+  +   '<button class="btn primary go" style="margin-top:16px" data-act="start">今日の実践をはじめる →</button>'
+  +   '<button class="btn ghost setup-restore" id="setup_import">バックアップから再開する</button><input type="file" id="setup_file" accept="application/json" hidden>'
   + '</div>'
   + (recoveryRaw?'<div class="privacy-note">以前のデータを読み取れませんでした。新規開始の前に保管してください。<button class="btn ghost" id="recovery_export">元のデータを保存</button></div>':'')
   + '<p class="note">記録はこのブラウザ内に保存されます。<br>個人を特定する情報は記録しないでください。</p>'
   + '</div>';
   // bind setup
   bindProfile(app,setupTmp.profile,()=>{});
-  app.querySelectorAll("[data-school]").forEach(b=> b.onclick=()=>{ setupTmp.school=b.dataset.school; renderSetup(); });
+  app.querySelectorAll("[data-school]").forEach(b=> b.onclick=()=>{ setupTmp.school=b.dataset.school;app.querySelectorAll("[data-school]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on));}); });
   const nm=document.getElementById("su_name"); if(nm) nm.oninput=e=> setupTmp.name=e.target.value;
   const re=document.getElementById("recovery_export");if(re)re.onclick=()=>downloadBackup(recoveryRaw,"teacherchi-recovery.json");
+  document.getElementById("setup_import").onclick=()=>document.getElementById("setup_file").click();
+  document.getElementById("setup_file").onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){toast("10MB以下のJSONを選んでください");return;}
+    try{const next=normalizeState(JSON.parse(await f.text()));if(!next.setup)throw Error("not initialized");if(recoveryRaw&&!confirm("元のデータは保管しましたか？復元しますか？"))return;if(!store.set(KEY,JSON.stringify(next)))throw Error("storage");recoveryRaw=null;state=next;render();toast("記録を復元しました");}catch{toast("復元できませんでした。元のファイルを保管してください。");}
+  };
   const sb=app.querySelector('[data-act="start"]'); if(sb) sb.onclick=()=>{
     if(recoveryRaw&&!confirm("元のデータを上書きして新しく始めますか？先にバックアップを保存してください。"))return;
     recoveryRaw=null;
@@ -1475,7 +1499,7 @@ function renderSetup(){
     state.player.schoolType = setupTmp.school;
     state.profile=normalizeProfile(setupTmp.profile);
     state.player.startDate = todayStr();
-    state.setup=true; save(); render();
+    state.setup=true; state.tab="home"; save(); render();
   };
 }
 
@@ -1483,7 +1507,7 @@ function renderSetup(){
    ACTIONS / BINDING
    ============================================================ */
 function bind(){
-  app.querySelectorAll("[data-tab]").forEach(b=>{b.setAttribute("aria-current",state.tab===b.dataset.tab?"page":"false");b.onclick=()=>{persistInputs();state.tab=b.dataset.tab;_flash=null;save();render();};});
+  app.querySelectorAll("[data-tab]").forEach(b=>{b.setAttribute("aria-current",state.tab===b.dataset.tab?"page":"false");b.onclick=()=>{persistInputs();state.tab=b.dataset.tab;_flash=null;save();render();window.scrollTo(0,0);document.getElementById("main-view")?.focus({preventScroll:true});};});
   app.querySelectorAll("input:not([type=checkbox]),textarea").forEach(el=>el.addEventListener("input",persistInputs));
   bindPractice();
   const map={
@@ -1727,11 +1751,11 @@ function openSettings(){
     + '<p class="note">現在のミッションと記録は残ります。新しい設定は次回の生成に反映されます。</p>'
     + '<button class="btn primary" style="margin-top:14px" id="set_save">保存する</button>'
     + '<div style="border-top:1px solid var(--line);margin:18px 0 14px"></div>'
-    + '<div class="desc">バックアップ：データを書き出して保管・別端末へ移せます。</div>'
+    + '<div class="desc">バックアップ：データを書き出して保管・別端末へ移せます。別端末ではこのJSONを読み込んでください。</div>'
     + '<div class="controls"><button class="btn ghost" id="set_export">⬇️ 書き出し</button><button class="btn ghost" id="set_import">⬆️ 読み込み</button></div>'
     + '<input type="file" id="set_file" accept="application/json" style="display:none">'
     + '<div style="border-top:1px solid var(--line);margin:18px 0 14px"></div>'
-    + '<button class="btn ghost" id="set_reset" style="color:var(--rose);border-color:#f0c9d1;width:100%">最初からやり直す（全データ削除）</button>'
+    + '<details class="danger-zone"><summary>全データ削除（取り消し不可）</summary><p class="note">先に書き出しでバックアップを保存してください。</p><button class="btn ghost" id="set_reset">全記録を削除する</button></details>'
     + '<p class="note" style="margin-top:14px">© まなびたね All rights reserved.<br>参考：埼玉県教育委員会『教師となって第一歩』</p>'
     + '</div></div>';
   document.getElementById("scrim").onclick=e=>{ if(e.target.id==="scrim") closeModal(); };
