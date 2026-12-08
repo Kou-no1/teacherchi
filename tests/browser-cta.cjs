@@ -55,6 +55,24 @@ const server=http.createServer((req,res)=>{
    await page.locator("[data-practice-key]").first().waitFor();await overflow();
    await page.locator(".brand-home").click();await page.locator('.action-card[data-tab="records"]').click();await overflow();
    await page.locator(".brand-home").click();await page.locator('.action-card[data-tab="growth"]').click();await overflow();
+   // No unlocked appearance before actual distinct missions; base is selectable.
+   assert.equal(await page.locator('[data-evolution]').count(),7);
+   assert.equal(await page.locator('[data-evolution]:disabled').count(),6);
+   await page.locator('[data-tab="portfolio"]').click();
+   await page.locator('#portfolio-report').waitFor();
+   assert.equal(await page.locator('.portfolio-table tbody tr').count(),12);
+   await page.locator('#pf_goal').fill('Anonymous annual goal');
+   await page.reload();
+   assert.equal(await page.locator('#pf_goal').inputValue(),'Anonymous annual goal');
+   assert.equal(await page.locator('#pf_include').isChecked(),false);
+   const downloadEvent=page.waitForEvent('download');
+   await page.locator('[data-act="exportPortfolio"]').click();
+   const download=await downloadEvent;
+   assert.match(download.suggestedFilename(),/^teacherchi-\d{4}-summary\.csv$/);
+   const csv=fs.readFileSync(await download.path(),'utf8');
+   assert.ok(!csv.includes('Anonymous annual goal')&&csv.trim().split(/\r?\n/).length===13);
+   await overflow();
+   await page.screenshot({path:path.join(out,"after-portfolio-"+width+".png"),fullPage:true});
    assert.deepEqual(errors,[],"page errors "+width);
    checks.push({width,primaryHeight:box.height,primaryTop:box.y,passed:true});
    await context.close();
