@@ -3,7 +3,8 @@ const {chromium}=require("playwright"),http=require("node:http"),fs=require("nod
 const root=path.resolve(__dirname,".."),out=path.join(root,"qa-screenshots");
 fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{
- const url=new URL(req.url,"http://localhost"),pathname=url.pathname;
+ const url=new URL(req.url,"http://localhost");
+ const pathname=url.pathname.startsWith("/teacherchi/")?url.pathname.slice("/teacherchi".length):url.pathname;
  const routes={"/": ["index.html","text/html; charset=utf-8"],"/index.html":["index.html","text/html; charset=utf-8"],"/pwa.js":["pwa.js","text/javascript"],"/sw.js":["sw.js","text/javascript"],"/manifest.webmanifest":["manifest.webmanifest","application/manifest+json"],"/icons/icon-192.png":["icons/icon-192.png","image/png"],"/icons/icon-512.png":["icons/icon-512.png","image/png"]};
  if(pathname==="/before"){res.setHeader("Content-Type","text/html; charset=utf-8");res.end(fs.readFileSync(path.join(out,"before.html")));return;}
  const match=routes[pathname];if(!match){res.statusCode=404;res.end();return;}
@@ -86,9 +87,11 @@ const server=http.createServer((req,res)=>{
   }
   const offlineContext=await browser.newContext({viewport:{width:390,height:780},reducedMotion:"reduce"});
   const offlinePage=await offlineContext.newPage();
-  await offlinePage.goto(base);
+  await offlinePage.goto(base+"/teacherchi/");
   await offlinePage.locator('[data-act="start"]').click();
-  await offlinePage.waitForFunction(()=>!!navigator.serviceWorker.controller,{timeout:30000});
+  await offlinePage.waitForFunction(()=>!!navigator.serviceWorker.controller,undefined,{timeout:30000});
+  const iconSizes=await offlinePage.evaluate(async()=>Promise.all([192,512].map(async n=>{const b=await (await fetch("./icons/icon-"+n+".png")).blob();const img=await createImageBitmap(b);return [img.width,img.height];})));
+  assert.deepEqual(iconSizes,[[192,192],[512,512]]);
   await offlinePage.locator('.action-primary').click();
   await offlinePage.locator('#intention').fill("Offline QA");
   await offlineContext.setOffline(true);
@@ -102,7 +105,8 @@ const server=http.createServer((req,res)=>{
   await offlinePage.reload({waitUntil:"domcontentloaded"});
   assert.equal(await offlinePage.locator('#k_k').inputValue(),"Offline reflection");
   const keys=await offlinePage.evaluate(async()=>{const names=await caches.keys();const name=names.find(n=>n.startsWith("teacherchi-shell:"));const cache=await caches.open(name);return (await cache.keys()).map(r=>new URL(r.url).pathname).sort();});
-  assert.deepEqual(keys,["/icons/icon-192.png","/icons/icon-512.png","/index.html","/manifest.webmanifest","/pwa.js"]);
+  assert.deepEqual(keys,["/icons/icon-192.png","/icons/icon-512.png","/index.html","/manifest.webmanifest","/pwa.js"].map(p=>"/teacherchi"+p).sort());
+  assert.equal(await offlinePage.evaluate(async()=>{try{await fetch("/unrelated-app/");return false;}catch{return true;}}),true,"unrelated paths must not be cached");
   await offlinePage.screenshot({path:path.join(out,"after-offline-390.png"),fullPage:true});
   await offlineContext.close();
   console.log("PWA offline reload, data persistence and scoped cache passed");
