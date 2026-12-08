@@ -387,6 +387,14 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
 @media(max-width:375px){.wrap{padding-inline:9px}.tabs{gap:4px}.tab{min-width:48px}.tab .t-lab{font-size:10px}.action-secondary{padding:10px;gap:6px}.action-secondary .action-title{font-size:13px}.action-desc{font-size:11px}.home-pet,.home-pet svg{width:56px;height:56px}}
 @media(min-width:768px){.wrap{padding:18px 20px 0}.home-lead{margin-bottom:14px}.home-pet,.home-pet svg{width:92px;height:92px}.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.action-secondary{min-height:150px}.action-primary{padding:20px}.action-preview{min-height:52px}.tab .t-lab{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.action-card,.creature,.view,.setup .egg{animation:none!important;transition:none!important}}
+
+/* Collection and annual report share the teacher notebook visual language. */
+.pet-display{position:relative;display:inline-flex;align-items:center;justify-content:center;line-height:1;max-width:100%}.pet-special{border:2px solid var(--evo-tone);border-radius:24px;background:#ffffffb8;padding:5px}.home-pet .pet-display{padding:0;border-width:1px}.home-pet .pet-display svg{max-width:100%}.pet-emblem{position:absolute;right:-7px;bottom:0;display:grid;place-items:center;width:30px;height:30px;background:#fff;border:2px solid var(--evo-tone);border-radius:50%;font-size:15px;color:var(--evo-tone);box-shadow:0 2px 6px #29324322}
+.evolution-section h2,.portfolio-entry h2{margin:0 0 6px;font-size:18px}.evolution-section p,.portfolio-entry p,.portfolio-controls p{font-size:13px;color:var(--ink-soft);line-height:1.6}.evo-collection-count{font-size:14px;font-weight:700;margin:10px 0}
+.evo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.evo-choice{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;min-height:125px;border:1px solid var(--cta-border);border-radius:14px;padding:12px;background:white;overflow-wrap:anywhere}.evo-choice.selected{border:2px solid var(--cta-primary);padding:11px;background:#edf5ef}.evo-choice.locked{opacity:1;background:#f2f3f5;color:#49576a;cursor:not-allowed}.evo-symbol{font-size:25px;line-height:1.2;color:var(--evo-tone,#285d4b)}.evo-choice b{font-size:15px}.evo-choice small{font-size:11px;color:var(--ink-soft)}.evo-state{font-size:12px;font-weight:700;color:var(--cta-ink);margin-top:auto}.evo-track{display:block;width:100%;height:6px;background:#d9dee4;border-radius:6px;overflow:hidden}.evo-track i{display:block;height:100%;background:var(--evo-tone,#285d4b)}
+.portfolio-controls h1{font-size:21px;margin:12px 0 4px}.portfolio-report h2{font-size:20px;color:var(--cta-ink);margin:0}.portfolio-report h3{font-size:15px;margin:18px 0 8px}.portfolio-report>p{font-size:12px;color:var(--ink-soft)}.portfolio-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.portfolio-metrics>div{background:#f0f3f8;border:1px solid var(--line);border-radius:12px;padding:12px}.portfolio-metrics b,.portfolio-metrics small{display:block}.portfolio-metrics b{font-size:23px;color:var(--cta-ink)}.portfolio-metrics small{font-size:11px;color:var(--ink-soft)}.portfolio-bar{display:grid;grid-template-columns:minmax(78px,auto) 1fr 70px;gap:8px;align-items:center;font-size:12px;margin:8px 0}.portfolio-bar>span:last-child{text-align:right}.portfolio-table-wrap{overflow-x:auto}.portfolio-table{border-collapse:collapse;width:100%;font-size:11px;table-layout:fixed}.portfolio-table th,.portfolio-table td{padding:7px 3px;border-bottom:1px solid var(--line);text-align:center;overflow-wrap:anywhere}.portfolio-table thead{background:#eef1f5}.portfolio-table tbody th{font-weight:700}.portfolio-actions{display:grid;grid-template-columns:1fr;gap:8px}.portfolio-notes h2{font-size:16px}.portfolio-notes textarea{width:100%}#portfolio-print-notes p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+@media(min-width:768px){.evo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.portfolio-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.portfolio-table{font-size:13px}}
+@media print{body.printing-portfolio{background:white!important;padding:0!important}body.printing-portfolio .wrap{max-width:none;padding:0;margin:0}body.printing-portfolio .topbar,body.printing-portfolio .mini-player,body.printing-portfolio nav,body.printing-portfolio .portfolio-controls,body.printing-portfolio .portfolio-notes,body.printing-portfolio #storage-status,body.printing-portfolio #toast{display:none!important}body.printing-portfolio #main-view{margin:0;animation:none}body.printing-portfolio #portfolio-report{box-shadow:none;border:0;padding:0;color:#111}body.printing-portfolio .portfolio-metrics>div{border:1px solid #aaa}body.printing-portfolio .portfolio-table-wrap{overflow:visible}body.printing-portfolio .portfolio-table tr{break-inside:avoid}body.printing-portfolio #portfolio-report{print-color-adjust:exact;-webkit-print-color-adjust:exact}body.printing-portfolio .portfolio-bar .preview-meter{border:1px solid #aaa}body.printing-portfolio h3{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -597,6 +605,44 @@ const STAGES = [
 ];
 function stageIndex(level){ let s=0; for(let i=0;i<STAGES.length;i++){ if(level>=STAGES[i].min) s=i; } return s; }
 
+
+/* Permanent collection based on completed distinct daily missions, not a teacher evaluation. */
+const EVOLUTIONS={
+ jugyo:{name:"ひらめき先生",symbol:"📖",desc:"授業の工夫を積み重ねた姿",tone:"#385c9c"},
+ seito:{name:"よりそい先生",symbol:"💬",desc:"子どもの理解を積み重ねた姿",tone:"#356d58"},
+ gakkyu:{name:"つながり先生",symbol:"🏫",desc:"学級づくりを積み重ねた姿",tone:"#986022"},
+ ningen:{name:"まなび先生",symbol:"✦",desc:"自分の学びを積み重ねた姿",tone:"#74558f"},
+ team:{name:"きょうりょく先生",symbol:"🤝",desc:"連携を積み重ねた姿",tone:"#276c72"},
+ anzen:{name:"まもり先生",symbol:"🛡",desc:"安全と倫理を積み重ねた姿",tone:"#a04459"}
+};
+const EVOLUTION_GOAL=3;
+function evolutionProgress(s){
+ const sets=Object.fromEntries(ORDER.map(c=>[c,new Set()]));
+ for(const h of Object.values(s.history||{}))for(const m of h.missions||[]){
+  const d=getMission(m.id);if(m.done&&d&&sets[d.cat])sets[d.cat].add(m.id);
+ }
+ return Object.fromEntries(ORDER.map(c=>[c,sets[c].size]));
+}
+function activeEvolution(s){
+ const key=s.evolution,counts=evolutionProgress(s);
+ return Object.hasOwn(EVOLUTIONS,key)&&counts[key]>=EVOLUTION_GOAL?key:"base";
+}
+function evolutionName(s){
+ const key=activeEvolution(s);return key==="base"?STAGES[stageIndex(s.player.level)].name:EVOLUTIONS[key].name;
+}
+function petDisplay(s,mood,cell){
+ const key=activeEvolution(s),e=EVOLUTIONS[key];
+ return '<span class="pet-display'+(e?' pet-special':'')+'"'+(e?' style="--evo-tone:'+e.tone+'"':'')+'>'+creatureSVG(s.player.level,mood,cell)+(e?'<span class="pet-emblem" aria-hidden="true">'+e.symbol+'</span>':'')+'</span>';
+}
+function renderEvolution(){
+ const counts=evolutionProgress(state),active=activeEvolution(state),unlocked=ORDER.filter(c=>counts[c]>=EVOLUTION_GOAL);
+ const base='<button type="button" class="evo-choice'+(active==="base"?' selected':'')+'" data-evolution="base" aria-pressed="'+(active==="base")+'"><span class="evo-symbol">🥚</span><b>基本のすがた</b><small>'+(active==="base"?"選択中":"すがたを選ぶ")+'</small></button>';
+ return '<section class="card evolution-section"><h2>先生っちの分岐進化</h2><p>日々の実践で、6分野の異なるミッションを各3種類達成すると、分野のすがたが解放されます。取得済みのすがたはいつでも変更できます。</p><div class="evo-collection-count">'+unlocked.length+' / 6 種類を解放</div><div class="evo-grid">'+base+ORDER.map(c=>{
+  const e=EVOLUTIONS[c],open=counts[c]>=EVOLUTION_GOAL,on=active===c;
+  return '<button type="button" class="evo-choice'+(on?' selected':'')+(open?'':' locked')+'" data-evolution="'+c+'" aria-pressed="'+on+'"'+(open?'':' disabled')+' style="--evo-tone:'+e.tone+'"><span class="evo-symbol">'+e.symbol+'</span><b>'+e.name+'</b><small>'+CATS[c].label+' · '+Math.min(EVOLUTION_GOAL,counts[c])+' / '+EVOLUTION_GOAL+' 種類</small><span class="evo-track"><i style="width:'+Math.min(100,counts[c]/EVOLUTION_GOAL*100)+'%"></i></span><small>'+e.desc+'</small><span class="evo-state">'+(on?'✓ 選択中':open?'すがたを選ぶ':'未解放')+'</span></button>';
+ }).join("")+'</div><p class="note">育成は自分の実践を楽しむためのものです。経験値や解放数は教員の能力を評価する指標ではありません。月別チェックや同じミッションの繰り返しでは解放数は増えません。</p></section>';
+}
+
 /* ---------------------- leveling ---------------------- */
 function xpReq(level){ return 40 + level*20; }
 function xpFloor(level){return (level-1)*(40+10*level);}
@@ -692,7 +738,7 @@ function defaultState(){
     weekNotes:{},    // {"2026-W23": "来週の重点テキスト"}
     monthChecks:{},  // {"2026-04": {itemId:true,...}}
     monthNotes:{},   // {"2026-04": {review:"今月の所感", outlook:"翌月の見通し"}}
-    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, version:2
+    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, evolution:"base", portfolioNotes:{}, version:2
   };
 }
 const isObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
@@ -713,12 +759,12 @@ function normalizeState(v){
  if(!isObj(v)||!isObj(v.player)||typeof v.setup!=="boolean"||v.version>2)throw Error("backup format");
  const d=defaultState(),p=v.player;
  if(!validDate(p.startDate)||!Number.isSafeInteger(p.totalXp)||p.totalXp<0||p.totalXp>1e9)throw Error("player");
- d.setup=v.setup;d.profile=normalizeProfile(v.profile);
+ d.setup=v.setup;d.profile=normalizeProfile(v.profile);d.evolution=typeof v.evolution==='string'&&(v.evolution==='base'||Object.hasOwn(EVOLUTIONS,v.evolution))?v.evolution:'base';
  d.player={...d.player,name:str(p.name,12)||"たまちゃん",teacher:str(p.teacher,20),schoolType:["小","中","高","特"].includes(p.schoolType)?p.schoolType:"小",startDate:p.startDate,lastDone:validDate(p.lastDone)?p.lastDone:"",totalXp:p.totalXp};
  for(const k of ["streak","bestStreak","daysDone","perfectDays","reflections"])d.player[k]=nat(p[k]);
  syncXp(d.player);
  for(const c of ORDER)d.stats[c]=nat(v.stats?.[c]);
- d.tab=["home","today","records","growth","monthly","practice"].includes(v.tab)?v.tab:"home";
+ d.tab=["home","today","records","growth","monthly","practice","portfolio"].includes(v.tab)?v.tab:"home";
  if(v.today!=null)d.today=normalizeDay(v.today);
  if(v.tomorrow!=null)d.tomorrow=normalizeMissions(v.tomorrow);
  function entries(value){if(value==null)return [];if(!isObj(value))throw Error("record map");return Object.entries(value);}
@@ -734,6 +780,8 @@ function normalizeState(v){
  if(Array.isArray(v.yaraka))d.yaraka=v.yaraka.filter(x=>isObj(x)&&validDate(x.date)).map(x=>({date:x.date,what:str(x.what),next:str(x.next),xp:nat(x.xp)}));
  for(const [key,on] of entries(v.practiceChecks))if(/^(FY\d{4}|M\d{4}-\d{2}|D\d{4}-\d{2}-\d{2}|W\d{4}-W\d{1,2}|R\d{4}-\d{2})\|\d+-\d+-\d+$/.test(key)&&on===true&&Object.hasOwn(PRACTICE_BY_ID,key.split("|")[1]))d.practiceChecks[key]=true;
  for(const [key,day] of entries(v.drafts))if(validDate(key)){const a=normalizeDay(day);if(a.date===key)d.drafts[key]=a;}
+ for(const [key,n] of entries(v.portfolioNotes))if(/^\d{4}$/.test(key)&&isObj(n))d.portfolioNotes[key]={goal:str(n.goal),learning:str(n.learning),next:str(n.next)};
+ if(activeEvolution(d)!==d.evolution)d.evolution="base";
  return d;
 }
 function load(){
@@ -949,6 +997,7 @@ function render(){
   else if(state.tab==="growth") html += renderGrowth();
   else if(state.tab==="monthly") html += renderMonthly();
   else if(state.tab==="practice") html += renderPractice();
+  else if(state.tab==="portfolio") html += renderPortfolio();
   html += '</main><p id="storage-status" class="storage-status" role="status"></p>';
   app.innerHTML = html;
   storageStatus();
@@ -960,17 +1009,17 @@ function render(){
 function renderHeader(){
  const p=state.player,mood=currentMood(),req=xpReq(p.level),pct=Math.min(100,Math.round(p.xp/req*100));
  return '<header class="topbar"><button class="brand brand-home" data-tab="home" aria-label="先生っち ホームに戻る"><span class="logo" aria-hidden="true">🥚</span><span><b>先生っち</b><small>まなびたね｜先生の成長手帳</small></span></button><button class="icon-btn" data-act="settings" aria-label="育成設定">⚙️</button></header>'
- +(state.tab==="home"?'':'<div class="mini-player"><span aria-hidden="true">🥚</span><div><b>'+esc(p.name)+'</b><small>'+STAGES[stageIndex(p.level)].name+' · Lv.'+p.level+'</small></div><b class="mini-xp">'+p.totalXp+' XP</b></div><nav class="tabs" aria-label="メインナビゲーション">'+tabBtn("today","📋","今日の実践")+tabBtn("monthly","🗓️","月の実践")+tabBtn("practice","🤝","安心づくり")+tabBtn("records","📝","記録")+tabBtn("growth","🌱","成長")+'</nav>');
+ +(state.tab==="home"?'':'<div class="mini-player"><span aria-hidden="true">🥚</span><div><b>'+esc(p.name)+'</b><small>'+evolutionName(state)+' · Lv.'+p.level+'</small></div><b class="mini-xp">'+p.totalXp+' XP</b></div><nav class="tabs" aria-label="メインナビゲーション">'+tabBtn("today","📋","今日の実践")+tabBtn("monthly","🗓️","月の実践")+tabBtn("practice","🤝","安心づくり")+tabBtn("records","📝","記録")+tabBtn("growth","🌱","成長")+'</nav>');
 }
 function renderHome(){
  const p=state.player,td=state.today,done=td.missions.filter(m=>m.done).length,total=td.missions.length,req=xpReq(p.level),pct=Math.min(100,Math.round(p.xp/req*100));
  const action=td.phase==="done"?"明日の実践を準備する":td.phase==="reflect"?"振り返りの続きを書く":"今日の実践をチェックする";
  const status=td.phase==="done"?"今日の記録は完了":td.phase==="reflect"?"振り返りの途中":"今日 "+done+" / "+total+" 件達成";
  const preview=td.missions.map(m=>'<span class="preview-line"><span class="preview-check'+(m.done?' on':'')+'">'+(m.done?'✓':'□')+'</span><span>'+esc(getMission(m.id).t)+'</span></span>').join("");
- return '<section class="home-lead"><div><p class="home-kicker">'+esc(fmtJP(td.date))+'｜小さな実践を、確かな成長へ</p><h1>今日の一歩を記録しよう</h1><p class="home-copy">先生自身のための、毎日使える成長手帳。</p></div><div class="home-pet" aria-hidden="true">'+creatureSVG(p.level,currentMood(),4)+'</div></section>'
+ return '<section class="home-lead"><div><p class="home-kicker">'+esc(fmtJP(td.date))+'｜小さな実践を、確かな成長へ</p><h1>今日の一歩を記録しよう</h1><p class="home-copy">先生自身のための、毎日使える成長手帳。</p></div><div class="home-pet" aria-hidden="true">'+petDisplay(state,currentMood(),4)+'</div></section>'
  +'<button class="action-card action-primary" data-tab="today"><span class="action-title">'+action+' <span aria-hidden="true">→</span></span><span class="action-desc">'+status+' · '+(td.phase==="done"?"明日に向けたミッションを選ぶ":td.phase==="reflect"?"よかったこと・次の一手を残す":"できた実践を選び、振り返りへ進む")+'</span><span class="action-preview mission-preview" aria-hidden="true">'+preview+'</span></button>'
  +'<section class="home-links" aria-label="目的から選ぶ">'+renderQuickActions()+'</section>'
- +'<section class="card pet-status"><div><b>'+esc(p.name)+' · Lv.'+p.level+'</b><small>'+STAGES[stageIndex(p.level)].name+'｜累計 '+p.totalXp+' XP</small><div class="day-track"><i style="width:'+pct+'%"></i></div><small>次のレベルまで '+(req-p.xp)+' XP</small></div><span class="pet-days">'+p.daysDone+'<small>記録日数</small></span></section>';
+ +'<section class="card pet-status"><div><b>'+esc(p.name)+' · Lv.'+p.level+'</b><small>'+evolutionName(state)+'｜累計 '+p.totalXp+' XP</small><div class="day-track"><i style="width:'+pct+'%"></i></div><small>次のレベルまで '+(req-p.xp)+' XP</small></div><span class="pet-days">'+p.daysDone+'<small>記録日数</small></span></section>';
 }
 function tabBtn(id,ico,lab){
   return '<button class="tab'+(state.tab===id?" on":"")+'" data-tab="'+id+'"><div class="t-ico">'+ico+'</div><div class="t-lab">'+lab+'</div></button>';
@@ -1108,6 +1157,7 @@ function renderDone(){
       + '<div>獲得経験値 <span class="gain">+'+f.gained+'</span></div>'
       + (f.levels>0? '<div class="lvup">🎊 レベルアップ！ Lv.'+state.player.level+' になった</div>':'')
       + (f.evolved? '<div class="evo">✨ 進化した！「'+f.toStage+'」に成長しました</div>':'')
+      + (f.unlocked?.length?'<div class="evo">新しいすがた：'+f.unlocked.map(c=>EVOLUTIONS[c].name).join("、")+' が解放されました！<button class="btn ghost" data-tab="growth">解放したすがたを見る</button></div>':'')
       + '<div class="breakdown">'+f.lines.map(l=>'<span><span>'+l[0]+'</span><span class="mono">+'+l[1]+'</span></span>').join('')+'</div>'
       + '</div>';
   } else {
@@ -1167,7 +1217,7 @@ function renderRecords(){
         + '</div>';
     }).join('');
   }
-  return '<div class="streakrow">'
+  return '<section class="card portfolio-entry"><h2>年間ポートフォリオ</h2><p>4月から3月の実践・6分野の経験・月別の記録を一つのレポートに整理できます。</p><button class="btn primary" data-tab="portfolio">年間の成長レポートを見る →</button></section><div class="streakrow">'
   +   '<div class="stat-box"><div class="n">'+es+'</div><div class="l">連続記録（日）</div></div>'
   +   '<div class="stat-box"><div class="n">'+p.bestStreak+'</div><div class="l">最高連続</div></div>'
   +   '<div class="stat-box"><div class="n">'+p.daysDone+'</div><div class="l">記録した日</div></div>'
@@ -1364,11 +1414,13 @@ function renderGrowth(){
   const gotN=BADGES.filter(b=>b.ok(state)).length;
   const stg=STAGES[stageIndex(p.level)];
   return '<div class="card growth-hero" style="text-align:center">'
-  +   '<div class="creature" style="display:inline-block">'+creatureSVG(p.level,"happy",8)+'</div>'
+  +   '<div class="creature" style="display:inline-block">'+petDisplay(state,"happy",8)+'</div>'
   +   '<div class="maru" style="font-size:18px;font-weight:900;margin-top:4px">'+esc(p.name)+'</div>'
-  +   '<div style="font-size:12.5px;color:var(--ink-soft)">'+stg.name+'　/　Lv.'+p.level+'　/　累計 '+p.totalXp+'xp</div>'
+  +   '<div style="font-size:12.5px;color:var(--ink-soft)">'+evolutionName(state)+'　/　Lv.'+p.level+'　/　累計 '+p.totalXp+'xp</div>'
   + '</div>'
-  + '<div class="card">'
+  + renderEvolution()
+  + '<button class="btn primary" data-tab="portfolio">年間の成長レポートを見る →</button>'
+  + '<div class="card" style="margin-top:14px">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--indigo)">📊</span><h2>6つの力のバランス</h2></div>'
   +   '<div class="radar-wrap">'+radar+'</div>'
   +   '<div class="catlist">'+bars+'</div>'
@@ -1510,8 +1562,11 @@ function bind(){
   app.querySelectorAll("[data-tab]").forEach(b=>{b.setAttribute("aria-current",state.tab===b.dataset.tab?"page":"false");b.onclick=()=>{persistInputs();state.tab=b.dataset.tab;_flash=null;save();render();window.scrollTo(0,0);document.getElementById("main-view")?.focus({preventScroll:true});};});
   app.querySelectorAll("input:not([type=checkbox]),textarea").forEach(el=>el.addEventListener("input",persistInputs));
   bindPractice();
+  bindPortfolio();
+  app.querySelectorAll("[data-evolution]").forEach(b=>b.onclick=()=>{const key=b.dataset.evolution;if(key!=="base"&&(!Object.hasOwn(EVOLUTIONS,key)||evolutionProgress(state)[key]<EVOLUTION_GOAL))return;state.evolution=key;save();render();toast("先生っちのすがたを変更しました");});
   const map={
     settings:()=>{persistInputs();openSettings();}, reroll:rerollToday, goReflect:goReflect, backActive:()=>{ persistInputs(); state.today.phase="active"; save(); render(); },
+    printPortfolio, exportPortfolio,
     commit:commitDay, setupTmr:()=>{ state.tomorrow=generateMissions(shift(state.today.date,1)); save(); render(); },
     rerollTmr:()=>{ state.tomorrow=generateMissions(shift(state.today.date,1)); save(); render(); },
     rerollDone:()=>{}, 
@@ -1554,6 +1609,7 @@ function bind(){
 }
 function persistInputs(){
   if(!state?.setup)return;
+  persistPortfolioNotes();
   if(state.today){saveActiveInputs();saveKpt();}
   app.querySelectorAll("textarea[id^='wn_']").forEach(el=>{state.weekNotes[el.id.slice(3)]=el.value;});
   app.querySelectorAll("textarea[id^='mrev_']").forEach(el=>{const key=el.id.slice(5),out=document.getElementById("mout_"+key);state.monthNotes[key]={review:el.value,outlook:out?.value||""};});
@@ -1658,6 +1714,7 @@ function commitDay(){
   }
 
   // level
+  const oldEvolutionCount=evolutionProgress(state);
   const prevStage=stageIndex(p.level);
   const levels=applyXp(p, gained);
   const newStage=stageIndex(p.level);
@@ -1679,8 +1736,10 @@ function commitDay(){
     kpt:{...td.kpt}, rating:td.rating, intention:td.intention
   };
 
+  const afterEvolution=evolutionProgress(state);
+  const unlocked=ORDER.filter(c=>oldEvolutionCount[c]<EVOLUTION_GOAL&&afterEvolution[c]>=EVOLUTION_GOAL);
   td.phase="done"; td.gained=gained;
-  _flash={ gained, levels, lines, evolved:newStage>prevStage, toStage:STAGES[newStage].name };
+  _flash={ gained, levels, lines, evolved:newStage>prevStage, toStage:STAGES[newStage].name, unlocked };
   save(); render();
   if(levels>0) toast("🎊 レベルアップ！ Lv."+p.level);
   else toast("今日を記録しました 🌱 +"+gained+"xp");
@@ -1776,13 +1835,13 @@ function openSettings(){
       if(!confirm("現在の記録を上書きします。先にバックアップを保存しましたか？"))return;
       const before=state;
       if(!store.set(KEY,JSON.stringify(next))){store.set(KEY,JSON.stringify(before));storageStatus();toast("端末に保存できないため読み込みを中止しました");return;}
-      state=next;viewMonthKey=null;_flash=null;closeModal();render();toast("読み込みました");
+      state=next;viewMonthKey=null;portfolioYear=null;portfolioIncludeNotes=false;_flash=null;closeModal();render();toast("読み込みました");
     }catch(err){toast("対応するバックアップ形式ではありません。元の記録は変更していません。");}
   };
   document.getElementById("set_reset").onclick=()=>{
     if(confirm("本当に全データを削除して最初からやり直しますか？この操作は元に戻せません。")){
       if(!store.del(KEY)){storageStatus();toast("削除できませんでした");return;}
-      state=defaultState();viewMonthKey=null;_flash=null;closeModal();render();
+      state=defaultState();viewMonthKey=null;portfolioYear=null;portfolioIncludeNotes=false;_flash=null;closeModal();render();
     }
   };
 }
@@ -1849,6 +1908,76 @@ function renderDrafts(){
  const list=Object.values(state.drafts).sort((a,b)=>b.date.localeCompare(a.date));if(!list.length)return "";
  return '<div class="card"><h2>途中の記録</h2><p class="note">確定しなかった日次記録。経験値には加算していません。</p>'+list.map(d=>'<details class="draft"><summary>'+esc(d.date)+' · '+d.missions.filter(m=>m.done).length+'/'+d.missions.length+' 達成</summary>'+d.missions.map(m=>'<p>'+(m.done?'✓ ':'□ ')+esc(getMission(m.id)?.t||"")+'</p>').join("")+[['目標',d.intention],['Keep',d.kpt.k],['Problem',d.kpt.p],['Try',d.kpt.t],['できなかったこと',d.yaraka],['次の一手',d.yarakaNext]].filter(x=>x[1]).map(x=>'<p><b>'+x[0]+'</b>：'+esc(x[1])+'</p>').join("")+'</details>').join("")+'</div>';
 }
+
+/* Annual portfolio: April through March, derived from local records. */
+let portfolioYear=null,portfolioIncludeNotes=false;
+function fiscalMonths(year){return Array.from({length:12},(_,i)=>String(year+(i>=9?1:0))+"-"+String((i+3)%12+1).padStart(2,"0"));}
+function portfolioYears(s,date=todayStr()){
+ const current=practiceYear(date),keys=[current];
+ for(const d of Object.keys(s.history||{}))if(validDate(d)&&practiceYear(d)<=current)keys.push(practiceYear(d));
+ for(const map of [s.monthChecks,s.monthNotes])for(const m of Object.keys(map||{}))if(validMonth(m)&&practiceYear(m+"-01")<=current)keys.push(practiceYear(m+"-01"));
+ for(const y of Object.keys(s.portfolioNotes||{}))if(/^\d{4}$/.test(y)&&Number(y)<=current)keys.push(Number(y));
+ return [...new Set(keys)].sort((a,b)=>b-a);
+}
+function portfolioSummary(s,year){
+ const keys=fiscalMonths(year),months=keys.map(key=>({key,days:0,completed:0,planned:0,dailyXp:0,monthDone:0,monthTotal:monthData(key).items.length,monthXp:0,bonusXp:0,reflections:0}));
+ const byKey=Object.fromEntries(months.map(m=>[m.key,m])),cats=Object.fromEntries(ORDER.map(c=>[c,0]));
+ for(const [date,h] of Object.entries(s.history||{})){
+  const m=byKey[date.slice(0,7)];if(!m)continue;
+  m.days++;m.dailyXp+=nat(h.xp);m.planned+=(h.missions||[]).length;
+  if(Object.values(h.kpt||{}).some(x=>typeof x==="string"&&x.trim()))m.reflections++;
+  for(const x of h.missions||[]){const d=getMission(x.id);if(x.done&&d){m.completed++;cats[d.cat]+=XP[d.lv];}}
+ }
+ for(const m of months){
+  const checks=s.monthChecks?.[m.key]||{};
+  for(const it of monthData(m.key).items)if(checks[it.id]===true){m.monthDone++;m.monthXp+=XP[it.lv];cats[it.cat]+=XP[it.lv];}
+  if(s.monthBonus?.[m.key]===true)m.bonusXp=40;
+ }
+ const totals=months.reduce((a,m)=>{for(const k of Object.keys(a))a[k]+=m[k];return a;},{days:0,completed:0,planned:0,dailyXp:0,monthDone:0,monthTotal:0,monthXp:0,bonusXp:0,reflections:0});
+ return {year,months,cats,totals};
+}
+function portfolioCSV(summary){
+ const lines=[["年度","年月","記録日数","完了ミッション","提示ミッション","振り返り日数","日次XP","月次チェック完了","月次チェック項目数","月次項目XP","月次達成ボーナスXP"]];
+ for(const m of summary.months)lines.push([summary.year,m.key,m.days,m.completed,m.planned,m.reflections,m.dailyXp,m.monthDone,m.monthTotal,m.monthXp,m.bonusXp]);
+ return "\uFEFF"+lines.map(row=>row.join(",")).join("\r\n");
+}
+function renderPortfolio(){
+ const years=portfolioYears(state),year=years.includes(portfolioYear)?portfolioYear:years[0];portfolioYear=year;
+ const p=portfolioSummary(state,year),t=p.totals,notes=state.portfolioNotes[year]||{};
+ const max=Math.max(1,...Object.values(p.cats));
+ const bars=ORDER.map(c=>'<div class="portfolio-bar"><b>'+CATS[c].label+'</b><span class="preview-meter"><i style="width:'+Math.round(p.cats[c]/max*100)+'%"></i></span><span>'+p.cats[c]+' XP</span></div>').join("");
+ const rows=p.months.map(m=>'<tr><th scope="row">'+m.key.slice(5)+'月</th><td>'+m.days+'</td><td>'+m.completed+' / '+m.planned+'</td><td>'+m.reflections+'</td><td>'+m.monthDone+' / '+m.monthTotal+'</td><td>'+(m.dailyXp+m.monthXp+m.bonusXp)+'</td></tr>').join("");
+ const notesHtml=[["goal","今年度の目標"],["learning","実践から学んだこと"],["next","次年度への一手"]].map(([key,label])=>'<div class="field"><label for="pf_'+key+'">'+label+'</label><textarea id="pf_'+key+'" rows="3" maxlength="10000">'+esc(notes[key]||"")+'</textarea></div>').join("");
+ return '<section class="card portfolio-controls"><button class="btn ghost" data-tab="records">← 記録に戻る</button><h1>年間成長ポートフォリオ</h1><p>記録を集めて、実践から次の一歩を考える。データはこの端末内で集計します。</p><div class="practice-filters" aria-label="年度を選ぶ">'+years.map(y=>'<button type="button" data-portfolio-year="'+y+'" aria-pressed="'+(y===year)+'" class="'+(y===year?'on':'')+'">'+y+'年度</button>').join("")+'</div><div class="controls portfolio-actions"><button class="btn primary" data-act="printPortfolio">印刷・PDF保存する</button><button class="btn ghost" data-act="exportPortfolio">月別集計CSVを書き出す</button></div><label class="privacy-opt"><input id="pf_include" type="checkbox" '+(portfolioIncludeNotes?'checked':'')+'> 年間の自由記述も印刷に含める（任意）</label><p class="note">初期設定は数値のみ。児童・保護者・同僚などを特定する情報を含めないでください。CSVは数値集計のみです。</p></section>'
+ +'<article id="portfolio-report" class="card portfolio-report"><h2>'+year+'年度 教師の実践レポート</h2><p>'+year+'年4月〜'+(year+1)+'年3月｜自己研修用・匿名集計</p>'
+ +'<div class="portfolio-metrics">'+[["記録日数",t.days+"日"],["達成した実践",t.completed+"件"],["振り返り",t.reflections+"日"],["月次実践",t.monthDone+" / "+t.monthTotal]].map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join("")+'</div>'
+ +'<h3>6分野の実践経験値</h3>'+bars+'<p class="note">日次ミッションと月次項目のXP。振り返り・連続記録・月次達成ボーナスは分野別集計に含みません。</p>'
+ +'<h3>月ごとの歩み</h3><div class="portfolio-table-wrap"><table class="portfolio-table"><thead><tr><th>月</th><th>記録日</th><th>実践<br>達成/提示</th><th>振り返り日</th><th>月次<br>達成/全項目</th><th>XP</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="note">期間内の累計XP：'+(t.dailyXp+t.monthXp+t.bonusXp)+'。年度集計の数値はアプリ内記録のみで、教員評価・人事評価に使用するものではありません。</p><section id="portfolio-print-notes" hidden></section></article>'
+ +'<section class="card portfolio-notes"><h2>今年度の自己研修メモ</h2><p class="note">入力するたび自動保存。個人情報は記録しないでください。</p>'+notesHtml+'</section>';
+}
+function persistPortfolioNotes(){
+ if(state.tab!=="portfolio"||portfolioYear===null)return;
+ const goal=document.getElementById("pf_goal"),learning=document.getElementById("pf_learning"),next=document.getElementById("pf_next");
+ if(goal&&learning&&next)state.portfolioNotes[portfolioYear]={goal:goal.value,learning:learning.value,next:next.value};
+}
+function bindPortfolio(){
+ app.querySelectorAll("[data-portfolio-year]").forEach(b=>b.onclick=()=>{persistInputs();portfolioYear=Number(b.dataset.portfolioYear);render();});
+ const include=document.getElementById("pf_include");if(include)include.onchange=()=>{portfolioIncludeNotes=include.checked;};
+}
+function exportPortfolio(){
+ persistInputs();const csv=portfolioCSV(portfolioSummary(state,portfolioYear)),blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="teacherchi-"+portfolioYear+"-summary.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function printPortfolio(){
+ persistInputs();
+ const target=document.getElementById("portfolio-print-notes");if(!target)return;
+ if(portfolioIncludeNotes&&!confirm("自由記述に個人名・学校名や個別事案が含まれていないことを確認しましたか？"))return;
+ const notes=state.portfolioNotes[portfolioYear]||{};
+ target.innerHTML=portfolioIncludeNotes?'<h3>年間の自己研修メモ</h3>'+[["goal","今年度の目標"],["learning","実践から学んだこと"],["next","次年度への一手"]].map(([k,v])=>'<h4>'+v+'</h4><p>'+esc(notes[k]||"（未記入）")+'</p>').join(""):"";
+ target.hidden=!portfolioIncludeNotes;document.body.classList.add("printing-portfolio");
+ try{window.print();}finally{document.body.classList.remove("printing-portfolio");target.hidden=true;target.innerHTML="";}
+}
+
 /* ---------- init ---------- */
 load();
 render();
