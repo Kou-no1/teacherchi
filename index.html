@@ -349,6 +349,20 @@ button:disabled{cursor:not-allowed}
 .draft{border-bottom:1px solid var(--line);padding:12px 0}.draft summary{cursor:pointer;font-weight:700}.draft p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
 @media(min-width:850px){.wrap{max-width:840px}.device{max-width:600px;margin-inline:auto}.tabs{gap:12px}.view{margin-top:18px}.tab .t-lab{font-size:14px}.card{padding:20px}}
 @media(max-width:370px){.wrap{padding-inline:9px}.tabs{gap:4px}.tab .t-lab{font-size:10.5px}}
+
+.profile-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.profile-option{border:1px solid var(--line-2);border-radius:12px;background:#fff;padding:10px;min-height:54px;text-align:left;line-height:1.35;overflow-wrap:anywhere}
+.profile-option b{display:block;font-size:14px}.profile-option small{display:block;margin-top:4px;color:var(--ink-soft);font-size:11px}
+.profile-option.on{background:#edf1fa;border:2px solid var(--indigo);padding:9px;color:var(--indigo)}.profile-option.on b::after{content:" ✓";font-size:12px}
+.profile-line{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f3f5fa;border-radius:12px;padding:10px;margin:0 0 12px}
+.profile-line b{font-size:12px;display:block;color:var(--indigo)}.profile-line small{font-size:11px;color:var(--ink-soft);display:block}.profile-line .btn{flex:none;min-height:44px}
+.role-tag{font-size:11px;font-weight:700;color:var(--indigo);margin-bottom:6px}
+.mini-player{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.mini-player>span{font-size:23px}.mini-player b,.mini-player small{display:block}.mini-player small{font-size:11px;color:var(--ink-soft)}.mini-xp{margin-left:auto;color:var(--indigo);font-size:12px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick-tile{display:flex;align-items:center;gap:10px;text-align:left;min-height:76px;padding:11px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.quick-tile:hover{border-color:var(--indigo);background:#f7f8fb}.quick-tile b,.quick-tile small{display:block}.quick-tile b{font-size:13px}.quick-tile small{font-size:11px;color:var(--ink-soft);margin-top:4px}.quick-icon{font-size:24px}
+@media(max-width:390px){.quick-grid{grid-template-columns:1fr}.profile-line{align-items:flex-start}.profile-option b{font-size:13px}}
 </style>
 </head>
 <body>
@@ -373,6 +387,12 @@ const store = {
  del(k){try{localStorage.removeItem(k);delete _mem[k];storageFailed=false;return true;}catch(e){storageFailed=true;return false;}}
 };
 const KEY = "sensei_egg_v1";
+const COURSES={balanced:{label:"自由育成",desc:"6分野をバランスよく"},early:{label:"初任・若手",desc:"基礎の実践から"},middle:{label:"中堅",desc:"改善と連携"},veteran:{label:"ベテラン",desc:"実践の継承と組織改善"}};
+const ROLES={general:{label:"指定なし",desc:"幅広い実践"},class:{label:"学級担任",desc:"学級と授業"},specialist:{label:"専科・教科担当",desc:"教科指導と担任連携"},support:{label:"特別支援",desc:"参加と個別の配慮"},coordinator:{label:"主任・校務分掌",desc:"研修・校内連携"},leader:{label:"管理職",desc:"学校運営と支援"}};
+const LOADS={"1":{label:"1つ",desc:"忙しい日も小さく"},"2":{label:"2つ",desc:"無理なく続ける"},"3":{label:"3つ",desc:"いつものペース"}};
+const SCHOOLS={小:{label:"小学校"},中:{label:"中学校"},高:{label:"高校"},特:{label:"特別支援学校"}};
+const DEFAULT_PROFILE={course:"balanced",role:"general",load:"3",focus:"all"};
+function normalizeProfile(p){return {course:typeof p?.course==="string"&&Object.hasOwn(COURSES,p.course)?p.course:"balanced",role:typeof p?.role==="string"&&Object.hasOwn(ROLES,p.role)?p.role:"general",load:["1","2","3"].includes(String(p?.load))?String(p.load):"3",focus:typeof p?.focus==="string"&&(p.focus==="all"||ORDER.includes(p.focus))?p.focus:"all"};}
 
 /* ---------------------- categories ---------------------- */
 const CATS = {
@@ -461,6 +481,8 @@ const MISSIONS = [
 ];
 // Snapshot of Missons_ps.json; original mission IDs preserved.
 MISSIONS.push(...[{"id":"ps1","cat":"gakkyu","lv":1,"t":"一言でも必ず全員に返信するというルールを自分に課す","why":"返信があると分かっているから、子どもは本音を書ける。","src":"2-2-3","cycle":"daily"},{"id":"ps2","cat":"gakkyu","lv":2,"t":"返信にかける時間を確保する(昼休みや放課後15分など)","why":"時間を先に確保しないと、返信は後回しになり続ける。","src":"2-2-4","cycle":"weekly"},{"id":"ps3","cat":"gakkyu","lv":2,"t":"カードを定期的に回収・整理し、対象児童に渡すタイミングを決める","why":"渡されないカードは無いのと同じ。回収と手渡しまでが一連。","src":"2-4-5","cycle":"weekly"},{"id":"ps4","cat":"jugyo","lv":1,"t":"実際に誤答が出た際、決めたリアクションを教師が率先して行う","why":"教師の第一声が、そのクラスで間違えていいかどうかを決める。","src":"3-2-4","cycle":"daily"},{"id":"ps5","cat":"jugyo","lv":2,"t":"意図的に間違えたり困った様子を見せる場面を授業内に用意する","why":"教師が困る姿を見せると、困っていいという許可が伝わる。","src":"3-3-1","cycle":"monthly"},{"id":"ps6","cat":"jugyo","lv":2,"t":"間違えたときにどう修正するかを声に出して見せる","why":"直し方が見えて初めて、間違いは怖くなくなる。","src":"3-3-2","cycle":"weekly"},{"id":"ps7","cat":"jugyo","lv":1,"t":"授業中、取り組み方に触れる声かけを1日1回は意識して行う","why":"結果だけを褒めると、挑戦しない方が安全になってしまう。","src":"3-4-2","cycle":"daily"},{"id":"ps8","cat":"jugyo","lv":2,"t":"ペア→グループ(4人)→全体という流れを週案に明記する","why":"いきなり全体は怖い。ペアを挟むだけでハードルは大きく下がる。","src":"4-2-2","cycle":"weekly"},{"id":"ps9","cat":"jugyo","lv":2,"t":"単元ごとに複数の表現方法(書く/話す/作る)を用意できないか教材研究の際に検討する","why":"表現方法が1つだけだと、それが苦手な子は毎回黙ることになる。","src":"4-3-1","cycle":"monthly"},{"id":"ps10","cat":"jugyo","lv":2,"t":"選択制の課題プリントやワークシートを準備する","why":"選べる形を用意しないと、選択肢があると言っても実質選べない。","src":"4-3-2","cycle":"monthly"},{"id":"ps11","cat":"jugyo","lv":2,"t":"選んだ理由を確認する時間を設ける","why":"理由を聞くことで、選択が「逃げ」ではなく判断になる。","src":"4-3-3","cycle":"monthly"},{"id":"ps12","cat":"seito","lv":1,"t":"現在の友人関係・トラブル関係をメモとして記録しておく","why":"関係の変化は記録しないと忘れる。座席替えの根拠になる。","src":"5-3-1","cycle":"monthly"},{"id":"ps13","cat":"ningen","lv":1,"t":"週末に記録表を見返し、声かけできていない児童を確認する","why":"声かけは自分が思うより偏る。記録がないと偏りに気づけない。","src":"7-1-3","cycle":"weekly"},{"id":"ps14","cat":"ningen","lv":2,"t":"翌週、優先的に声かけする児童をリストアップする","why":"気づいた偏りは、翌週の具体的な名前まで落とさないと直らない。","src":"7-1-4","cycle":"weekly"},{"id":"ps15","cat":"ningen","lv":2,"t":"個別に話す場所・タイミング(休み時間・放課後など)を確保する","why":"人前で指摘された経験は、その子の発言を長く止める。","src":"7-2-2","cycle":"weekly"},{"id":"ps16","cat":"ningen","lv":1,"t":"叱る場合も感情的にならないよう、一呼吸置くルールを自分に課す","why":"一呼吸の有無が、指導と感情のぶつけ合いを分ける。","src":"7-2-3","cycle":"daily"},{"id":"ps17","cat":"ningen","lv":1,"t":"子どもの話を最後まで聞く時間を1日の中に意識的に確保する(朝の会前など)","why":"最後まで聞いてもらえた経験が、次に相談する力になる。","src":"7-3-1","cycle":"daily"},{"id":"ps18","cat":"ningen","lv":2,"t":"相づち・オウム返しなど傾聴のスキルを意識して使う","why":"聞いている姿勢は、態度で見せないと伝わらない。","src":"7-3-2","cycle":"daily"},{"id":"ps19","cat":"ningen","lv":2,"t":"忙しくて聞けないときは「後で必ず聞く」と伝え、実際に時間を確保する","why":"「後で聞く」を守るかどうかを、子どもはよく見ている。","src":"7-3-3","cycle":"daily"}]);
+// Original role missions: stable IDs.
+MISSIONS.push(...[{"id":"role_class_1","cat":"jugyo","lv":1,"t":"授業の最後に子どもが学びを自分の言葉で説明する時間をつくる","role":"class"},{"id":"role_class_2","cat":"seito","lv":2,"t":"普段関わりの少ない子へ短く声をかける","role":"class"},{"id":"role_class_3","cat":"gakkyu","lv":2,"t":"学級の困りごとを一つ選び、子どもと解決方法を考える","role":"class"},{"id":"role_class_4","cat":"team","lv":2,"t":"学年の先生と有効だった手立てを一つ交換する","role":"class"},{"id":"role_class_5","cat":"anzen","lv":1,"t":"教室の通路・避難口を点検する","role":"class"},{"id":"role_class_6","cat":"ningen","lv":3,"t":"一週間の学級経営から改善仮説を立て、次週に試す","role":"class"},{"id":"role_specialist_1","cat":"jugyo","lv":1,"t":"複数学級で共通の授業の見通しを明示する","role":"specialist"},{"id":"role_specialist_2","cat":"seito","lv":2,"t":"発表以外にも選べる参加方法を用意する","role":"specialist"},{"id":"role_specialist_3","cat":"gakkyu","lv":2,"t":"担当学級の学習の約束を担任とすり合わせる","role":"specialist"},{"id":"role_specialist_4","cat":"team","lv":2,"t":"授業で見つけた子どものよさを必要な範囲で担任に共有する","role":"specialist"},{"id":"role_specialist_5","cat":"anzen","lv":1,"t":"特別教室の器具・教材の安全な使い方を確認する","role":"specialist"},{"id":"role_specialist_6","cat":"ningen","lv":3,"t":"同一教材への学級間の反応の違いから授業改善を考える","role":"specialist"},{"id":"role_support_1","cat":"jugyo","lv":1,"t":"活動手順を短い言葉や絵で示す","role":"support"},{"id":"role_support_2","cat":"seito","lv":2,"t":"本人が選べる活動や休憩の方法を一つ用意する","role":"support"},{"id":"role_support_3","cat":"gakkyu","lv":2,"t":"落ち着ける環境を確認する","role":"support"},{"id":"role_support_4","cat":"team","lv":2,"t":"関係教職員とうまく機能した支援方法を共有する","role":"support"},{"id":"role_support_5","cat":"anzen","lv":1,"t":"本人の理解に合わせた避難手順を点検する","role":"support"},{"id":"role_support_6","cat":"ningen","lv":3,"t":"本人の参加や意思表示の変化を起点に支援を見直す","role":"support"},{"id":"role_coordinator_1","cat":"jugyo","lv":1,"t":"校内研修のテーマを授業改善につなげる問いを考える","role":"coordinator"},{"id":"role_coordinator_2","cat":"seito","lv":2,"t":"児童生徒を複数の教員で支える相談経路を点検する","role":"coordinator"},{"id":"role_coordinator_3","cat":"gakkyu","lv":2,"t":"学年で共通して大切にしたい声かけを提案する","role":"coordinator"},{"id":"role_coordinator_4","cat":"team","lv":2,"t":"会議で決めることを一つ明確にして共有する","role":"coordinator"},{"id":"role_coordinator_5","cat":"anzen","lv":1,"t":"情報を必要な人だけが確認できる共有方法を点検する","role":"coordinator"},{"id":"role_coordinator_6","cat":"ningen","lv":3,"t":"校内研究から再現できる実践を整理し共有方法を考える","role":"coordinator"},{"id":"role_leader_1","cat":"jugyo","lv":1,"t":"教員が授業改善を相談しやすい機会を設ける","role":"leader"},{"id":"role_leader_2","cat":"seito","lv":2,"t":"困難な事案を一人で抱えない相談体制を確認する","role":"leader"},{"id":"role_leader_3","cat":"gakkyu","lv":2,"t":"児童生徒が安心して意見を言える仕組みを点検する","role":"leader"},{"id":"role_leader_4","cat":"team","lv":2,"t":"負担を増やさず改善できる業務を一つ聞き取る","role":"leader"},{"id":"role_leader_5","cat":"anzen","lv":1,"t":"緊急時の報告経路・役割分担を点検する","role":"leader"},{"id":"role_leader_6","cat":"ningen","lv":3,"t":"後輩や同僚の実践のよさを具体的に認める","role":"leader"}]);
 const MByCat = {}; ORDER.forEach(c=> MByCat[c]=MISSIONS.filter(m=>m.cat===c));
 const MById = {}; MISSIONS.forEach(m=> MById[m.id]=m);
 
@@ -500,8 +522,8 @@ const SEASONAL = [
   {id:"se20",cat:"ningen",lv:1,season:"🌷 学年末",t:"今年度の自分の成長を1つ記録し、来年度に活かすことを書き出す",from:"0301",to:"0331"},
 ];
 const SById = {}; SEASONAL.forEach(m=> SById[m.id]=m);
-function activeSeasonal(){
-  const today = todayStr().slice(5).replace("-","");
+function activeSeasonal(date=todayStr()){
+  const today = date.slice(5).replace("-","");
   return SEASONAL.filter(m=>{ const f=m.from, t=m.to; if(f<=t) return today>=f&&today<=t; return today>=f||today<=t; });
 }
 function getMission(id){return typeof id!=="string"?undefined:Object.hasOwn(MById,id)?MById[id]:Object.hasOwn(SById,id)?SById[id]:undefined;}
@@ -646,7 +668,7 @@ function defaultState(){
     weekNotes:{},    // {"2026-W23": "来週の重点テキスト"}
     monthChecks:{},  // {"2026-04": {itemId:true,...}}
     monthNotes:{},   // {"2026-04": {review:"今月の所感", outlook:"翌月の見通し"}}
-    monthBonus:{}, practiceChecks:{}, drafts:{}, version:2
+    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, version:2
   };
 }
 const isObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
@@ -667,7 +689,7 @@ function normalizeState(v){
  if(!isObj(v)||!isObj(v.player)||typeof v.setup!=="boolean"||v.version>2)throw Error("backup format");
  const d=defaultState(),p=v.player;
  if(!validDate(p.startDate)||!Number.isSafeInteger(p.totalXp)||p.totalXp<0||p.totalXp>1e9)throw Error("player");
- d.setup=v.setup;
+ d.setup=v.setup;d.profile=normalizeProfile(v.profile);
  d.player={...d.player,name:str(p.name,12)||"たまちゃん",teacher:str(p.teacher,20),schoolType:["小","中","高","特"].includes(p.schoolType)?p.schoolType:"小",startDate:p.startDate,lastDone:validDate(p.lastDone)?p.lastDone:"",totalXp:p.totalXp};
  for(const k of ["streak","bestStreak","daysDone","perfectDays","reflections"])d.player[k]=nat(p[k]);
  syncXp(d.player);
@@ -704,43 +726,37 @@ function downloadBackup(raw,name){
  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 /* ---------------------- mission generation ---------------------- */
-function pickCategories(n){
-  // weight toward neglected categories (lower accumulated stat = higher chance)
-  const maxv = Math.max(1, ...ORDER.map(c=> state.stats[c]||0));
-  let pool = ORDER.map(c=>({c, w: (maxv-(state.stats[c]||0)) + maxv*0.35 + 1}));
-  const out=[];
-  for(let k=0;k<n && pool.length;k++){
-    const tot = pool.reduce((a,b)=>a+b.w,0);
-    let r=Math.random()*tot, idx=0;
-    for(let i=0;i<pool.length;i++){ r-=pool[i].w; if(r<=0){ idx=i; break; } }
-    out.push(pool[idx].c); pool.splice(idx,1);
-  }
-  return out;
+function weightedPick(pool,weight){
+ if(!pool.length)return null;const ws=pool.map(x=>Math.max(0,weight(x))),total=ws.reduce((a,b)=>a+b,0);if(!total)return pool[0];
+ let x=Math.random()*total;for(let i=0;i<pool.length;i++){x-=ws[i];if(x<0)return pool[i];}return pool[pool.length-1];
 }
+function categoryWeight(c,p){
+ const max=Math.max(1,...ORDER.map(k=>state.stats[k]||0)),base=max-(state.stats[c]||0)+max*.35+1;
+ const roleCats={class:["gakkyu","jugyo","seito"],specialist:["jugyo","team"],support:["seito","jugyo","anzen"],coordinator:["team","ningen","gakkyu"],leader:["team","anzen","ningen"]};
+ const courseCats={early:["jugyo","seito","gakkyu"],middle:["jugyo","team","ningen"],veteran:["team","ningen","anzen"]};
+ return base*(roleCats[p.role]?.includes(c)?1.7:1)*(courseCats[p.course]?.includes(c)?1.3:1)*(p.focus===c?2.8:1);
+}
+function missionWeight(m,p){const diff={early:[0,3,1.8,.4],middle:[0,1,2.8,1.5],veteran:[0,.8,1.7,3],balanced:[0,1,1,1]};return diff[p.course][m.lv]*(m.role===p.role?3:1)*(m.cat===p.focus?2:1);}
 function missionCycleAvailable(m,date=todayStr()){
- if(!m.cycle||m.cycle==="daily")return true;
- const key=m.cycle==="weekly"?isoWeek(date):date.slice(0,7);
+ if(!m.cycle||m.cycle==="daily")return true;const key=m.cycle==="weekly"?isoWeek(date):date.slice(0,7);
  return !Object.entries(state.history).some(([d,h])=>(m.cycle==="weekly"?isoWeek(d):d.slice(0,7))===key&&(h.missions||[]).some(x=>x.id===m.id&&x.done));
 }
-function pickMission(cat, avoidIds){
-  const list = MByCat[cat].filter(m=> !avoidIds.includes(m.id)&&missionCycleAvailable(m));
-  const src = list.length? list : MByCat[cat].filter(m=>!m.cycle||m.cycle==="daily");
-  return src[Math.floor(Math.random()*src.length)].id;
-}
-function generateMissions(){
-  const cats = pickCategories(3);
-  const avoid = recentMissionIds();
-  const ids=[];
-  cats.forEach(c=> ids.push(pickMission(c, avoid.concat(ids))));
-  // 季節ミッション：30%の確率で1枠を差し替え（直近3日に出ていなければ）
-  const seasonal = activeSeasonal();
-  const recentIds = recentMissionIds();
-  const freshSeasonal = seasonal.filter(m=> !recentIds.includes(m.id));
-  if(freshSeasonal.length && Math.random()<0.30){
-    const sm = freshSeasonal[Math.floor(Math.random()*freshSeasonal.length)];
-    ids[Math.floor(Math.random()*ids.length)] = sm.id;
-  }
-  return ids.map(id=>({id, done:false, note:""}));
+function eligibleMission(m,p,date){return (!m.role||m.role===p.role)&&missionCycleAvailable(m,date);}
+function generateMissions(date=todayStr(),profile=state.profile){
+ const p=normalizeProfile(profile),count=Number(p.load),avoid=new Set(recentMissionIds()),chosen=[];
+ const regular=MISSIONS.filter(m=>eligibleMission(m,p,date));
+ const prefer=pool=>{const fresh=pool.filter(m=>!avoid.has(m.id));return fresh.length?fresh:pool;};
+ if(p.role!=="general"){const m=weightedPick(prefer(regular.filter(m=>m.role===p.role)),m=>missionWeight(m,p));if(m)chosen.push(m);}
+ while(chosen.length<count){
+  const ids=new Set(chosen.map(m=>m.id)),cs=new Set(chosen.map(m=>m.cat));
+  let pool=regular.filter(m=>!ids.has(m.id)&&!cs.has(m.cat));if(!pool.length)pool=regular.filter(m=>!ids.has(m.id));if(!pool.length)break;
+  const c=weightedPick([...new Set(pool.map(m=>m.cat))],c=>categoryWeight(c,p));
+  const m=weightedPick(prefer(pool.filter(m=>m.cat===c)),m=>missionWeight(m,p));if(!m)break;chosen.push(m);
+ }
+ const slots=chosen.map((m,i)=>({m,i})).filter(x=>!x.m.role);
+ if(slots.length&&Math.random()<.3){const slot=slots[Math.floor(Math.random()*slots.length)],cs=new Set(chosen.filter((_,i)=>i!==slot.i).map(m=>m.cat));
+  const m=weightedPick(activeSeasonal(date).filter(m=>!avoid.has(m.id)&&!cs.has(m.cat)),m=>missionWeight(m,p));if(m)chosen[slot.i]=m;}
+ return chosen.map(m=>({id:m.id,done:false,note:""}));
 }
 function recentMissionIds(){
   const days = Object.keys(state.history).sort().slice(-3);
@@ -756,7 +772,7 @@ function rollover(){
   if(state.today&&state.today.phase!=="done"&&(state.today.missions.some(m=>m.done)||state.today.intention||Object.values(state.today.kpt||{}).some(Boolean)||state.today.yaraka||state.today.yarakaNext||state.today.rating))state.drafts[state.today.date]=state.today;
   let missions;
   if(state.tomorrow && state.tomorrow.length && state.today && shift(state.today.date,1)===t) missions = state.tomorrow.map(m=>({id:m.id,done:false,note:""}));
-  else missions = generateMissions();
+  else missions = generateMissions(t);
   state.today = { date:t, phase:"active", missions, intention:"",
                   kpt:{k:"",p:"",t:""}, rating:0, gained:0 };
   state.tomorrow = null;
@@ -927,7 +943,7 @@ function renderHeader(){
   +   '<div class="brand"><div class="logo">🥚</div><div><b>先生っち</b><small>まなびたね｜先生の成長手帳</small></div></div>'
   +   '<button class="icon-btn" data-act="settings" aria-label="設定">⚙️</button>'
   + '</div>'
-  + '<div class="device">'
+  + (state.tab==="today"?'<div class="device">'
   +   '<div class="screen">'
   +     '<div class="mood-tag">'+moodWord()+'</div>'
   +     '<div class="daybadge mono">DAY '+day+'</div>'
@@ -939,14 +955,14 @@ function renderHeader(){
   +     '<div class="xpbar"><i data-w="'+pct+'"></i><div class="xpnum">'+p.xp+' / '+req+'</div></div>'
   +     '<div class="streak mono">🔥<b>'+es+'</b></div>'
   +   '</div>'
-  + '</div>'
-  + '<div class="tabs">'
+  + '</div>':'<div class="mini-player"><span>🥚</span><div><b>'+esc(p.name)+'</b><small>'+STAGES[stageIndex(p.level)].name+' · Lv.'+p.level+'</small></div><b class="mini-xp">'+p.totalXp+' XP</b></div>')
+  + '<nav class="tabs" aria-label="メインナビゲーション">'
   +   tabBtn("today","📋","今日")
   +   tabBtn("monthly","🗓️","月の実践")
   +   tabBtn("practice","🤝","安心づくり")
   +   tabBtn("records","📝","記録")
   +   tabBtn("growth","🌱","成長")
-  + '</div>';
+  + '</nav>';
 }
 function tabBtn(id,ico,lab){
   return '<button class="tab'+(state.tab===id?" on":"")+'" data-tab="'+id+'"><div class="t-ico">'+ico+'</div><div class="t-lab">'+lab+'</div></button>';
@@ -955,11 +971,17 @@ function tabBtn(id,ico,lab){
 /* ---------- TODAY (PDCA) ---------- */
 function renderToday(){
   const td=state.today;
-  if(td.phase==="active") return renderActive();
+  if(td.phase==="active") return renderActive()+renderQuickActions();
   if(td.phase==="reflect") return renderReflect();
-  return renderDone();
+  return renderDone()+renderQuickActions();
 }
 
+function renderQuickActions(){
+ const m=monthData(curMonthKey()),checks=state.monthChecks[curMonthKey()]||{},a=practiceEntries(todayStr());
+ const tiles=[["monthly","🗓️","今月の学級経営",m.items.filter(x=>checks[x.id]).length+" / "+m.items.length+" 項目"],["practice","🤝","安心づくり",a.filter(x=>state.practiceChecks[x.key]).length+" / "+a.length+" 対象項目"],["records","📝","実践の記録",state.player.daysDone+" 日記録"],["growth","🌱","先生っちの成長","Lv."+state.player.level+" · "+state.player.totalXp+" XP"]];
+ return '<section class="card"><h2>目的から選ぶ</h2><div class="quick-grid">'+tiles.map(([tab,ico,label,desc])=>'<button class="quick-tile" data-tab="'+tab+'"><span class="quick-icon">'+ico+'</span><span><b>'+label+'</b><small>'+desc+'</small></span></button>').join("")+'</div></section>';
+}
+function profileLabel(p){return COURSES[p.course].label+" / "+ROLES[p.role].label+" / "+p.load+"件";}
 function missionCard(m, opts){
   opts=opts||{};
   const def=getMission(m.id), c=CATS[def.cat];
@@ -987,6 +1009,7 @@ function missionCard(m, opts){
     + checkEl
     + '<div class="m-body">'
     + seasonBadge
+    + (def.role?'<div class="role-tag">担当別 · '+ROLES[def.role].label+'</div>':'')
     + '<div class="m-top">'
     +   '<span class="cat-chip" style="background:'+c.color+'">'+c.icon+' '+c.label+'</span>'
     +   '<span class="stars" style="color:'+c.color+'">'+stars+'</span>'
@@ -1003,6 +1026,7 @@ function renderActive(){
   + '<div class="card day-overview"><div class="day-label">'+esc(fmtJP(td.date))+' の小さな一歩</div><div class="day-count"><b>'+done+'</b> / '+tot+' 達成</div><div class="day-track"><i style="width:'+Math.round(done/tot*100)+'%"></i></div><p>全部できなくても大丈夫。できることから始めよう。</p></div>'
   + '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--indigo)">P</span><h2>今日のミッション</h2><span class="sub">Plan / 計画</span></div>'
+  +   '<div class="profile-line"><div><b>'+esc(profileLabel(state.profile))+'</b><small>設定変更だけでは現在のリストは消えません。</small></div><button class="btn ghost" data-act="settings">育成設定</button></div>'
   +   cards
   +   '<div class="controls"><button class="btn ghost" data-act="reroll">🎲 ぜんぶ引き直す</button></div>'
   +   '<div class="field"><label>今日のひとこと目標（任意）</label>'
@@ -1403,25 +1427,44 @@ function radarSVG(norm){ // norm: array of 0..1 for 6 axes
 }
 
 /* ---------- SETUP ---------- */
-let setupTmp={name:"たまちゃん", school:"小"};
+let setupTmp={name:"たまちゃん",school:"小",profile:{...DEFAULT_PROFILE}};
+function optionCards(key,options,selected){
+ return '<div class="profile-options" data-option-group="'+key+'">'+Object.entries(options).map(([v,o])=>'<button type="button" class="profile-option'+(v===selected?' on':'')+'" data-option="'+v+'" aria-pressed="'+(v===selected)+'"><b>'+esc(o.label)+'</b>'+(o.desc?'<small>'+esc(o.desc)+'</small>':'')+'</button>').join("")+'</div>';
+}
+function profileFields(p,school,includeSchool){
+ const focus={all:{label:"バランス重視"},...Object.fromEntries(ORDER.map(c=>[c,{label:CATS[c].icon+" "+CATS[c].label}]))};
+ return (includeSchool?'<div class="field"><label>校種</label>'+optionCards("school",SCHOOLS,school)+'</div>':'')
+ +'<div class="field"><label>育成コース</label>'+optionCards("course",COURSES,p.course)+'</div>'
+ +'<div class="field"><label>主な担当</label>'+optionCards("role",ROLES,p.role)+'</div>'
+ +'<div class="field"><label>ミッション数（次回生成時から）</label>'+optionCards("load",LOADS,p.load)+'</div>'
+ +'<div class="field"><label>重点分野</label>'+optionCards("focus",focus,p.focus)+'</div>';
+}
+function bindProfile(root,p,onSchool){
+ root.querySelectorAll("[data-option-group]").forEach(g=>g.querySelectorAll("[data-option]").forEach(btn=>btn.onclick=()=>{
+ const key=g.dataset.optionGroup,v=btn.dataset.option;if(key==="school")onSchool(v);else p[key]=v;
+ g.querySelectorAll("[data-option]").forEach(x=>{const on=x===btn;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on));});
+ }));
+}
 function renderSetup(){
   const egg = drawCreature(0,"idle").svg(8);
   app.innerHTML = '<div class="setup">'
   + '<div class="hero"><div class="egg" style="width:150px;margin:0 auto;filter:drop-shadow(0 8px 6px rgba(80,60,20,.18))">'+egg+'</div></div>'
   + '<h1 class="maru">先生っち<br>小さな実践から成長しよう</h1>'
-  + '<p class="lead">毎日3つの小さなミッションをクリアして、<br>PDCAを回しながら一緒にレベルアップ。<br>1年後、どんな先生に育つかはあなた次第。</p>'
+  + '<p class="lead">毎日1〜3つの小さなミッションをクリアして、<br>PDCAを回しながら一緒にレベルアップ。<br>1年後、どんな先生に育つかはあなた次第。</p>'
   + '<div class="card" style="margin-top:14px">'
   +   '<div class="field"><label>育てるコの名前</label><input id="su_name" value="'+esc(setupTmp.name)+'" maxlength="12" placeholder="たまちゃん"></div>'
   +   '<div class="field"><label>担当（ことばが少し変わります）</label>'
   +     '<div class="choice-grid" id="su_school">'
   +       ['小','中','高','特'].map(s=>'<button class="choice'+(setupTmp.school===s?' on':'')+'" data-school="'+s+'">'+({小:'小学校',中:'中学校',高:'高校',特:'特別支援'})[s]+'</button>').join('')
   +     '</div></div>'
+  +   profileFields(setupTmp.profile,setupTmp.school,false)
   +   '<button class="btn primary go" style="margin-top:16px" data-act="start">はじめる 🥚</button>'
   + '</div>'
   + (recoveryRaw?'<div class="privacy-note">以前のデータを読み取れませんでした。新規開始の前に保管してください。<button class="btn ghost" id="recovery_export">元のデータを保存</button></div>':'')
   + '<p class="note">記録はこのブラウザ内に保存されます。<br>個人を特定する情報は記録しないでください。</p>'
   + '</div>';
   // bind setup
+  bindProfile(app,setupTmp.profile,()=>{});
   app.querySelectorAll("[data-school]").forEach(b=> b.onclick=()=>{ setupTmp.school=b.dataset.school; renderSetup(); });
   const nm=document.getElementById("su_name"); if(nm) nm.oninput=e=> setupTmp.name=e.target.value;
   const re=document.getElementById("recovery_export");if(re)re.onclick=()=>downloadBackup(recoveryRaw,"teacherchi-recovery.json");
@@ -1430,6 +1473,7 @@ function renderSetup(){
     recoveryRaw=null;
     state.player.name = (setupTmp.name||"たまちゃん").trim() || "たまちゃん";
     state.player.schoolType = setupTmp.school;
+    state.profile=normalizeProfile(setupTmp.profile);
     state.player.startDate = todayStr();
     state.setup=true; save(); render();
   };
@@ -1444,8 +1488,8 @@ function bind(){
   bindPractice();
   const map={
     settings:()=>{persistInputs();openSettings();}, reroll:rerollToday, goReflect:goReflect, backActive:()=>{ persistInputs(); state.today.phase="active"; save(); render(); },
-    commit:commitDay, setupTmr:()=>{ state.tomorrow=generateMissions(); save(); render(); },
-    rerollTmr:()=>{ state.tomorrow=generateMissions(); save(); render(); },
+    commit:commitDay, setupTmr:()=>{ state.tomorrow=generateMissions(shift(state.today.date,1)); save(); render(); },
+    rerollTmr:()=>{ state.tomorrow=generateMissions(shift(state.today.date,1)); save(); render(); },
     rerollDone:()=>{}, 
   };
   app.querySelectorAll("[data-act]").forEach(b=>{ const fn=map[b.dataset.act]; if(fn) b.onclick=fn; });
@@ -1567,7 +1611,7 @@ function commitDay(){
   if(base>0) lines.push(["ミッション "+doneM.length+"個", base]);
   let bonus=0;
   const allDone = doneM.length===td.missions.length && td.missions.length>0;
-  if(allDone){ bonus+=15; lines.push(["全部クリア ボーナス",15]); }
+  if(allDone){const full=5*td.missions.length;bonus+=full;lines.push(["全部クリア ボーナス",full]);}
   let reflBonus=0; ["k","p","t"].forEach(f=>{ if((td.kpt[f]||"").trim()) reflBonus+=5; });
   if(reflBonus>0){ lines.push(["ふりかえり ボーナス",reflBonus]); }
   // やらかし記録があればボーナス
@@ -1620,9 +1664,9 @@ function commitDay(){
 
 /* ---------- picker modal ---------- */
 const modalRoot=document.getElementById("modal-root");
-let pickerFilter="all";
+let pickerFilter="recommended";
 function openPicker(idx, mode){
-  pickerFilter="all";
+  pickerFilter="recommended";
   persistInputs();
   const cur = (mode==="t"? state.tomorrow : state.today.missions)[idx];
   renderPicker(idx, mode, cur.id);
@@ -1630,14 +1674,16 @@ function openPicker(idx, mode){
 function renderPicker(idx, mode, curId){
   const arr = (mode==="t"? state.tomorrow : state.today.missions);
   const usedIds = arr.map(m=>m.id);
-  const hasS = activeSeasonal().length>0;
-  let filt='<div class="cat-filter"><button class="'+(pickerFilter==="all"?"on":"")+'" style="'+(pickerFilter==="all"?"background:var(--indigo);border-color:var(--indigo)":"")+'" data-f="all">すべて</button>'
+  const date=mode==="t"?shift(state.today.date,1):state.today.date;
+  const hasS=activeSeasonal(date).length>0;
+  let filt='<div class="cat-filter"><button class="'+(pickerFilter==="recommended"?"on":"")+'" data-f="recommended">あなた向け</button><button class="'+(pickerFilter==="all"?"on":"")+'" style="'+(pickerFilter==="all"?"background:var(--indigo);border-color:var(--indigo)":"")+'" data-f="all">すべて</button>'
     + ORDER.map(c=>'<button class="'+(pickerFilter===c?"on":"")+'" style="'+(pickerFilter===c?"background:"+CATS[c].color+";border-color:"+CATS[c].color:"")+'" data-f="'+c+'">'+CATS[c].icon+' '+CATS[c].label+'</button>').join('')
     + (hasS?'<button class="'+(pickerFilter==="seasonal"?"on":"")+'" style="'+(pickerFilter==="seasonal"?"background:#E09A30;border-color:#E09A30":"")+'" data-f="seasonal">🍂 季節</button>':'')
     + '</div>';
   let pool;
-  if(pickerFilter==="seasonal") pool = activeSeasonal();
-  else pool = MISSIONS.filter(m=> pickerFilter==="all"||m.cat===pickerFilter);
+  if(pickerFilter==="seasonal")pool=activeSeasonal(date);
+  else if(pickerFilter==="recommended")pool=MISSIONS.filter(m=>eligibleMission(m,state.profile,date)).sort((a,b)=>missionWeight(b,state.profile)-missionWeight(a,state.profile));
+  else pool=MISSIONS.filter(m=>pickerFilter==="all"||m.cat===pickerFilter);
   let items=pool.map(m=>{ const c=CATS[m.cat]; const isCur=m.id===curId; const used=usedIds.includes(m.id)&&!isCur;
     const stars="★".repeat(m.lv);
     const sb = m.season?'<span style="font-size:10px;color:#9a6010;background:#FFF0CC;border-radius:8px;padding:1px 6px;margin-left:5px">'+esc(m.season)+'</span>':'';
@@ -1671,12 +1717,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modalRoot.innerHTML
 
 /* ---------- settings modal ---------- */
 function openSettings(){
-  const p=state.player;
+  const p=state.player,profile={...state.profile};let school=p.schoolType;
   modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet" id="sheet">'
     + '<button class="sheet-close" id="pclose">とじる</button>'
     + '<h3 class="maru">設定</h3>'
     + '<div class="field"><label>育てるコの名前</label><input id="set_name" value="'+esc(p.name)+'" maxlength="12"></div>'
     + '<div class="field"><label>あなたの名前（任意・記録用）</label><input id="set_teacher" value="'+esc(p.teacher||"")+'" maxlength="20" placeholder="未設定でもOK"></div>'
+    + profileFields(profile,school,true)
+    + '<p class="note">現在のミッションと記録は残ります。新しい設定は次回の生成に反映されます。</p>'
     + '<button class="btn primary" style="margin-top:14px" id="set_save">保存する</button>'
     + '<div style="border-top:1px solid var(--line);margin:18px 0 14px"></div>'
     + '<div class="desc">バックアップ：データを書き出して保管・別端末へ移せます。</div>'
@@ -1688,9 +1736,11 @@ function openSettings(){
     + '</div></div>';
   document.getElementById("scrim").onclick=e=>{ if(e.target.id==="scrim") closeModal(); };
   document.getElementById("pclose").onclick=closeModal;
+  bindProfile(modalRoot,profile,value=>{school=value;});
   document.getElementById("set_save").onclick=()=>{
     state.player.name=(document.getElementById("set_name").value||"たまちゃん").trim()||"たまちゃん";
     state.player.teacher=document.getElementById("set_teacher").value.trim();
+    state.player.schoolType=school;state.profile=normalizeProfile(profile);
     save(); closeModal(); render(); toast("保存しました");
   };
   document.getElementById("set_export").onclick=()=>{persistInputs();downloadBackup(JSON.stringify(state,null,2),"teacherchi-backup-"+todayStr()+".json");};
