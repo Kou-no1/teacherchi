@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>センセイのたまご｜先生レベルアップ育成手帳</title>
+<title>先生っち｜先生の成長手帳 by まなびたね</title>
+<meta name="description" content="今日の小さな実践から、先生としての成長を記録する育成型研修手帳。">
+<meta name="theme-color" content="#2f3b66">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -326,12 +328,33 @@ a{color:var(--indigo-2)}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s !important;transition-duration:.08s !important}
 }
+
+:root{--ink-faint:#657086;--line:#ddd8cb}
+.wrap{max-width:760px;padding:18px 16px 0}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #4479ba;outline-offset:3px}
+button:disabled{cursor:not-allowed}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;position:sticky;top:0;z-index:5;background:var(--paper);padding:8px 0}
+.tab{min-height:56px;padding:8px 2px}.tab .t-lab{font-size:12px;font-weight:700;white-space:normal}
+.check,.icon-btn,.mini,.sheet-close,.month-nav button,.cat-filter button{min-height:44px;min-width:44px}
+.mcheck,.pick{width:100%;text-align:left;font-family:inherit}.mcheck .mc-text{font-size:15px}.mc-ps{font-size:11px;color:var(--indigo);margin-top:5px}
+.day-overview{background:#fff;color:var(--ink);border-left:5px solid var(--indigo)}
+.day-label{font-size:14px;font-weight:700;color:var(--indigo)}.day-count{font-size:16px;color:var(--ink-soft);margin:4px 0 8px}.day-count b{font-size:32px;color:var(--indigo);line-height:1.2}
+.day-track{height:10px;background:#e7eaf1;border-radius:10px;overflow:hidden}.day-track i{display:block;height:100%;background:#477e67;border-radius:10px}
+.day-overview p,.privacy-note,.storage-status{font-size:13px;line-height:1.6;color:var(--ink-soft);margin:8px 0}
+.privacy-note{background:#f0f3fa;border:1px solid #d4dbea;border-radius:12px;padding:12px}
+.privacy-opt{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 0}.privacy-opt input{width:20px;height:20px;flex:none}
+.storage-status{text-align:center}.storage-status.warn{color:#a52f24;font-weight:700}
+.practice-filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.practice-filters button{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:white;min-height:44px;font-weight:700}.practice-filters button.on{background:var(--indigo);color:white;border-color:var(--indigo)}
+.practice-group h2{font-size:18px;margin:0 0 8px}.practice-group .note{text-align:left;margin-bottom:12px}.practice-row{margin:7px 0}.practice-row .mc-text,.practice-block,.practice-prep{display:block}.practice-block{font-size:11px;color:var(--indigo);font-weight:700;margin-bottom:3px}.practice-prep{font-size:12px;color:var(--ink-soft);margin-top:5px}
+.draft{border-bottom:1px solid var(--line);padding:12px 0}.draft summary{cursor:pointer;font-weight:700}.draft p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+@media(min-width:850px){.wrap{max-width:840px}.device{max-width:600px;margin-inline:auto}.tabs{gap:12px}.view{margin-top:18px}.tab .t-lab{font-size:14px}.card{padding:20px}}
+@media(max-width:370px){.wrap{padding-inline:9px}.tabs{gap:4px}.tab .t-lab{font-size:10.5px}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <div id="modal-root"></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
@@ -342,11 +365,12 @@ a{color:var(--indigo-2)}
    ============================================================ */
 
 /* ---- safe storage (localStorage with in-memory fallback for previews) ---- */
-const _mem = {};
+const _mem = Object.create(null);
+let storageFailed=false, recoveryRaw=null;
 const store = {
-  get(k){ try{ return localStorage.getItem(k);}catch(e){ return (k in _mem)?_mem[k]:null; } },
-  set(k,v){ try{ localStorage.setItem(k,v);}catch(e){ _mem[k]=v; } },
-  del(k){ try{ localStorage.removeItem(k);}catch(e){ delete _mem[k]; } }
+ get(k){if(Object.hasOwn(_mem,k))return _mem[k];try{return localStorage.getItem(k);}catch(e){storageFailed=true;return null;}},
+ set(k,v){_mem[k]=v;try{localStorage.setItem(k,v);storageFailed=false;return true;}catch(e){storageFailed=true;return false;}},
+ del(k){try{localStorage.removeItem(k);delete _mem[k];storageFailed=false;return true;}catch(e){storageFailed=true;return false;}}
 };
 const KEY = "sensei_egg_v1";
 
@@ -435,6 +459,8 @@ const MISSIONS = [
   {id:"a7",cat:"anzen",lv:2,t:"感情的にならない工夫を1つ実践する（体罰・ハラスメント防止）"},
   {id:"a8",cat:"anzen",lv:1,t:"退勤前に戸締り・施錠・PC施錠など安全確認を1つ徹底する"}
 ];
+// Snapshot of Missons_ps.json; original mission IDs preserved.
+MISSIONS.push(...[{"id":"ps1","cat":"gakkyu","lv":1,"t":"一言でも必ず全員に返信するというルールを自分に課す","why":"返信があると分かっているから、子どもは本音を書ける。","src":"2-2-3","cycle":"daily"},{"id":"ps2","cat":"gakkyu","lv":2,"t":"返信にかける時間を確保する(昼休みや放課後15分など)","why":"時間を先に確保しないと、返信は後回しになり続ける。","src":"2-2-4","cycle":"weekly"},{"id":"ps3","cat":"gakkyu","lv":2,"t":"カードを定期的に回収・整理し、対象児童に渡すタイミングを決める","why":"渡されないカードは無いのと同じ。回収と手渡しまでが一連。","src":"2-4-5","cycle":"weekly"},{"id":"ps4","cat":"jugyo","lv":1,"t":"実際に誤答が出た際、決めたリアクションを教師が率先して行う","why":"教師の第一声が、そのクラスで間違えていいかどうかを決める。","src":"3-2-4","cycle":"daily"},{"id":"ps5","cat":"jugyo","lv":2,"t":"意図的に間違えたり困った様子を見せる場面を授業内に用意する","why":"教師が困る姿を見せると、困っていいという許可が伝わる。","src":"3-3-1","cycle":"monthly"},{"id":"ps6","cat":"jugyo","lv":2,"t":"間違えたときにどう修正するかを声に出して見せる","why":"直し方が見えて初めて、間違いは怖くなくなる。","src":"3-3-2","cycle":"weekly"},{"id":"ps7","cat":"jugyo","lv":1,"t":"授業中、取り組み方に触れる声かけを1日1回は意識して行う","why":"結果だけを褒めると、挑戦しない方が安全になってしまう。","src":"3-4-2","cycle":"daily"},{"id":"ps8","cat":"jugyo","lv":2,"t":"ペア→グループ(4人)→全体という流れを週案に明記する","why":"いきなり全体は怖い。ペアを挟むだけでハードルは大きく下がる。","src":"4-2-2","cycle":"weekly"},{"id":"ps9","cat":"jugyo","lv":2,"t":"単元ごとに複数の表現方法(書く/話す/作る)を用意できないか教材研究の際に検討する","why":"表現方法が1つだけだと、それが苦手な子は毎回黙ることになる。","src":"4-3-1","cycle":"monthly"},{"id":"ps10","cat":"jugyo","lv":2,"t":"選択制の課題プリントやワークシートを準備する","why":"選べる形を用意しないと、選択肢があると言っても実質選べない。","src":"4-3-2","cycle":"monthly"},{"id":"ps11","cat":"jugyo","lv":2,"t":"選んだ理由を確認する時間を設ける","why":"理由を聞くことで、選択が「逃げ」ではなく判断になる。","src":"4-3-3","cycle":"monthly"},{"id":"ps12","cat":"seito","lv":1,"t":"現在の友人関係・トラブル関係をメモとして記録しておく","why":"関係の変化は記録しないと忘れる。座席替えの根拠になる。","src":"5-3-1","cycle":"monthly"},{"id":"ps13","cat":"ningen","lv":1,"t":"週末に記録表を見返し、声かけできていない児童を確認する","why":"声かけは自分が思うより偏る。記録がないと偏りに気づけない。","src":"7-1-3","cycle":"weekly"},{"id":"ps14","cat":"ningen","lv":2,"t":"翌週、優先的に声かけする児童をリストアップする","why":"気づいた偏りは、翌週の具体的な名前まで落とさないと直らない。","src":"7-1-4","cycle":"weekly"},{"id":"ps15","cat":"ningen","lv":2,"t":"個別に話す場所・タイミング(休み時間・放課後など)を確保する","why":"人前で指摘された経験は、その子の発言を長く止める。","src":"7-2-2","cycle":"weekly"},{"id":"ps16","cat":"ningen","lv":1,"t":"叱る場合も感情的にならないよう、一呼吸置くルールを自分に課す","why":"一呼吸の有無が、指導と感情のぶつけ合いを分ける。","src":"7-2-3","cycle":"daily"},{"id":"ps17","cat":"ningen","lv":1,"t":"子どもの話を最後まで聞く時間を1日の中に意識的に確保する(朝の会前など)","why":"最後まで聞いてもらえた経験が、次に相談する力になる。","src":"7-3-1","cycle":"daily"},{"id":"ps18","cat":"ningen","lv":2,"t":"相づち・オウム返しなど傾聴のスキルを意識して使う","why":"聞いている姿勢は、態度で見せないと伝わらない。","src":"7-3-2","cycle":"daily"},{"id":"ps19","cat":"ningen","lv":2,"t":"忙しくて聞けないときは「後で必ず聞く」と伝え、実際に時間を確保する","why":"「後で聞く」を守るかどうかを、子どもはよく見ている。","src":"7-3-3","cycle":"daily"}]);
 const MByCat = {}; ORDER.forEach(c=> MByCat[c]=MISSIONS.filter(m=>m.cat===c));
 const MById = {}; MISSIONS.forEach(m=> MById[m.id]=m);
 
@@ -478,125 +504,17 @@ function activeSeasonal(){
   const today = todayStr().slice(5).replace("-","");
   return SEASONAL.filter(m=>{ const f=m.from, t=m.to; if(f<=t) return today>=f&&today<=t; return today>=f||today<=t; });
 }
-function getMission(id){ return MById[id] || SById[id]; }
+function getMission(id){return Object.hasOwn(MById,id)?MById[id]:Object.hasOwn(SById,id)?SById[id]:undefined;}
 
 /* ============================================================
    12か月 学級経営チェックリスト（4月始まり）
    日本の学級経営の定番セオリー × 月の定番業務 のハイブリッド。
    theme: その月の核となる考え方 / items: チェック項目（cat=6分野に対応）
    ============================================================ */
-const MONTHLY = {
-  4:{ key:"04", label:"4月", emoji:"🌸", theme:"黄金の3日間 — 出会いと仕組みづくり",
-      lead:"最初の3日間で1年が決まると言われます。叱るより「できた」を見つけ、生活と学習の型を丁寧に共有する月。",
-      items:[
-        {id:"m04a",cat:"gakkyu",lv:3,t:"出会いの演出を準備する（黒板メッセージ・自己紹介・最初の語り）"},
-        {id:"m04b",cat:"gakkyu",lv:3,t:"学級のルール・1日の流れ・係/当番の仕組みを子どもと確認する"},
-        {id:"m04c",cat:"seito", lv:2,t:"全員の名前と顔を一致させ、1人ずつ目を見て呼名する"},
-        {id:"m04d",cat:"gakkyu",lv:2,t:"学級目標づくりに向けて、子どもの願いを聞く場をもつ"},
-        {id:"m04e",cat:"jugyo", lv:2,t:"授業の約束事（聞き方・話し方・ノート）を共有し型をつくる"},
-        {id:"m04f",cat:"team",  lv:2,t:"保護者への最初の通信/挨拶で、担任の方針と連絡手段を伝える"},
-        {id:"m04g",cat:"anzen", lv:2,t:"避難経路・通学路・アレルギー/健康情報を確認する"},
-        {id:"m04h",cat:"seito", lv:1,t:"気になる子・配慮が必要な子の前年度情報を引き継ぎ確認する"},
-      ]},
-  5:{ key:"05", label:"5月", emoji:"🌿", theme:"関係づくり — つながりを耕す",
-      lead:"型が定着し始める時期。連休明けの不安定さに気を配りつつ、子ども同士・教師との関係を深める。",
-      items:[
-        {id:"m05a",cat:"seito", lv:2,t:"連休明けの子どもの様子（表情・欠席・人間関係）を丁寧に観察する"},
-        {id:"m05b",cat:"gakkyu",lv:2,t:"学級目標を掲示し、日々の声かけで繰り返し意識づける"},
-        {id:"m05c",cat:"seito", lv:2,t:"班・グループ活動を取り入れ、関わり合う場を意図的につくる"},
-        {id:"m05d",cat:"team",  lv:2,t:"授業参観・懇談で、保護者と顔の見える関係をつくる"},
-        {id:"m05e",cat:"jugyo", lv:2,t:"4月の型が崩れていないか点検し、必要なら再指導する"},
-        {id:"m05f",cat:"ningen",lv:1,t:"運動会など行事に向け、子どもと一緒に目標を共有する"},
-      ]},
-  6:{ key:"06", label:"6月", emoji:"🌧", theme:"魔の6月 — 緩みへの手当て",
-      lead:"緊張がほどけ学級が乱れやすい時期。小さなほころびを早めに見つけ、関係と規律を立て直す。",
-      items:[
-        {id:"m06a",cat:"gakkyu",lv:3,t:"私語・忘れ物・トラブルの兆しを早めに察知し、対応する"},
-        {id:"m06b",cat:"seito", lv:3,t:"いじめ/孤立のサインに注意し、人間関係を見取る（アンケート等）"},
-        {id:"m06c",cat:"gakkyu",lv:2,t:"うまくいっている行動を価値づけ、肯定的な空気を取り戻す"},
-        {id:"m06d",cat:"jugyo", lv:2,t:"授業に変化（活動・ペア・ICT）を入れ、だれる時間を減らす"},
-        {id:"m06e",cat:"anzen", lv:2,t:"梅雨・熱中症・衛生に配慮し、室内環境と健康観察を整える"},
-        {id:"m06f",cat:"team",  lv:1,t:"気になる事案を学年・管理職に早めに報告・相談する"},
-      ]},
-  7:{ key:"07", label:"7月", emoji:"📋", theme:"1学期のまとめ — 評価と振り返り",
-      lead:"成果を見取り言葉で返す月。指導と評価の一体化を確認し、1学期を子どもと共に振り返る。",
-      items:[
-        {id:"m07a",cat:"jugyo", lv:3,t:"指導と評価が対応しているか確認し、所見/通知表の材料を整理する"},
-        {id:"m07b",cat:"seito", lv:2,t:"一人一人の成長を具体的な言葉で本人に伝える"},
-        {id:"m07c",cat:"gakkyu",lv:2,t:"学級全体で1学期を振り返り、2学期のめあてにつなげる"},
-        {id:"m07d",cat:"team",  lv:2,t:"通知表/懇談で、保護者に成長と次の課題を丁寧に伝える"},
-        {id:"m07e",cat:"anzen", lv:1,t:"夏休みの安全・生活について具体的に指導する"},
-      ]},
-  8:{ key:"08", label:"8月", emoji:"☀", theme:"充電と仕込み — 教師自身の学び",
-      lead:"立ち止まって学び、2学期を構想する時期。無理せず休みつつ、研修と準備で力を蓄える。",
-      items:[
-        {id:"m08a",cat:"ningen",lv:2,t:"研修・読書で学んだことを、2学期の実践プランに落とし込む"},
-        {id:"m08b",cat:"jugyo", lv:2,t:"2学期最初の単元の教材研究・授業構想を進める"},
-        {id:"m08c",cat:"gakkyu",lv:1,t:"1学期の学級経営を振り返り、2学期に変える1点を決める"},
-        {id:"m08d",cat:"ningen",lv:1,t:"心身を休め、自分の健康とコンディションを整える"},
-      ]},
-  9:{ key:"09", label:"9月", emoji:"🍂", theme:"再スタート — 関係の再構築",
-      lead:"長期休み明けは黄金の3日間の再現を。生活リズムを戻し、行事を通じて学級の結束を高める。",
-      items:[
-        {id:"m09a",cat:"gakkyu",lv:3,t:"始業の語りと仕組みの再確認で、学級を再起動する"},
-        {id:"m09b",cat:"seito", lv:3,t:"夏休み明けの子どもの心身の変化に注意を払う（不登校の芽含む）"},
-        {id:"m09c",cat:"gakkyu",lv:2,t:"行事（運動会・発表会）を学級づくりに生かし、活躍の場を配る"},
-        {id:"m09d",cat:"jugyo", lv:2,t:"生活リズムと学習の型を、焦らず丁寧に戻す"},
-        {id:"m09e",cat:"team",  lv:1,t:"行事の予定・持ち物を保護者に分かりやすく連絡する"},
-      ]},
-  10:{ key:"10", label:"10月", emoji:"🎨", theme:"深まりと自治 — 子どもに任せる",
-      lead:"学級が成熟する時期。教師が抱えすぎず、子どもの自治・係活動・話し合いの力を育てる。",
-      items:[
-        {id:"m10a",cat:"gakkyu",lv:3,t:"係/当番/学級会など、子どもが自分たちで動く場面を増やす"},
-        {id:"m10b",cat:"jugyo", lv:2,t:"対話的な学び（話し合い・発表）の質を一段引き上げる"},
-        {id:"m10c",cat:"seito", lv:2,t:"中だるみ・人間関係の固定化に目を向け、関わりを編み直す"},
-        {id:"m10d",cat:"ningen",lv:1,t:"行事の振り返りを次の成長につなげる場をもつ"},
-      ]},
-  11:{ key:"11", label:"11月", emoji:"💬", theme:"個への眼差し — 一人一人を見取る",
-      lead:"個人面談・教育相談の時期。集団の中で見えにくい一人一人の内面に、丁寧に目を向ける。",
-      items:[
-        {id:"m11a",cat:"seito", lv:3,t:"面談前に各児童の「強み」と「気がかり」を整理しておく"},
-        {id:"m11b",cat:"team",  lv:2,t:"面談で得た家庭情報を、必要な範囲で学年と共有・連携する"},
-        {id:"m11c",cat:"seito", lv:2,t:"気になる子に個別の声かけ・関わりの時間を意識的につくる"},
-        {id:"m11d",cat:"gakkyu",lv:2,t:"学級の人間関係を点検し、孤立を生まない手立てを打つ"},
-        {id:"m11e",cat:"jugyo", lv:1,t:"つまずいている子への個別支援・補充を計画する"},
-      ]},
-  12:{ key:"12", label:"12月", emoji:"🎄", theme:"2学期のまとめ — 感謝と成長の確認",
-      lead:"1年で最も学級が育つ時期。2学期の成長を価値づけ、感謝で締めくくり、冬休みへ送り出す。",
-      items:[
-        {id:"m12a",cat:"jugyo", lv:2,t:"2学期の評価を整理し、成長を所見/通知表で具体的に伝える"},
-        {id:"m12b",cat:"gakkyu",lv:2,t:"2学期の成長を学級全体・個人に具体的な言葉で価値づける"},
-        {id:"m12c",cat:"seito", lv:2,t:"全員に「あなたを見ている」というメッセージを届ける"},
-        {id:"m12d",cat:"anzen", lv:1,t:"冬休みの安全・生活・SNS等について具体的に指導する"},
-        {id:"m12e",cat:"ningen",lv:1,t:"2学期の自分の実践を振り返り、3学期の重点を1つ決める"},
-      ]},
-  1:{ key:"01", label:"1月", emoji:"⛩", theme:"まとめへの助走 — 1年の集大成へ",
-      lead:"3学期は短く密度が高い。「学年のまとめ」を意識し、次学年に向けた力と自覚を育てる。",
-      items:[
-        {id:"m01a",cat:"gakkyu",lv:2,t:"3学期/1年のめあてを子どもと共有し、まとめの意識をもたせる"},
-        {id:"m01b",cat:"jugyo", lv:2,t:"学年の学習内容の定着を点検し、補充の計画を立てる"},
-        {id:"m01c",cat:"seito", lv:2,t:"冬休み明けの子どもの様子を観察し、生活リズムを整える"},
-        {id:"m01d",cat:"gakkyu",lv:1,t:"高学年は次学年・進学を見据えた自覚づくりを意識する"},
-      ]},
-  2:{ key:"02", label:"2月", emoji:"📁", theme:"自立への準備 — 任せて、引き継ぐ",
-      lead:"次の学年に向けて子どもの自立を促し、教師は引き継ぎの準備を始める。別れを少しずつ意識する月。",
-      items:[
-        {id:"m02a",cat:"gakkyu",lv:3,t:"子どもが自分たちで動ける場面を最大化し、自立を後押しする"},
-        {id:"m02b",cat:"team",  lv:3,t:"気になる子の情報を、次の担任への引き継ぎ資料として整理する"},
-        {id:"m02c",cat:"jugyo", lv:2,t:"未定着の学習内容を洗い出し、年度内の到達を目指す"},
-        {id:"m02d",cat:"seito", lv:2,t:"1年での一人一人の成長を確認し、伝える準備をする"},
-      ]},
-  3:{ key:"03", label:"3月", emoji:"🌷", theme:"別れと感謝 — 1年を締めくくる",
-      lead:"集大成の月。成長を子ども自身が実感できるように振り返り、感謝とともに次へ送り出す。",
-      items:[
-        {id:"m03a",cat:"gakkyu",lv:3,t:"1年の成長を学級全体・個人で振り返り、価値づける場をもつ"},
-        {id:"m03b",cat:"seito", lv:2,t:"一人一人に、成長と次への期待を言葉で伝える"},
-        {id:"m03c",cat:"team",  lv:3,t:"指導要録・引き継ぎ資料を漏れなく整え、次担任へつなぐ"},
-        {id:"m03d",cat:"gakkyu",lv:2,t:"教室・掲示・備品を整理し、気持ちよく次年度へ引き渡す"},
-        {id:"m03e",cat:"ningen",lv:2,t:"1年間の自分の実践を振り返り、来年度の成長課題を言語化する"},
-      ]},
-};
-// 月キー("2026-04")→月番号(4)
+// Snapshots of Monthly.json and items.json, preserving original IDs.
+const MONTHLY = {"1":{"key":"01","label":"1月","emoji":"⛩","theme":"まとめへの助走 — 1年の集大成へ","lead":"3学期は短く密度が高い。「学年のまとめ」を意識し、次学年に向けた力と自覚を育てる。","items":[{"id":"m01a","cat":"gakkyu","lv":2,"t":"3学期/1年のめあてを子どもと共有し、まとめの意識をもたせる"},{"id":"m01b","cat":"jugyo","lv":2,"t":"学年の学習内容の定着を点検し、補充の計画を立てる"},{"id":"m01c","cat":"seito","lv":2,"t":"冬休み明けの子どもの様子を観察し、生活リズムを整える"},{"id":"m01d","cat":"gakkyu","lv":1,"t":"高学年は次学年・進学を見据えた自覚づくりを意識する"}]},"2":{"key":"02","label":"2月","emoji":"📁","theme":"自立への準備 — 任せて、引き継ぐ","lead":"次の学年に向けて子どもの自立を促し、教師は引き継ぎの準備を始める。別れを少しずつ意識する月。","items":[{"id":"m02a","cat":"gakkyu","lv":3,"t":"子どもが自分たちで動ける場面を最大化し、自立を後押しする"},{"id":"m02b","cat":"team","lv":3,"t":"気になる子の情報を、次の担任への引き継ぎ資料として整理する"},{"id":"m02c","cat":"jugyo","lv":2,"t":"未定着の学習内容を洗い出し、年度内の到達を目指す"},{"id":"m02d","cat":"seito","lv":2,"t":"1年での一人一人の成長を確認し、伝える準備をする"}]},"3":{"key":"03","label":"3月","emoji":"🌷","theme":"別れと感謝 — 1年を締めくくる","lead":"集大成の月。成長を子ども自身が実感できるように振り返り、感謝とともに次へ送り出す。","items":[{"id":"m03a","cat":"gakkyu","lv":3,"t":"1年の成長を学級全体・個人で振り返り、価値づける場をもつ"},{"id":"m03b","cat":"seito","lv":2,"t":"一人一人に、成長と次への期待を言葉で伝える"},{"id":"m03c","cat":"team","lv":3,"t":"指導要録・引き継ぎ資料を漏れなく整え、次担任へつなぐ"},{"id":"m03d","cat":"gakkyu","lv":2,"t":"教室・掲示・備品を整理し、気持ちよく次年度へ引き渡す"},{"id":"m03e","cat":"ningen","lv":2,"t":"1年間の自分の実践を振り返り、来年度の成長課題を言語化する"}]},"4":{"key":"04","label":"4月","emoji":"🌸","theme":"黄金の3日間 — 出会いと仕組みづくり","lead":"最初の3日間で1年が決まると言われます。叱るより「できた」を見つけ、生活と学習の型を丁寧に共有する月。","items":[{"id":"m04a","cat":"gakkyu","lv":3,"t":"出会いの演出を準備する（黒板メッセージ・自己紹介・最初の語り）"},{"id":"m04b","cat":"gakkyu","lv":3,"t":"学級のルール・1日の流れ・係/当番の仕組みを子どもと確認する","ps":true,"sub":["1-2-1","1-2-2","1-2-3","1-2-4","1-2-5","1-2-6","1-2-7","1-4-1","1-4-2","1-4-3","1-4-4","1-4-5"]},{"id":"m04c","cat":"seito","lv":2,"t":"全員の名前と顔を一致させ、1人ずつ目を見て呼名する","ps":true,"sub":["7-1-1","7-1-2","7-1-3","7-1-4"]},{"id":"m04d","cat":"gakkyu","lv":2,"t":"学級目標づくりに向けて、子どもの願いを聞く場をもつ","ps":true,"sub":["1-1-1","1-1-2","1-1-3","1-1-4","1-1-5","1-1-6","1-1-7","1-1-8"]},{"id":"m04e","cat":"jugyo","lv":2,"t":"授業の約束事（聞き方・話し方・ノート）を共有し型をつくる","ps":true,"sub":["3-2-1","3-2-2","3-2-3","3-2-4"]},{"id":"m04f","cat":"team","lv":2,"t":"保護者への最初の通信/挨拶で、担任の方針と連絡手段を伝える"},{"id":"m04g","cat":"anzen","lv":2,"t":"避難経路・通学路・アレルギー/健康情報を確認する"},{"id":"m04h","cat":"seito","lv":1,"t":"気になる子・配慮が必要な子の前年度情報を引き継ぎ確認する","ps":true,"sub":["6-3-1","6-3-2","6-3-3","6-3-4"]},{"id":"m04i","cat":"gakkyu","lv":1,"t":"「いいことシェア」を朝・帰りの会に組み込み、パスも認める","ps":true,"added":true,"sub":["2-1-1","2-1-2","2-1-3","2-1-4"]},{"id":"m04j","cat":"gakkyu","lv":3,"t":"振り返りジャーナルを始め、全員に一言返信する型をつくる","ps":true,"added":true,"sub":["2-2-1","2-2-2","2-2-3","2-2-4","2-2-5"]},{"id":"m04k","cat":"gakkyu","lv":2,"t":"ふわふわ言葉・ちくちく言葉を子どもと出し合い、掲示する","ps":true,"added":true,"sub":["2-3-1","2-3-2","2-3-3","2-3-4"]},{"id":"m04l","cat":"jugyo","lv":2,"t":"「まちがいは宝物」を掲げ、その意味を子どもに語る","ps":true,"added":true,"sub":["3-1-1","3-1-2","3-1-3"]},{"id":"m04m","cat":"seito","lv":2,"t":"なやみポストを設置し、内容に応じた対応フローを確認しておく","ps":true,"added":true,"sub":["5-2-1","5-2-2","5-2-3","5-2-4"]},{"id":"m04n","cat":"team","lv":3,"t":"学年でルール・声かけの基準をそろえ、文書化して共有する","ps":true,"added":true,"sub":["6-1-1","6-1-2","6-1-3","6-1-4"]},{"id":"m04o","cat":"ningen","lv":2,"t":"人前での比較・叱責を避け、個別に伝える基準を自分の中で決める","ps":true,"added":true,"sub":["7-2-1","7-2-2","7-2-3"]},{"id":"m04p","cat":"ningen","lv":2,"t":"子どもの話を最後まで聞く時間を、1日の中に意識的に確保する","ps":true,"added":true,"sub":["7-3-1","7-3-2","7-3-3"]}]},"5":{"key":"05","label":"5月","emoji":"🌿","theme":"関係づくり — つながりを耕す","lead":"型が定着し始める時期。連休明けの不安定さに気を配りつつ、子ども同士・教師との関係を深める。","items":[{"id":"m05a","cat":"seito","lv":2,"t":"連休明けの子どもの様子（表情・欠席・人間関係）を丁寧に観察する","ps":true},{"id":"m05b","cat":"gakkyu","lv":2,"t":"学級目標を掲示し、日々の声かけで繰り返し意識づける"},{"id":"m05c","cat":"seito","lv":2,"t":"班・グループ活動を取り入れ、関わり合う場を意図的につくる","ps":true,"sub":["1-3-1","1-3-2","1-3-3","1-3-4","1-3-5","1-5-1","1-5-2","1-5-3","1-5-4","1-5-5"]},{"id":"m05d","cat":"team","lv":2,"t":"授業参観・懇談で、保護者と顔の見える関係をつくる"},{"id":"m05e","cat":"jugyo","lv":2,"t":"4月の型が崩れていないか点検し、必要なら再指導する"},{"id":"m05f","cat":"ningen","lv":1,"t":"運動会など行事に向け、子どもと一緒に目標を共有する"},{"id":"m05g","cat":"gakkyu","lv":2,"t":"サンクスカード/ほめ言葉のシャワーの仕組みを回し始める","ps":true,"added":true,"sub":["2-4-1","2-4-2","2-4-3","2-4-4","2-4-5"]},{"id":"m05h","cat":"jugyo","lv":2,"t":"教師自身が失敗とリカバリーを見せる場面を授業内につくる","ps":true,"added":true,"sub":["3-3-1","3-3-2","3-3-3"]},{"id":"m05i","cat":"jugyo","lv":3,"t":"書く・話す・作るなど、表現方法を選べる課題を用意する","ps":true,"added":true,"sub":["4-3-1","4-3-2","4-3-3"]},{"id":"m05j","cat":"team","lv":2,"t":"クラスの枠を越えた合同活動を計画し、実施する","ps":true,"added":true,"sub":["6-2-1","6-2-2","6-2-3","6-2-4"]}]},"6":{"key":"06","label":"6月","emoji":"🌧","theme":"魔の6月 — 緩みへの手当て","lead":"緊張がほどけ学級が乱れやすい時期。小さなほころびを早めに見つけ、関係と規律を立て直す。","items":[{"id":"m06a","cat":"gakkyu","lv":3,"t":"私語・忘れ物・トラブルの兆しを早めに察知し、対応する","ps":true},{"id":"m06b","cat":"seito","lv":3,"t":"いじめ/孤立のサインに注意し、人間関係を見取る（アンケート等）","ps":true,"sub":["5-1-1","5-1-2","5-1-3","5-1-4","5-1-5","5-1-6","5-1-7"]},{"id":"m06c","cat":"gakkyu","lv":2,"t":"うまくいっている行動を価値づけ、肯定的な空気を取り戻す","ps":true,"sub":["3-4-1","3-4-2","3-4-3"]},{"id":"m06d","cat":"jugyo","lv":2,"t":"授業に変化（活動・ペア・ICT）を入れ、だれる時間を減らす","ps":true,"sub":["4-1-1","4-1-2","4-1-3","4-1-4"]},{"id":"m06e","cat":"anzen","lv":2,"t":"梅雨・熱中症・衛生に配慮し、室内環境と健康観察を整える"},{"id":"m06f","cat":"team","lv":1,"t":"気になる事案を学年・管理職に早めに報告・相談する"}]},"7":{"key":"07","label":"7月","emoji":"📋","theme":"1学期のまとめ — 評価と振り返り","lead":"成果を見取り言葉で返す月。指導と評価の一体化を確認し、1学期を子どもと共に振り返る。","items":[{"id":"m07a","cat":"jugyo","lv":3,"t":"指導と評価が対応しているか確認し、所見/通知表の材料を整理する"},{"id":"m07b","cat":"seito","lv":2,"t":"一人一人の成長を具体的な言葉で本人に伝える"},{"id":"m07c","cat":"gakkyu","lv":2,"t":"学級全体で1学期を振り返り、2学期のめあてにつなげる"},{"id":"m07d","cat":"team","lv":2,"t":"通知表/懇談で、保護者に成長と次の課題を丁寧に伝える"},{"id":"m07e","cat":"anzen","lv":1,"t":"夏休みの安全・生活について具体的に指導する"}]},"8":{"key":"08","label":"8月","emoji":"☀","theme":"充電と仕込み — 教師自身の学び","lead":"立ち止まって学び、2学期を構想する時期。無理せず休みつつ、研修と準備で力を蓄える。","items":[{"id":"m08a","cat":"ningen","lv":2,"t":"研修・読書で学んだことを、2学期の実践プランに落とし込む"},{"id":"m08b","cat":"jugyo","lv":2,"t":"2学期最初の単元の教材研究・授業構想を進める"},{"id":"m08c","cat":"gakkyu","lv":1,"t":"1学期の学級経営を振り返り、2学期に変える1点を決める"},{"id":"m08d","cat":"ningen","lv":1,"t":"心身を休め、自分の健康とコンディションを整える"}]},"9":{"key":"09","label":"9月","emoji":"🍂","theme":"再スタート — 関係の再構築","lead":"長期休み明けは黄金の3日間の再現を。生活リズムを戻し、行事を通じて学級の結束を高める。","items":[{"id":"m09a","cat":"gakkyu","lv":3,"t":"始業の語りと仕組みの再確認で、学級を再起動する"},{"id":"m09b","cat":"seito","lv":3,"t":"夏休み明けの子どもの心身の変化に注意を払う（不登校の芽含む）"},{"id":"m09c","cat":"gakkyu","lv":2,"t":"行事（運動会・発表会）を学級づくりに生かし、活躍の場を配る"},{"id":"m09d","cat":"jugyo","lv":2,"t":"生活リズムと学習の型を、焦らず丁寧に戻す"},{"id":"m09e","cat":"team","lv":1,"t":"行事の予定・持ち物を保護者に分かりやすく連絡する"}]},"10":{"key":"10","label":"10月","emoji":"🎨","theme":"深まりと自治 — 子どもに任せる","lead":"学級が成熟する時期。教師が抱えすぎず、子どもの自治・係活動・話し合いの力を育てる。","items":[{"id":"m10a","cat":"gakkyu","lv":3,"t":"係/当番/学級会など、子どもが自分たちで動く場面を増やす","ps":true,"sub":["2-5-1","2-5-2","2-5-3","2-5-4","2-5-5"]},{"id":"m10b","cat":"jugyo","lv":2,"t":"対話的な学び（話し合い・発表）の質を一段引き上げる","ps":true,"sub":["4-2-1","4-2-2","4-2-3"]},{"id":"m10c","cat":"seito","lv":2,"t":"中だるみ・人間関係の固定化に目を向け、関わりを編み直す","ps":true,"sub":["5-3-1","5-3-2","5-3-3","5-3-4"]},{"id":"m10d","cat":"ningen","lv":1,"t":"行事の振り返りを次の成長につなげる場をもつ"}]},"11":{"key":"11","label":"11月","emoji":"💬","theme":"個への眼差し — 一人一人を見取る","lead":"個人面談・教育相談の時期。集団の中で見えにくい一人一人の内面に、丁寧に目を向ける。","items":[{"id":"m11a","cat":"seito","lv":3,"t":"面談前に各児童の「強み」と「気がかり」を整理しておく"},{"id":"m11b","cat":"team","lv":2,"t":"面談で得た家庭情報を、必要な範囲で学年と共有・連携する"},{"id":"m11c","cat":"seito","lv":2,"t":"気になる子に個別の声かけ・関わりの時間を意識的につくる","ps":true},{"id":"m11d","cat":"gakkyu","lv":2,"t":"学級の人間関係を点検し、孤立を生まない手立てを打つ","ps":true,"sub":["5-4-1","5-4-2","5-4-3","5-4-4"]},{"id":"m11e","cat":"jugyo","lv":1,"t":"つまずいている子への個別支援・補充を計画する"}]},"12":{"key":"12","label":"12月","emoji":"🎄","theme":"2学期のまとめ — 感謝と成長の確認","lead":"1年で最も学級が育つ時期。2学期の成長を価値づけ、感謝で締めくくり、冬休みへ送り出す。","items":[{"id":"m12a","cat":"jugyo","lv":2,"t":"2学期の評価を整理し、成長を所見/通知表で具体的に伝える"},{"id":"m12b","cat":"gakkyu","lv":2,"t":"2学期の成長を学級全体・個人に具体的な言葉で価値づける"},{"id":"m12c","cat":"seito","lv":2,"t":"全員に「あなたを見ている」というメッセージを届ける","ps":true},{"id":"m12d","cat":"anzen","lv":1,"t":"冬休みの安全・生活・SNS等について具体的に指導する"},{"id":"m12e","cat":"ningen","lv":1,"t":"2学期の自分の実践を振り返り、3学期の重点を1つ決める"}]}};
+const PRACTICE = {"categories":[{"id":1,"name":"学級開き","subtitle":"年度スタートの2〜3週間で基盤をつくるフェーズ"},{"id":2,"name":"日常の仕掛け","subtitle":"毎日・毎週の積み重ねで安心感を育てるフェーズ"},{"id":3,"name":"まちがい大歓迎","subtitle":"挑戦と失敗を安全にするための仕込み"},{"id":4,"name":"多様な参加","subtitle":"発言・表現のハードルを下げる工夫"},{"id":5,"name":"早期発見","subtitle":"孤立や排除を見逃さないためのしくみ"},{"id":6,"name":"学年連携","subtitle":"学級を越えて安心感を支える体制づくり"},{"id":7,"name":"教師のかかわり方","subtitle":"日々の言葉かけと姿勢の積み重ね"}],"items":[{"id":"1-1-1","cat":1,"block":"学級目標を子どもの言葉でつくる","text":"学級目標づくりの時間を年度始め1週目の時間割に確保する","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04d"},{"id":"1-1-2","cat":1,"block":"学級目標を子どもの言葉でつくる","text":"「どんなクラスにしたいか」を一人1枚ふせんに書かせる","prep":"ふせん(人数分)","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04d"},{"id":"1-1-3","cat":1,"block":"学級目標を子どもの言葉でつくる","text":"ふせんを黒板や模造紙に貼り出し、似た意見をグループ化する","prep":"模造紙・マグネット","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04d"},{"id":"1-1-4","cat":1,"block":"学級目標を子どもの言葉でつくる","text":"グループ化したキーワードから候補を3〜5個に絞り込む","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04d"},{"id":"1-1-5","cat":1,"block":"学級目標を子どもの言葉でつくる","text":"候補について話し合い、多数決かコンセンサスで1つに決定する","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04d"},{"id":"1-1-6","cat":1,"block":"学級目標を子どもの言葉でつくる","text":"決定した目標を大きな文字で画用紙などに書く","prep":"画用紙・マーカー","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m04d"},{"id":"1-1-7","cat":1,"block":"学級目標を子どもの言葉でつくる","text":"教室内の目立つ場所に掲示する","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m04d"},{"id":"1-1-8","cat":1,"block":"学級目標を子どもの言葉でつくる","text":"目標を振り返る日を学期末など年間予定に入れておく","prep":"","type":"setup","months":[4],"reviewMonths":[7,12,3],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04d"},{"id":"1-2-1","cat":1,"block":"ルールを子ども自身が考えてつくる","text":"「困ったときどうする?」というテーマで小グループ討議の時間を設定する","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04b"},{"id":"1-2-2","cat":1,"block":"ルールを子ども自身が考えてつくる","text":"グループごとの意見を短冊に書かせて黒板に集める","prep":"短冊・マジック","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04b"},{"id":"1-2-3","cat":1,"block":"ルールを子ども自身が考えてつくる","text":"重複する意見を整理し5〜7項目程度にまとめる","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04b"},{"id":"1-2-4","cat":1,"block":"ルールを子ども自身が考えてつくる","text":"まとめたルール案を学級全体で確認し合意を取る","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04b"},{"id":"1-2-5","cat":1,"block":"ルールを子ども自身が考えてつくる","text":"決定したルールを掲示物として作成する","prep":"画用紙・マーカー","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m04b"},{"id":"1-2-6","cat":1,"block":"ルールを子ども自身が考えてつくる","text":"掲示物を教室の見やすい位置に掲示する","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m04b"},{"id":"1-2-7","cat":1,"block":"ルールを子ども自身が考えてつくる","text":"月1回、ルールが機能しているか振り返る時間を学級会に組み込む","prep":"","type":"review","months":[5,6,7,9,10,11,12,1,2,3],"cycle":"monthly","core":true,"scope":"class","parent":"m04b"},{"id":"1-3-1","cat":1,"block":"関係づくりワークを最初の2週間に配置する","text":"週案に関係づくりワークの時間を最初の2週間分、具体的に書き込む","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m05c"},{"id":"1-3-2","cat":1,"block":"関係づくりワークを最初の2週間に配置する","text":"他己紹介のペアをくじ引きなど恣意性のない方法で決めておく","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m05c"},{"id":"1-3-3","cat":1,"block":"関係づくりワークを最初の2週間に配置する","text":"インタビュー用の質問項目シートを作成し人数分印刷する","prep":"インタビューシート","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m05c"},{"id":"1-3-4","cat":1,"block":"関係づくりワークを最初の2週間に配置する","text":"インタビュー→発表の時間配分を決めておく","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m05c"},{"id":"1-3-5","cat":1,"block":"関係づくりワークを最初の2週間に配置する","text":"実施後に一言感想を共有する時間を設ける","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m05c"},{"id":"1-4-1","cat":1,"block":"係活動・当番活動を全員参加型にする","text":"昨年度までの係一覧を見直し、人数に対して役割数が足りているか確認する","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04b"},{"id":"1-4-2","cat":1,"block":"係活動・当番活動を全員参加型にする","text":"一人一役になるよう係・当番の種類と人数を設計し直す","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04b"},{"id":"1-4-3","cat":1,"block":"係活動・当番活動を全員参加型にする","text":"係活動の内容を一覧表にして掲示する","prep":"一覧表(模造紙など)","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m04b"},{"id":"1-4-4","cat":1,"block":"係活動・当番活動を全員参加型にする","text":"係活動が機能しているか月1回学級会で振り返る","prep":"","type":"review","months":[5,6,7,9,10,11,12,1,2,3],"cycle":"monthly","core":true,"scope":"class","parent":"m04b"},{"id":"1-4-5","cat":1,"block":"係活動・当番活動を全員参加型にする","text":"係活動の交代・見直しのタイミングを学期ごとなど、あらかじめ決めておく","prep":"","type":"setup","months":[4],"reviewMonths":[9,1],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m04b"},{"id":"1-5-1","cat":1,"block":"構成的グループエンカウンター(SGE)を取り入れる","text":"書籍や研修資料からSGEのエクササイズを3〜5個選定する","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":3,"parent":"m05c"},{"id":"1-5-2","cat":1,"block":"構成的グループエンカウンター(SGE)を取り入れる","text":"年間指導計画に実施時期を割り振る(学級開き直後、長期休み明けなど)","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":3,"parent":"m05c"},{"id":"1-5-3","cat":1,"block":"構成的グループエンカウンター(SGE)を取り入れる","text":"各エクササイズに必要な用紙やタイマーなどを準備する","prep":"エクササイズ教材","type":"setup","months":[4],"reviewMonths":[8],"cycle":null,"core":false,"scope":"class","week":3,"parent":"m05c"},{"id":"1-5-4","cat":1,"block":"構成的グループエンカウンター(SGE)を取り入れる","text":"実施後の振り返りシートを用意する","prep":"振り返りシート","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":3,"parent":"m05c"},{"id":"1-5-5","cat":1,"block":"構成的グループエンカウンター(SGE)を取り入れる","text":"実施記録を残し、学年会で他クラスと共有する","prep":"","type":"review","months":[5,9,1],"cycle":null,"core":false,"scope":"grade","parent":"m05c"},{"id":"2-1-1","cat":2,"block":"朝・帰りの会での「いいことシェア」","text":"朝の会・帰りの会に「今日のいいこと」の時間を1分程度組み込む","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04i"},{"id":"2-1-2","cat":2,"block":"朝・帰りの会での「いいことシェア」","text":"発表順(日直・出席番号順など)をあらかじめ決めておく","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m04i"},{"id":"2-1-3","cat":2,"block":"朝・帰りの会での「いいことシェア」","text":"「言えなければパスもOK」というルールを子どもに伝える","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04i"},{"id":"2-1-4","cat":2,"block":"朝・帰りの会での「いいことシェア」","text":"継続したい場合は「いいこと」を記録する一覧表を教室に用意する","prep":"記録用紙","type":"setup","months":[5],"cycle":null,"core":false,"scope":"class","parent":"m04i"},{"id":"2-2-1","cat":2,"block":"振り返りジャーナルへの個別返信","text":"ジャーナル用のノートまたはプリントを人数分用意する","prep":"ジャーナルノート","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":2,"parent":"m04j"},{"id":"2-2-2","cat":2,"block":"振り返りジャーナルへの個別返信","text":"記入の頻度(毎日/週2回など)を決めて時間割に組み込む","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":2,"parent":"m04j"},{"id":"2-2-3","cat":2,"block":"振り返りジャーナルへの個別返信","text":"一言でも必ず全員に返信するというルールを自分に課す","prep":"","type":"routine","months":[4,5,6,7,9,10,11,12,1,2,3],"cycle":"daily","core":true,"scope":"class","mission":"ps1","parent":"m04j"},{"id":"2-2-4","cat":2,"block":"振り返りジャーナルへの個別返信","text":"返信にかける時間を確保する(昼休みや放課後15分など)","prep":"","type":"routine","months":[4,5,6,7,9,10,11,12,1,2,3],"cycle":"weekly","core":false,"scope":"class","mission":"ps2","parent":"m04j"},{"id":"2-2-5","cat":2,"block":"振り返りジャーナルへの個別返信","text":"気になる記述があった場合の相談先(養護教諭・管理職)を確認しておく","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":2,"parent":"m04j"},{"id":"2-3-1","cat":2,"block":"「ふわふわ言葉・ちくちく言葉」の掲示","text":"ふわふわ言葉・ちくちく言葉の具体例を子どもと一緒に出し合う","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":2,"parent":"m04k"},{"id":"2-3-2","cat":2,"block":"「ふわふわ言葉・ちくちく言葉」の掲示","text":"出てきた言葉を画用紙や模造紙にまとめる","prep":"画用紙・模造紙","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":2,"parent":"m04k"},{"id":"2-3-3","cat":2,"block":"「ふわふわ言葉・ちくちく言葉」の掲示","text":"掲示物を教室内の目立つ場所に貼る","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":2,"parent":"m04k"},{"id":"2-3-4","cat":2,"block":"「ふわふわ言葉・ちくちく言葉」の掲示","text":"月1回など定期的に、掲示内容を振り返る時間を学級会に組み込む","prep":"","type":"review","months":[5,6,7,9,10,11,12,1,2,3],"cycle":"monthly","core":false,"scope":"class","parent":"m04k"},{"id":"2-4-1","cat":2,"block":"ほめ言葉のシャワー/サンクスカード","text":"サンクスカード用の小さなカードを人数分×複数枚印刷しカットする","prep":"カード用紙","type":"setup","months":[4],"reviewMonths":[9,1],"cycle":null,"core":true,"scope":"class","week":3,"parent":"m05g"},{"id":"2-4-2","cat":2,"block":"ほめ言葉のシャワー/サンクスカード","text":"カードを渡すボックスや掲示スペースを教室に設置する","prep":"回収ボックス","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":3,"parent":"m05g"},{"id":"2-4-3","cat":2,"block":"ほめ言葉のシャワー/サンクスカード","text":"実施頻度(週1回など)を決めて時間割・帯時間に組み込む","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":3,"parent":"m05g"},{"id":"2-4-4","cat":2,"block":"ほめ言葉のシャワー/サンクスカード","text":"「ほめ言葉のシャワー」の対象児童を決める順番表を作る","prep":"","type":"setup","months":[5],"cycle":null,"core":false,"scope":"class","parent":"m05g"},{"id":"2-4-5","cat":2,"block":"ほめ言葉のシャワー/サンクスカード","text":"カードを定期的に回収・整理し、対象児童に渡すタイミングを決める","prep":"","type":"routine","months":[5,6,7,9,10,11,12,1,2,3],"cycle":"weekly","core":false,"scope":"class","mission":"ps3","parent":"m05g"},{"id":"2-5-1","cat":2,"block":"クラス会議","text":"クラス会議の頻度(週1回など)を年間計画に組み込む","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":3,"parent":"m10a"},{"id":"2-5-2","cat":2,"block":"クラス会議","text":"議題を集める「議題箱」を教室に設置する","prep":"議題箱","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":3,"parent":"m10a"},{"id":"2-5-3","cat":2,"block":"クラス会議","text":"司会・記録などの役割分担表を作る","prep":"役割分担表","type":"setup","months":[5],"cycle":null,"core":false,"scope":"class","parent":"m10a"},{"id":"2-5-4","cat":2,"block":"クラス会議","text":"話し合いの基本フォーマット(問題共有→意見出し→解決策決定)を掲示物にする","prep":"掲示物","type":"setup","months":[5],"cycle":null,"core":false,"scope":"class","parent":"m10a"},{"id":"2-5-5","cat":2,"block":"クラス会議","text":"決定事項を記録し、次回実施状況を確認するしくみを作る","prep":"","type":"setup","months":[5],"cycle":null,"core":false,"scope":"class","parent":"m10a"},{"id":"3-1-1","cat":3,"block":"「まちがいは宝物」をスローガンとして明示する","text":"スローガンを子どもと一緒に掲示物として作成する","prep":"画用紙・マーカー","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04l"},{"id":"3-1-2","cat":3,"block":"「まちがいは宝物」をスローガンとして明示する","text":"教室の目立つ場所(黒板上部など)に掲示する","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m04l"},{"id":"3-1-3","cat":3,"block":"「まちがいは宝物」をスローガンとして明示する","text":"学級開きの際にスローガンの意味を説明する時間を設ける","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04l"},{"id":"3-2-1","cat":3,"block":"誤答時のリアクションルールを事前に決めておく","text":"誤答が出たときにどう反応するかを子どもと話し合う時間を設定する","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":1,"parent":"m04e"},{"id":"3-2-2","cat":3,"block":"誤答時のリアクションルールを事前に決めておく","text":"決まったリアクション(拍手・「ナイスチャレンジ」など)を掲示物にする","prep":"掲示物","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m04e"},{"id":"3-2-3","cat":3,"block":"誤答時のリアクションルールを事前に決めておく","text":"教師自身がリアクション例をロールプレイで示す","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":1,"parent":"m04e"},{"id":"3-2-4","cat":3,"block":"誤答時のリアクションルールを事前に決めておく","text":"実際に誤答が出た際、決めたリアクションを教師が率先して行う","prep":"","type":"routine","months":[4,5,6,7,9,10,11,12,1,2,3],"cycle":"daily","core":true,"scope":"class","mission":"ps4","parent":"m04e"},{"id":"3-3-1","cat":3,"block":"教師自身が失敗とリカバリーを見せる","text":"意図的に間違えたり困った様子を見せる場面を授業内に用意する","prep":"","type":"routine","months":[5,6,7,9,10,11,12,1,2,3],"cycle":"monthly","core":false,"scope":"class","mission":"ps5","parent":"m05h"},{"id":"3-3-2","cat":3,"block":"教師自身が失敗とリカバリーを見せる","text":"間違えたときにどう修正するかを声に出して見せる","prep":"","type":"routine","months":[4,5,6,7,9,10,11,12,1,2,3],"cycle":"weekly","core":false,"scope":"class","mission":"ps6","parent":"m05h"},{"id":"3-3-3","cat":3,"block":"教師自身が失敗とリカバリーを見せる","text":"自分の失敗談を子どもに話す機会を年に数回設ける","prep":"","type":"review","months":[5,9,12],"cycle":null,"core":false,"scope":"class","parent":"m05h"},{"id":"3-4-1","cat":3,"block":"結果よりプロセス・努力を認める言葉かけ","text":"プロセスを認める言葉かけの具体例リストを自分用に作っておく","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":2,"parent":"m06c"},{"id":"3-4-2","cat":3,"block":"結果よりプロセス・努力を認める言葉かけ","text":"授業中、取り組み方に触れる声かけを1日1回は意識して行う","prep":"","type":"routine","months":[4,5,6,7,9,10,11,12,1,2,3],"cycle":"daily","core":true,"scope":"class","mission":"ps7","parent":"m06c"},{"id":"3-4-3","cat":3,"block":"結果よりプロセス・努力を認める言葉かけ","text":"通知表や個人面談のコメントでも、過程に触れる記述を心がける","prep":"","type":"review","months":[7,12,3],"cycle":null,"core":true,"scope":"class","parent":"m06c"},{"id":"4-1-1","cat":4,"block":"挙手以外の意思表示手段を用意する","text":"賛成・反対・保留を示すカードを人数分作成する","prep":"色分けカード","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":3,"parent":"m06d"},{"id":"4-1-2","cat":4,"block":"挙手以外の意思表示手段を用意する","text":"ホワイトボードやミニボードを人数分用意する","prep":"ミニホワイトボード","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":3,"parent":"m06d"},{"id":"4-1-3","cat":4,"block":"挙手以外の意思表示手段を用意する","text":"使用するタイミングを授業計画に組み込む","prep":"","type":"setup","months":[5],"cycle":null,"core":true,"scope":"class","parent":"m06d"},{"id":"4-1-4","cat":4,"block":"挙手以外の意思表示手段を用意する","text":"使い方のルールを子どもに説明する時間を設ける","prep":"","type":"setup","months":[5],"cycle":null,"core":false,"scope":"class","parent":"m06d"},{"id":"4-2-1","cat":4,"block":"ペア→グループ→全体の順で発言のハードルを下げる","text":"発問の際、まずペアで話す時間を1分程度確保する型を授業案に組み込む","prep":"","type":"setup","months":[5],"cycle":null,"core":true,"scope":"class","parent":"m10b"},{"id":"4-2-2","cat":4,"block":"ペア→グループ→全体の順で発言のハードルを下げる","text":"ペア→グループ(4人)→全体という流れを週案に明記する","prep":"","type":"routine","months":[5,6,7,9,10,11,12,1,2,3],"cycle":"weekly","core":false,"scope":"class","mission":"ps8","parent":"m10b"},{"id":"4-2-3","cat":4,"block":"ペア→グループ→全体の順で発言のハードルを下げる","text":"「ペアで確認できたことを言うだけでいい」というルールを共有する","prep":"","type":"setup","months":[5],"cycle":null,"core":true,"scope":"class","parent":"m10b"},{"id":"4-3-1","cat":4,"block":"書く・話す・作るなど選べる課題設計","text":"単元ごとに複数の表現方法(書く/話す/作る)を用意できないか教材研究の際に検討する","prep":"","type":"routine","months":[5,6,7,9,10,11,12,1,2,3],"cycle":"monthly","core":false,"scope":"class","mission":"ps9","parent":"m05i"},{"id":"4-3-2","cat":4,"block":"書く・話す・作るなど選べる課題設計","text":"選択制の課題プリントやワークシートを準備する","prep":"選択制プリント","type":"routine","months":[5,6,7,9,10,11,12,1,2,3],"cycle":"monthly","core":false,"scope":"class","mission":"ps10","parent":"m05i"},{"id":"4-3-3","cat":4,"block":"書く・話す・作るなど選べる課題設計","text":"選んだ理由を確認する時間を設ける","prep":"","type":"routine","months":[5,6,7,9,10,11,12,1,2,3],"cycle":"monthly","core":false,"scope":"class","mission":"ps11","parent":"m05i"},{"id":"5-1-1","cat":5,"block":"Q-U(学級満足度調査)を学期に1〜2回実施","text":"Q-U実施の日程を学年の年間計画に組み込む","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"grade","week":3,"parent":"m06b"},{"id":"5-1-2","cat":5,"block":"Q-U(学級満足度調査)を学期に1〜2回実施","text":"質問紙を人数分印刷する(学年でまとめて準備できるか確認する)","prep":"Q-U質問紙","type":"review","months":[6,11],"cycle":null,"core":false,"scope":"grade","parent":"m06b"},{"id":"5-1-3","cat":5,"block":"Q-U(学級満足度調査)を学期に1〜2回実施","text":"実施のねらいを子どもに説明する文言を用意する","prep":"","type":"review","months":[6,11],"cycle":null,"core":false,"scope":"class","parent":"m06b"},{"id":"5-1-4","cat":5,"block":"Q-U(学級満足度調査)を学期に1〜2回実施","text":"実施時間を確保する(20〜30分程度)","prep":"","type":"review","months":[6,11],"cycle":null,"core":true,"scope":"class","parent":"m06b"},{"id":"5-1-5","cat":5,"block":"Q-U(学級満足度調査)を学期に1〜2回実施","text":"集計し、孤立傾向・要配慮の児童をリストアップする","prep":"","type":"review","months":[6,11],"cycle":null,"core":true,"scope":"class","parent":"m06b"},{"id":"5-1-6","cat":5,"block":"Q-U(学級満足度調査)を学期に1〜2回実施","text":"結果を学年会・生徒指導部などで共有する","prep":"","type":"review","months":[6,11],"cycle":null,"core":true,"scope":"grade","parent":"m06b"},{"id":"5-1-7","cat":5,"block":"Q-U(学級満足度調査)を学期に1〜2回実施","text":"気になる児童への具体的対応(声かけ・座席配慮など)を計画する","prep":"","type":"review","months":[6,11],"cycle":null,"core":true,"scope":"class","parent":"m06b"},{"id":"5-2-1","cat":5,"block":"「なやみポスト」の設置","text":"ポスト(箱)を用意し教室内に設置する","prep":"箱","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":2,"parent":"m04m"},{"id":"5-2-2","cat":5,"block":"「なやみポスト」の設置","text":"相談用紙(無記名可)を近くに常備する","prep":"相談用紙","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":2,"parent":"m04m"},{"id":"5-2-3","cat":5,"block":"「なやみポスト」の設置","text":"確認する頻度(毎日/週2回など)を自分の中で決める","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":2,"parent":"m04m"},{"id":"5-2-4","cat":5,"block":"「なやみポスト」の設置","text":"内容に応じた対応フロー(担任対応・管理職・SC連携)を事前に確認しておく","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":2,"parent":"m04m"},{"id":"5-3-1","cat":5,"block":"座席替え・班替え時の孤立防止配慮","text":"現在の友人関係・トラブル関係をメモとして記録しておく","prep":"","type":"routine","months":[4,5,6,7,9,10,11,12,1,2,3],"cycle":"monthly","core":true,"scope":"class","mission":"ps12","parent":"m10c"},{"id":"5-3-2","cat":5,"block":"座席替え・班替え時の孤立防止配慮","text":"座席替えの方法(くじ引き+教師配慮など)を決めておく","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":3,"parent":"m10c"},{"id":"5-3-3","cat":5,"block":"座席替え・班替え時の孤立防止配慮","text":"配慮が必要な組み合わせ(離す/近づける)を事前にリストアップする","prep":"","type":"review","months":[6,9,11,1],"cycle":null,"core":true,"scope":"class","parent":"m10c"},{"id":"5-3-4","cat":5,"block":"座席替え・班替え時の孤立防止配慮","text":"座席替え後、しばらく様子を観察する期間を設ける","prep":"","type":"review","months":[6,9,11,1],"cycle":null,"core":false,"scope":"class","parent":"m10c"},{"id":"5-4-1","cat":5,"block":"傍観者にならないための指導","text":"「見て見ぬふりをしない」ことを伝える時間を確保する","prep":"","type":"setup","months":[4],"reviewMonths":[10],"cycle":null,"core":true,"scope":"class","week":2,"parent":"m11d"},{"id":"5-4-2","cat":5,"block":"傍観者にならないための指導","text":"「大人に伝えるのは告げ口ではない」ことを具体的な言葉で説明する","prep":"","type":"setup","months":[4],"reviewMonths":[10],"cycle":null,"core":true,"scope":"class","week":2,"parent":"m11d"},{"id":"5-4-3","cat":5,"block":"傍観者にならないための指導","text":"行動レベル(「先生に伝える」「その場で止める」など)を子どもと確認する","prep":"","type":"setup","months":[4],"reviewMonths":[10],"cycle":null,"core":false,"scope":"class","week":2,"parent":"m11d"},{"id":"5-4-4","cat":5,"block":"傍観者にならないための指導","text":"学級通信・学年通信で同様のメッセージを保護者にも伝える","prep":"学級通信","type":"review","months":[4,10],"cycle":null,"core":false,"scope":"class","parent":"m11d"},{"id":"6-1-1","cat":6,"block":"学年内でルール・声かけの基準をそろえる","text":"学年会でルール・指導基準のすり合わせ議題を設定する","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"grade","week":1,"parent":"m04n"},{"id":"6-1-2","cat":6,"block":"学年内でルール・声かけの基準をそろえる","text":"各クラスのルールを持ち寄り、共通項目を整理する","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"grade","week":1,"parent":"m04n"},{"id":"6-1-3","cat":6,"block":"学年内でルール・声かけの基準をそろえる","text":"共通ルールを文書化し学年内で共有する","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"grade","week":1,"parent":"m04n"},{"id":"6-1-4","cat":6,"block":"学年内でルール・声かけの基準をそろえる","text":"学期に1回、運用状況を学年会で振り返る","prep":"","type":"review","months":[7,12,3],"cycle":null,"core":true,"scope":"grade","parent":"m04n"},{"id":"6-2-1","cat":6,"block":"クラスの枠を越えた合同活動","text":"学年行事・合同活動の候補を学年会でリストアップする","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"grade","week":3,"parent":"m05j"},{"id":"6-2-2","cat":6,"block":"クラスの枠を越えた合同活動","text":"実施時期を学年の年間計画に組み込む","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"grade","week":3,"parent":"m05j"},{"id":"6-2-3","cat":6,"block":"クラスの枠を越えた合同活動","text":"必要な準備物・役割分担を決めておく","prep":"","type":"review","months":[5,9,11],"cycle":null,"core":false,"scope":"grade","parent":"m05j"},{"id":"6-2-4","cat":6,"block":"クラスの枠を越えた合同活動","text":"実施後、振り返りを学年会で共有する","prep":"","type":"review","months":[6,10,12],"cycle":null,"core":false,"scope":"grade","parent":"m05j"},{"id":"6-3-1","cat":6,"block":"「気になる子」情報共有の場","text":"情報共有の頻度(月1回など)を学年会の定例議題に組み込む","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"grade","week":3,"parent":"m04h"},{"id":"6-3-2","cat":6,"block":"「気になる子」情報共有の場","text":"共有用のフォーマットシートを用意する","prep":"共有シート","type":"setup","months":[4],"cycle":null,"core":false,"scope":"grade","week":3,"parent":"m04h"},{"id":"6-3-3","cat":6,"block":"「気になる子」情報共有の場","text":"個人情報の扱いについて学年で確認しておく","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"grade","week":3,"parent":"m04h"},{"id":"6-3-4","cat":6,"block":"「気になる子」情報共有の場","text":"共有した内容へのフォローアップ状況を次回学年会で確認する","prep":"","type":"review","months":[5,6,7,9,10,11,12,1,2,3],"cycle":"monthly","core":true,"scope":"grade","parent":"m04h"},{"id":"7-1-1","cat":7,"block":"「一日一褒め」で全員に声かけが届くように","text":"クラス名簿をコピーし、声かけした児童にチェックを入れる記録表を作る","prep":"名簿コピー","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":2,"parent":"m04c"},{"id":"7-1-2","cat":7,"block":"「一日一褒め」で全員に声かけが届くように","text":"一日の中で意識的に声かけする時間帯を決めておく(朝・休み時間など)","prep":"","type":"setup","months":[4],"cycle":null,"core":false,"scope":"class","week":2,"parent":"m04c"},{"id":"7-1-3","cat":7,"block":"「一日一褒め」で全員に声かけが届くように","text":"週末に記録表を見返し、声かけできていない児童を確認する","prep":"","type":"routine","months":[4,5,6,7,9,10,11,12,1,2,3],"cycle":"weekly","core":true,"scope":"class","mission":"ps13","parent":"m04c"},{"id":"7-1-4","cat":7,"block":"「一日一褒め」で全員に声かけが届くように","text":"翌週、優先的に声かけする児童をリストアップする","prep":"","type":"routine","months":[4,5,6,7,9,10,11,12,1,2,3],"cycle":"weekly","core":false,"scope":"class","mission":"ps14","parent":"m04c"},{"id":"7-2-1","cat":7,"block":"個別フィードバック(人前での比較・叱責を避ける)","text":"個別に伝える内容と全体に伝える内容の基準を自分の中で整理する","prep":"","type":"setup","months":[4],"cycle":null,"core":true,"scope":"class","week":2,"parent":"m04o"},{"id":"7-2-2","cat":7,"block":"個別フィードバック(人前での比較・叱責を避ける)","text":"個別に話す場所・タイミング(休み時間・放課後など)を確保する","prep":"","type":"routine","months":[4,5,6,7,9,10,11,12,1,2,3],"cycle":"weekly","core":false,"scope":"class","mission":"ps15","parent":"m04o"},{"id":"7-2-3","cat":7,"block":"個別フィードバック(人前での比較・叱責を避ける)","text":"叱る場合も感情的にならないよう、一呼吸置くルールを自分に課す","prep":"","type":"routine","months":[4,5,6,7,9,10,11,12,1,2,3],"cycle":"daily","core":true,"scope":"class","mission":"ps16","parent":"m04o"},{"id":"7-3-1","cat":7,"block":"傾聴の姿勢","text":"子どもの話を最後まで聞く時間を1日の中に意識的に確保する(朝の会前など)","prep":"","type":"routine","months":[4,5,6,7,9,10,11,12,1,2,3],"cycle":"daily","core":true,"scope":"class","mission":"ps17","parent":"m04p"},{"id":"7-3-2","cat":7,"block":"傾聴の姿勢","text":"相づち・オウム返しなど傾聴のスキルを意識して使う","prep":"","type":"routine","months":[4,5,6,7,9,10,11,12,1,2,3],"cycle":"daily","core":false,"scope":"class","mission":"ps18","parent":"m04p"},{"id":"7-3-3","cat":7,"block":"傾聴の姿勢","text":"忙しくて聞けないときは「後で必ず聞く」と伝え、実際に時間を確保する","prep":"","type":"routine","months":[4,5,6,7,9,10,11,12,1,2,3],"cycle":"daily","core":false,"scope":"class","mission":"ps19","parent":"m04p"}]};
+const PRACTICE_BY_ID=Object.fromEntries(PRACTICE.items.map(i=>[i.id,i]));
 function monthOf(ymStr){ return parseInt(ymStr.slice(5,7),10); }
 function curMonthKey(){ return todayStr().slice(0,7); }
 function monthData(ymStr){ return MONTHLY[monthOf(ymStr)]; }
@@ -635,16 +553,16 @@ function stageIndex(level){ let s=0; for(let i=0;i<STAGES.length;i++){ if(level>
 
 /* ---------------------- leveling ---------------------- */
 function xpReq(level){ return 40 + level*20; }
-function applyXp(p, gain){
-  let levels = 0;
-  p.totalXp += gain; p.xp += gain;
-  while(p.xp >= xpReq(p.level)){ p.xp -= xpReq(p.level); p.level++; levels++; }
-  return levels;
+function xpFloor(level){return (level-1)*(40+10*level);}
+function syncXp(p){
+ const total=Math.max(0,Math.min(1e9,Math.trunc(Number(p.totalXp)||0)));
+ let lo=1,hi=10001;while(lo+1<hi){const mid=Math.floor((lo+hi)/2);if(xpFloor(mid)<=total)lo=mid;else hi=mid;}
+ p.totalXp=total;p.level=lo;p.xp=total-xpFloor(lo);
 }
-
+function applyXp(p,gain){const old=p.level;p.totalXp+=gain;syncXp(p);return Math.max(0,p.level-old);}
 /* 月次チェックの ON/OFF トグル（XP連動） */
 function toggleMonthCheck(mk, itemId){
-  const it = monthItemById(itemId); if(!it) return;
+  const mdForKey=monthData(mk);const it=mdForKey&&mdForKey.items.find(i=>i.id===itemId);if(!it)return;
   if(!state.monthChecks[mk]) state.monthChecks[mk]={};
   const checks = state.monthChecks[mk];
   const p = state.player;
@@ -653,10 +571,9 @@ function toggleMonthCheck(mk, itemId){
   const gain = XP[it.lv];
 
   if(wasOn){
-    // OFF に戻す：XP・統計を巻き戻し（レベルは下げない・simの安全のため）
+    // OFF: reverse item XP across level boundaries. Completion bonus remains one-time.
     delete checks[itemId];
-    p.totalXp = Math.max(0, p.totalXp - gain);
-    p.xp = Math.max(0, p.xp - gain);
+    applyXp(p,-gain);
     state.stats[it.cat] = Math.max(0, (state.stats[it.cat]||0) - gain);
     save(); render(); toast("チェックを外しました（-"+gain+"xp）");
     return;
@@ -729,23 +646,63 @@ function defaultState(){
     weekNotes:{},    // {"2026-W23": "来週の重点テキスト"}
     monthChecks:{},  // {"2026-04": {itemId:true,...}}
     monthNotes:{},   // {"2026-04": {review:"今月の所感", outlook:"翌月の見通し"}}
-    monthBonus:{}    // {"2026-04": true}  ← 月コンプボーナス受領済み
+    monthBonus:{}, practiceChecks:{}, drafts:{}, version:2
   };
 }
-function load(){
-  const raw = store.get(KEY);
-  if(raw){ try{ state = JSON.parse(raw); }catch(e){ state = defaultState(); } }
-  else state = defaultState();
-  if(!state.player) state = defaultState();
-  if(state.tab===undefined) state.tab="today";
-  if(!state.yaraka) state.yaraka=[];
-  if(!state.weekNotes) state.weekNotes={};
-  if(!state.monthChecks) state.monthChecks={};
-  if(!state.monthNotes) state.monthNotes={};
-  if(!state.monthBonus) state.monthBonus={};
+const isObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+const validDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&ymd(new Date(v+"T00:00:00"))===v;
+const validMonth=v=>typeof v==="string"&&/^\d{4}-(0[1-9]|1[0-2])$/.test(v);
+const str=(v,max=10000)=>typeof v==="string"?v.slice(0,max):"";
+const nat=(v,max=1e9)=>Number.isSafeInteger(v)&&v>=0&&v<=max?v:0;
+function normalizeMissions(a){
+ if(!Array.isArray(a)||a.length<1||a.length>3)throw Error("mission list");
+ return a.map(m=>{if(!isObj(m)||!getMission(m.id))throw Error("unknown mission");return {id:m.id,done:m.done===true,note:str(m.note)};});
 }
-function save(){ store.set(KEY, JSON.stringify(state)); }
-
+function normalizeKpt(k){return {k:str(k?.k),p:str(k?.p),t:str(k?.t)};}
+function normalizeDay(v){
+ if(!isObj(v)||!validDate(v.date)||!["active","reflect","done"].includes(v.phase))throw Error("day");
+ return {date:v.date,phase:v.phase,missions:normalizeMissions(v.missions),intention:str(v.intention,60),kpt:normalizeKpt(v.kpt),rating:nat(v.rating,5),gained:nat(v.gained),yaraka:str(v.yaraka),yarakaNext:str(v.yarakaNext)};
+}
+function normalizeState(v){
+ if(!isObj(v)||!isObj(v.player)||typeof v.setup!=="boolean"||v.version>2)throw Error("backup format");
+ const d=defaultState(),p=v.player;
+ if(!validDate(p.startDate)||!Number.isSafeInteger(p.totalXp)||p.totalXp<0||p.totalXp>1e9)throw Error("player");
+ d.setup=v.setup;
+ d.player={...d.player,name:str(p.name,12)||"たまちゃん",teacher:str(p.teacher,20),schoolType:["小","中","高","特"].includes(p.schoolType)?p.schoolType:"小",startDate:p.startDate,lastDone:validDate(p.lastDone)?p.lastDone:"",totalXp:p.totalXp};
+ for(const k of ["streak","bestStreak","daysDone","perfectDays","reflections"])d.player[k]=nat(p[k]);
+ syncXp(d.player);
+ for(const c of ORDER)d.stats[c]=nat(v.stats?.[c]);
+ d.tab=["today","records","growth","monthly","practice"].includes(v.tab)?v.tab:"today";
+ if(v.today!=null)d.today=normalizeDay(v.today);
+ if(v.tomorrow!=null)d.tomorrow=normalizeMissions(v.tomorrow);
+ function entries(value){if(value==null)return [];if(!isObj(value))throw Error("record map");return Object.entries(value);}
+ for(const [key,h] of entries(v.history)){
+  if(!validDate(key)||!isObj(h))throw Error("history");
+  const missions=Array.isArray(h.missions)&&h.missions.length===0?[]:normalizeMissions(h.missions);
+  d.history[key]={xp:nat(h.xp),doneCount:nat(h.doneCount,3),total:nat(h.total,3),missions,kpt:normalizeKpt(h.kpt),rating:nat(h.rating,5),intention:str(h.intention,60)};
+ }
+ for(const [key,n] of entries(v.weekNotes))if(/^\d{4}-W\d{1,2}$/.test(key))d.weekNotes[key]=str(n);
+ for(const [key,n] of entries(v.monthNotes))if(validMonth(key)&&isObj(n))d.monthNotes[key]={review:str(n.review),outlook:str(n.outlook)};
+ for(const [key,checks] of entries(v.monthChecks)){if(!validMonth(key)||!isObj(checks))continue;d.monthChecks[key]={};for(const it of monthData(key).items)if(checks[it.id]===true)d.monthChecks[key][it.id]=true;}
+ for(const [key,on] of entries(v.monthBonus))if(validMonth(key)&&on===true)d.monthBonus[key]=true;
+ if(Array.isArray(v.yaraka))d.yaraka=v.yaraka.filter(x=>isObj(x)&&validDate(x.date)).map(x=>({date:x.date,what:str(x.what),next:str(x.next),xp:nat(x.xp)}));
+ for(const [key,on] of entries(v.practiceChecks))if(/^(FY\d{4}|M\d{4}-\d{2}|D\d{4}-\d{2}-\d{2}|W\d{4}-W\d{1,2}|R\d{4}-\d{2})\|\d+-\d+-\d+$/.test(key)&&on===true&&Object.hasOwn(PRACTICE_BY_ID,key.split("|")[1]))d.practiceChecks[key]=true;
+ for(const [key,day] of entries(v.drafts))if(validDate(key)){const a=normalizeDay(day);if(a.date===key)d.drafts[key]=a;}
+ return d;
+}
+function load(){
+ const raw=store.get(KEY);if(!raw){state=defaultState();return;}
+ try{state=normalizeState(JSON.parse(raw));}catch(e){recoveryRaw=raw;state=defaultState();}
+}
+function storageStatus(){
+ const el=document.getElementById("storage-status");
+ if(el){el.textContent=storageFailed?"⚠ 端末に保存できません。設定からバックアップを保存してください。":"この端末に保存・個人を特定する情報は記入しないでください。";el.classList.toggle("warn",storageFailed);}
+}
+function save(){const ok=store.set(KEY,JSON.stringify(state));storageStatus();return ok;}
+function downloadBackup(raw,name){
+ const blob=new Blob([raw],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 /* ---------------------- mission generation ---------------------- */
 function pickCategories(n){
   // weight toward neglected categories (lower accumulated stat = higher chance)
@@ -760,9 +717,14 @@ function pickCategories(n){
   }
   return out;
 }
+function missionCycleAvailable(m,date=todayStr()){
+ if(!m.cycle||m.cycle==="daily")return true;
+ const key=m.cycle==="weekly"?isoWeek(date):date.slice(0,7);
+ return !Object.entries(state.history).some(([d,h])=>(m.cycle==="weekly"?isoWeek(d):d.slice(0,7))===key&&(h.missions||[]).some(x=>x.id===m.id&&x.done));
+}
 function pickMission(cat, avoidIds){
-  const list = MByCat[cat].filter(m=> !avoidIds.includes(m.id));
-  const src = list.length? list : MByCat[cat];
+  const list = MByCat[cat].filter(m=> !avoidIds.includes(m.id)&&missionCycleAvailable(m));
+  const src = list.length? list : MByCat[cat].filter(m=>!m.cycle||m.cycle==="daily");
   return src[Math.floor(Math.random()*src.length)].id;
 }
 function generateMissions(){
@@ -791,8 +753,9 @@ function recentMissionIds(){
 function rollover(){
   const t = todayStr();
   if(state.today && state.today.date===t) return; // already today
+  if(state.today&&state.today.phase!=="done"&&(state.today.missions.some(m=>m.done)||state.today.intention||Object.values(state.today.kpt||{}).some(Boolean)||state.today.yaraka||state.today.yarakaNext||state.today.rating))state.drafts[state.today.date]=state.today;
   let missions;
-  if(state.tomorrow && state.tomorrow.length) missions = state.tomorrow.map(m=>({id:m.id,done:false,note:""}));
+  if(state.tomorrow && state.tomorrow.length && state.today && shift(state.today.date,1)===t) missions = state.tomorrow.map(m=>({id:m.id,done:false,note:""}));
   else missions = generateMissions();
   state.today = { date:t, phase:"active", missions, intention:"",
                   kpt:{k:"",p:"",t:""}, rating:0, gained:0 };
@@ -943,8 +906,11 @@ function render(){
   if(state.tab==="today") html += renderToday();
   else if(state.tab==="records") html += renderRecords();
   else if(state.tab==="growth") html += renderGrowth();
-  html += '</div>';
+  else if(state.tab==="monthly") html += renderMonthly();
+  else if(state.tab==="practice") html += renderPractice();
+  html += '</div><p id="storage-status" class="storage-status" role="status"></p>';
   app.innerHTML = html;
+  storageStatus();
   // animate xp bar after paint
   requestAnimationFrame(()=>{ const b=document.querySelector(".xpbar i"); if(b) b.style.width = b.dataset.w+"%"; });
   bind();
@@ -958,8 +924,8 @@ function renderHeader(){
   const happyCls = (mood==="happy")?" happy":"";
   return ''
   + '<div class="topbar">'
-  +   '<div class="brand"><div class="logo">🥚</div><div><b>センセイのたまご</b><small class="mono">TEACHER LV.UP</small></div></div>'
-  +   '<button class="icon-btn" data-act="settings">⚙️</button>'
+  +   '<div class="brand"><div class="logo">🥚</div><div><b>先生っち</b><small>まなびたね｜先生の成長手帳</small></div></div>'
+  +   '<button class="icon-btn" data-act="settings" aria-label="設定">⚙️</button>'
   + '</div>'
   + '<div class="device">'
   +   '<div class="screen">'
@@ -976,8 +942,10 @@ function renderHeader(){
   + '</div>'
   + '<div class="tabs">'
   +   tabBtn("today","📋","今日")
-  +   tabBtn("records","📅","きろく")
-  +   tabBtn("growth","🌳","せいちょう")
+  +   tabBtn("monthly","🗓️","月の実践")
+  +   tabBtn("practice","🤝","安心づくり")
+  +   tabBtn("records","📝","記録")
+  +   tabBtn("growth","🌱","成長")
   + '</div>';
 }
 function tabBtn(id,ico,lab){
@@ -1012,9 +980,9 @@ function missionCard(m, opts){
          + (def.why? '<div class="m-why" id="why-'+m.id+'">'+esc(def.why)+'</div>':'');
   }
   const checkEl = opts.checkable
-    ? '<button class="check" data-toggle="'+opts.idx+'">'+(m.done?'✓':'')+'</button>'
+    ? '<button class="check" aria-label="ミッションの達成" aria-pressed="'+m.done+'" data-toggle="'+opts.idx+'">'+(m.done?'✓':'')+'</button>'
     : '<div class="check" style="border-style:dashed">'+c.icon+'</div>';
-  const seasonBadge = isS ? '<div class="seasonal-badge">'+esc(def.season)+'</div>' : '';
+  const seasonBadge = isS ? '<div class="seasonal-badge">'+esc(def.season)+'</div>' : def.cycle? '<div class="seasonal-badge">🤝 心理的安全性 · '+({daily:"毎日",weekly:"週ごと",monthly:"月ごと"}[def.cycle]||"")+'</div>':'';
   return '<div class="m'+(m.done?' done':'')+'">'
     + checkEl
     + '<div class="m-body">'
@@ -1032,6 +1000,7 @@ function renderActive(){
   let dots=''; for(let i=0;i<tot;i++) dots+='<i class="'+(i<done?'on':'')+'"></i>';
   const ret = isReturning()? '<div class="evo" style="margin:0 0 13px;background:#FBF4E6;border-color:#F0DBB0;color:#9a7320">🌤️ おかえりなさい。あいだが空いても大丈夫。今日できるぶんから、また始めましょう。</div>':'';
   return ret
+  + '<div class="card day-overview"><div class="day-label">'+esc(fmtJP(td.date))+' の小さな一歩</div><div class="day-count"><b>'+done+'</b> / '+tot+' 達成</div><div class="day-track"><i style="width:'+Math.round(done/tot*100)+'%"></i></div><p>全部できなくても大丈夫。できることから始めよう。</p></div>'
   + '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--indigo)">P</span><h2>今日のミッション</h2><span class="sub">Plan / 計画</span></div>'
   +   cards
@@ -1069,7 +1038,9 @@ function renderReflect(){
   +   '<div class="field"><label>💦 やってしまったこと・うまくいかなかったこと</label><textarea id="k_yaraka" rows="2" placeholder="例：叱った後にフォローを忘れた">'+esc(td.yaraka||"")+'</textarea></div>'
   +   '<div class="field"><label>→ 次にどうするか（これを書くとXPボーナス！）</label><textarea id="k_yaraka_next" rows="2" placeholder="例：翌朝、その子に声をかける">'+esc(td.yarakaNext||"")+'</textarea></div>'
   + '</div>'
-  + '<button class="ai-prompt-btn" id="ai_copy_btn"><span class="ai-ico">🤖</span>AIに相談するプロンプトをコピー</button>'
+  + '<div class="privacy-note">🔒 AI相談は初期設定では自由記述・名前を含めません。外部AIには児童・保護者・同僚を特定する情報や要配慮情報を送らないでください。</div>'
+  + '<label class="privacy-opt"><input type="checkbox" id="ai_include_notes"> 匿名化済みの振り返りも含める（任意）</label>'
+  + '<button class="ai-prompt-btn" id="ai_copy_btn"><span class="ai-ico">🤖</span>AI相談用プロンプトをコピー</button>'
   + '<div class="controls btn-row">'
   +   '<button class="btn ghost" data-act="backActive">← もどる</button>'
   +   '<button class="btn warn" style="flex:1" data-act="commit">今日を記録する 🌱</button>'
@@ -1166,8 +1137,8 @@ function renderRecords(){
   +   '<div class="cal">'+cols+'</div>'
   +   '<div class="legend">すくない <i class="cal-cell"></i><i class="cal-cell t1"></i><i class="cal-cell t2"></i><i class="cal-cell t3"></i> たくさん</div>'
   + '</div>'
-  + renderMonthly()
   + renderWeeklyReview()
+  + renderDrafts()
   + '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--ember)">📝</span><h2>ふりかえりログ</h2><span class="sub">新しい順</span></div>'
   +   log
@@ -1197,12 +1168,13 @@ function renderMonthly(){
   let items = md.items.map(it=>{
     const on = !!checks[it.id]; const c=CATS[it.cat];
     const stars="★".repeat(it.lv)+"☆".repeat(3-it.lv);
-    return '<div class="mcheck'+(on?' on':'')+'" data-mcheck="'+it.id+'" data-mk="'+vk+'">'
+    return '<button type="button" class="mcheck'+(on?' on':'')+'" aria-pressed="'+on+'" data-mcheck="'+it.id+'" data-mk="'+vk+'">'
       + '<div class="mc-box">'+(on?'✓':'')+'</div>'
       + '<span class="mc-cat">'+c.icon+'</span>'
       + '<div class="mc-body"><div class="mc-text">'+esc(it.t)+'</div>'
       + '<div class="mc-meta"><span style="color:'+c.color+'">'+c.label+'</span><span style="color:'+c.color+'">'+stars+'</span><span class="mc-xp">+'+XP[it.lv]+'xp</span></div>'
-      + '</div></div>';
+      + (it.ps?'<div class="mc-ps">🤝 心理的安全性</div>':'')
+      + '</div></button>';
   }).join('');
 
   const notes = state.monthNotes[vk] || {review:"",outlook:""};
@@ -1226,6 +1198,8 @@ function renderMonthly(){
     + '</div>'
     + (isComplete? '<div style="text-align:center"><span class="mcomplete-badge">🎖 今月のチェックリスト達成！</span></div>':'')
     + '<div class="mcheck-list">'+items+'</div>'
+    + '<button class="btn ghost" data-tab="practice">🤝 安心づくりの詳しい実践チェックへ</button>'
+    + '<p class="note">※ 完了ボーナスは各月1回。チェックを外すと項目分の経験値を戻します。</p>'
     + '<div class="month-review-area">'
     +   '<div class="mra-h">✍️ 今月の振り返り・翌月の見通し</div>'
     +   '<div class="field"><label>今月の所感（C：何が育ったか・課題は何か）</label>'
@@ -1279,7 +1253,7 @@ function renderWeeklyReview(){
     weekMap[wk].days.push(d); weekMap[wk].xp+=h.xp||0;
     (h.missions||[]).forEach(m=>{ if(m.done){ const cat=(getMission(m.id)||{}).cat; if(cat) weekMap[wk].cats[cat]=(weekMap[wk].cats[cat]||0)+1; }});
   });
-  const weeks=Object.keys(weekMap).sort().reverse().slice(0,12);
+  const weeks=Object.keys(weekMap).sort((a,b)=>weekStart(b).localeCompare(weekStart(a))).slice(0,12);
   if(!weeks.length) return '';
   const maxXp=Math.max(1,...weeks.map(w=>weekMap[w].xp));
   let rows=weeks.map(wk=>{
@@ -1434,7 +1408,7 @@ function renderSetup(){
   const egg = drawCreature(0,"idle").svg(8);
   app.innerHTML = '<div class="setup">'
   + '<div class="hero"><div class="egg" style="width:150px;margin:0 auto;filter:drop-shadow(0 8px 6px rgba(80,60,20,.18))">'+egg+'</div></div>'
-  + '<h1 class="maru">先生の「たまご」を<br>育てはじめよう</h1>'
+  + '<h1 class="maru">先生っち<br>小さな実践から成長しよう</h1>'
   + '<p class="lead">毎日3つの小さなミッションをクリアして、<br>PDCAを回しながら一緒にレベルアップ。<br>1年後、どんな先生に育つかはあなた次第。</p>'
   + '<div class="card" style="margin-top:14px">'
   +   '<div class="field"><label>育てるコの名前</label><input id="su_name" value="'+esc(setupTmp.name)+'" maxlength="12" placeholder="たまちゃん"></div>'
@@ -1444,12 +1418,16 @@ function renderSetup(){
   +     '</div></div>'
   +   '<button class="btn primary go" style="margin-top:16px" data-act="start">はじめる 🥚</button>'
   + '</div>'
-  + '<p class="note">データはこの端末のブラウザ内にだけ保存されます。<br>外部に送信されることはありません。</p>'
+  + (recoveryRaw?'<div class="privacy-note">以前のデータを読み取れませんでした。新規開始の前に保管してください。<button class="btn ghost" id="recovery_export">元のデータを保存</button></div>':'')
+  + '<p class="note">記録はこのブラウザ内に保存されます。<br>個人を特定する情報は記録しないでください。</p>'
   + '</div>';
   // bind setup
   app.querySelectorAll("[data-school]").forEach(b=> b.onclick=()=>{ setupTmp.school=b.dataset.school; renderSetup(); });
   const nm=document.getElementById("su_name"); if(nm) nm.oninput=e=> setupTmp.name=e.target.value;
+  const re=document.getElementById("recovery_export");if(re)re.onclick=()=>downloadBackup(recoveryRaw,"teacherchi-recovery.json");
   const sb=app.querySelector('[data-act="start"]'); if(sb) sb.onclick=()=>{
+    if(recoveryRaw&&!confirm("元のデータを上書きして新しく始めますか？先にバックアップを保存してください。"))return;
+    recoveryRaw=null;
     state.player.name = (setupTmp.name||"たまちゃん").trim() || "たまちゃん";
     state.player.schoolType = setupTmp.school;
     state.player.startDate = todayStr();
@@ -1461,9 +1439,11 @@ function renderSetup(){
    ACTIONS / BINDING
    ============================================================ */
 function bind(){
-  app.querySelectorAll("[data-tab]").forEach(b=> b.onclick=()=>{ state.tab=b.dataset.tab; _flash=null; save(); render(); });
+  app.querySelectorAll("[data-tab]").forEach(b=>{b.setAttribute("aria-current",state.tab===b.dataset.tab?"page":"false");b.onclick=()=>{persistInputs();state.tab=b.dataset.tab;_flash=null;save();render();};});
+  app.querySelectorAll("input:not([type=checkbox]),textarea").forEach(el=>el.addEventListener("input",persistInputs));
+  bindPractice();
   const map={
-    settings:openSettings, reroll:rerollToday, goReflect:goReflect, backActive:()=>{ saveActiveInputs(); state.today.phase="active"; save(); render(); },
+    settings:()=>{persistInputs();openSettings();}, reroll:rerollToday, goReflect:goReflect, backActive:()=>{ persistInputs(); state.today.phase="active"; save(); render(); },
     commit:commitDay, setupTmr:()=>{ state.tomorrow=generateMissions(); save(); render(); },
     rerollTmr:()=>{ state.tomorrow=generateMissions(); save(); render(); },
     rerollDone:()=>{}, 
@@ -1486,7 +1466,7 @@ function bind(){
   // 月次チェック（XP連動）
   app.querySelectorAll("[data-mcheck]").forEach(b=> b.onclick=()=>{ toggleMonthCheck(b.dataset.mk, b.dataset.mcheck); });
   // 月ナビ
-  app.querySelectorAll("[data-mnav]").forEach(b=> b.onclick=()=>{ if(b.disabled) return; viewMonthKey=b.dataset.mnav; render(); });
+  app.querySelectorAll("[data-mnav]").forEach(b=> b.onclick=()=>{ if(b.disabled) return; persistInputs();viewMonthKey=b.dataset.mnav; render(); });
   // 月次レビュー保存
   app.querySelectorAll("[data-msave]").forEach(b=> b.onclick=()=>{
     const mk=b.dataset.msave;
@@ -1494,28 +1474,22 @@ function bind(){
     state.monthNotes[mk]={ review:(rev?rev.value.trim():""), outlook:(out?out.value.trim():"") };
     save(); toast("今月の振り返りを保存しました 📅");
   });
-  // AIプロンプトコピーボタン
   const aib=document.getElementById("ai_copy_btn");
-  if(aib) aib.onclick=()=>{
-    const text=buildAIPrompt();
-    navigator.clipboard.writeText(text).then(()=>{
-      aib.classList.add("copied");
-      aib.innerHTML='<span class="ai-ico">✅</span>コピーしました！Claude.aiに貼り付けてください';
-      toast("プロンプトをコピーしました 🤖");
-      setTimeout(()=>{
-        aib.classList.remove("copied");
-        aib.innerHTML='<span class="ai-ico">🤖</span>AIに相談するプロンプトをコピー';
-      }, 3000);
-    }).catch(()=>{
-      // clipboard API が使えない環境（http等）のフォールバック
-      const ta=document.createElement("textarea");
-      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
-      document.body.appendChild(ta); ta.select();
-      document.execCommand("copy"); document.body.removeChild(ta);
-      toast("プロンプトをコピーしました 🤖");
-    });
+  if(aib)aib.onclick=async()=>{
+    const include=document.getElementById("ai_include_notes")?.checked===true;
+    if(include&&!confirm("個人名・学校名・健康情報・個別の事案などが含まれていないことを確認しましたか？"))return;
+    const prompt=buildAIPrompt(include);
+    try{if(!navigator.clipboard?.writeText)throw Error("clipboard unavailable");await navigator.clipboard.writeText(prompt);toast("プロンプトをコピーしました");}
+    catch(e){const ta=document.createElement("textarea");ta.value=prompt;ta.style.position="fixed";ta.style.opacity="0";document.body.append(ta);ta.select();let copied=false;try{copied=document.execCommand("copy");}catch{}finally{ta.remove();}if(copied)toast("プロンプトをコピーしました");else window.prompt("手動でコピーしてください。",prompt);}
   };
   // tomorrow done-screen rerollTmr handled; setupTmr handled
+}
+function persistInputs(){
+  if(!state?.setup)return;
+  if(state.today){saveActiveInputs();saveKpt();}
+  app.querySelectorAll("textarea[id^='wn_']").forEach(el=>{state.weekNotes[el.id.slice(3)]=el.value;});
+  app.querySelectorAll("textarea[id^='mrev_']").forEach(el=>{const key=el.id.slice(5),out=document.getElementById("mout_"+key);state.monthNotes[key]={review:el.value,outlook:out?.value||""};});
+  save();
 }
 function saveActiveInputs(){
   const el=document.getElementById("intention"); if(el) state.today.intention=el.value;
@@ -1527,9 +1501,9 @@ function saveKpt(){
   if(yw) state.today.yaraka=yw.value; if(yn) state.today.yarakaNext=yn.value;
 }
 
-function buildAIPrompt(){
+function buildAIPrompt(includeNotes=false){
   // 最新の入力を確実に取り込む
-  saveKpt();
+  persistInputs();
   const td=state.today, p=state.player;
   const schoolLabel={小:"小学校",中:"中学校",高:"高校",特:"特別支援学校"}[p.schoolType||"小"]||"小学校";
   const stars=td.rating? "★".repeat(td.rating)+"☆".repeat(5-td.rating) : "（未評価）";
@@ -1539,17 +1513,17 @@ function buildAIPrompt(){
     return (m.done ? "✅" : "☐") + " " + def.t;
   }).join("\n");
 
-  const k=td.kpt||{};
+  const k=includeNotes?(td.kpt||{}):{};
   const kLine   = (k.k||"").trim() || "（未記入）";
   const pLine   = (k.p||"").trim() || "（未記入）";
   const tLine   = (k.t||"").trim() || "（未記入）";
-  const yLine   = (td.yaraka||"").trim();
-  const ynLine  = (td.yarakaNext||"").trim();
-  const intention = (td.intention||"").trim();
+  const yLine=includeNotes?(td.yaraka||"").trim():"";
+  const ynLine=includeNotes?(td.yarakaNext||"").trim():"";
+  const intention=includeNotes?(td.intention||"").trim():"";
 
   let prompt =
 `あなたは${schoolLabel}教師のメンターです。
-以下は私（${schoolLabel}教師・${p.name}）の本日の振り返りです。
+以下は私（${schoolLabel}教師）の本日の振り返りです。
 明日への具体的なアドバイスを1つだけ、短く（3〜5文で）教えてください。
 アドバイスは実践しやすい「小さな一手」にしてください。
 
@@ -1576,12 +1550,13 @@ ${tLine}`;
   prompt += `\n\n【今日の満足度】${stars}`;
   return prompt;
 }
-function rerollToday(){ saveActiveInputs(); state.today.missions=generateMissions(); save(); render(); toast("ミッションを引き直しました🎲"); }
+function rerollToday(){ persistInputs();if(state.today.missions.some(m=>m.done)&&!confirm("達成済みのチェックも消えます。引き直しますか？"))return; state.today.missions=generateMissions(); save(); render(); toast("ミッションを引き直しました🎲"); }
 function goReflect(){ saveActiveInputs(); state.today.phase="reflect"; save(); render(); }
 
 function commitDay(){
-  saveKpt();
+  persistInputs();
   const td=state.today, p=state.player;
+  if(td.phase==="done"||Object.hasOwn(state.history,td.date)){toast("この日は記録済みです");return;}
   const doneM = td.missions.filter(m=>m.done);
   if(doneM.length===0 && !td.kpt.k && !td.kpt.p && !td.kpt.t){
     if(!confirm("まだクリアしたミッションも振り返りもありません。このまま記録しますか？")) return;
@@ -1596,7 +1571,7 @@ function commitDay(){
   let reflBonus=0; ["k","p","t"].forEach(f=>{ if((td.kpt[f]||"").trim()) reflBonus+=5; });
   if(reflBonus>0){ lines.push(["ふりかえり ボーナス",reflBonus]); }
   // やらかし記録があればボーナス
-  if((td.yaraka||"").trim()){ reflBonus+=5; lines.push(["やらかし記録 ボーナス",5]); }
+  if((td.yaraka||"").trim()&&(td.yarakaNext||"").trim()){ reflBonus+=5; lines.push(["やらかし記録 ボーナス",5]); }
   // streak (effective)
   let es = effStreak();
   const willStreak = (p.lastDone===shift(td.date,-1)) ? es+1 : (p.lastDone===td.date? es : 1);
@@ -1648,6 +1623,7 @@ const modalRoot=document.getElementById("modal-root");
 let pickerFilter="all";
 function openPicker(idx, mode){
   pickerFilter="all";
+  persistInputs();
   const cur = (mode==="t"? state.tomorrow : state.today.missions)[idx];
   renderPicker(idx, mode, cur.id);
 }
@@ -1665,10 +1641,10 @@ function renderPicker(idx, mode, curId){
   let items=pool.map(m=>{ const c=CATS[m.cat]; const isCur=m.id===curId; const used=usedIds.includes(m.id)&&!isCur;
     const stars="★".repeat(m.lv);
     const sb = m.season?'<span style="font-size:10px;color:#9a6010;background:#FFF0CC;border-radius:8px;padding:1px 6px;margin-left:5px">'+esc(m.season)+'</span>':'';
-    return '<div class="pick'+(isCur?' cur':'')+'" data-pick="'+m.id+'" style="'+(used?'opacity:.4':'')+'">'
+    return '<button type="button" class="pick'+(isCur?' cur':'')+'" data-pick="'+m.id+'"'+(used?' disabled':'')+' style="'+(used?'opacity:.4':'')+'">'
       + '<span class="cat-chip" style="background:'+c.color+';align-self:flex-start">'+c.icon+'</span>'
       + '<div style="flex:1"><div class="ptext">'+esc(m.t)+'</div>'
-      + '<div style="font-size:11px;color:var(--ink-faint);margin-top:2px">'+c.label+sb+'　<span style="color:'+c.color+'">'+stars+'</span>'+(used?'　（選択中の別ミッション）':'')+'</div></div></div>';
+      + '<div style="font-size:11px;color:var(--ink-faint);margin-top:2px">'+c.label+sb+'　<span style="color:'+c.color+'">'+stars+'</span>'+(used?'　（選択中の別ミッション）':'')+'</div></div></button>';
   }).join('');
   modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet" id="sheet">'
     + '<button class="sheet-close" id="pclose">とじる</button>'
@@ -1682,12 +1658,16 @@ function renderPicker(idx, mode, curId){
   modalRoot.querySelectorAll("[data-f]").forEach(b=> b.onclick=()=>{ pickerFilter=b.dataset.f; renderPicker(idx,mode,curId); });
   modalRoot.querySelectorAll("[data-pick]").forEach(b=> b.onclick=()=>{
     const id=b.dataset.pick;
+    if(usedIds.includes(id)&&id!==curId)return;
+    if(id===curId){closeModal();return;}
+    if(mode!=="t"&&arr[idx].done&&!confirm("達成済みのミッションを変更しますか？"))return;
     if(mode==="t") state.tomorrow[idx]={id,done:false,note:""};
     else { if(state.today.phase==="active") saveActiveInputs(); state.today.missions[idx]={id,done:false,note:""}; }
     save(); closeModal(); render();
   });
 }
 function closeModal(){ modalRoot.innerHTML=""; }
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modalRoot.innerHTML)closeModal();});
 
 /* ---------- settings modal ---------- */
 function openSettings(){
@@ -1713,20 +1693,22 @@ function openSettings(){
     state.player.teacher=document.getElementById("set_teacher").value.trim();
     save(); closeModal(); render(); toast("保存しました");
   };
-  document.getElementById("set_export").onclick=()=>{
-    const blob=new Blob([JSON.stringify(state)],{type:"application/json"});
-    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
-    a.download="sensei-egg-backup-"+todayStr()+".json"; a.click();
-  };
-  document.getElementById("set_import").onclick=()=> document.getElementById("set_file").click();
-  document.getElementById("set_file").onchange=e=>{
-    const f=e.target.files[0]; if(!f) return; const r=new FileReader();
-    r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d&&d.player){ state=d; save(); closeModal(); render(); toast("読み込みました"); } else toast("ファイル形式が違います"); }catch(err){ toast("読み込みに失敗しました"); } };
-    r.readAsText(f);
+  document.getElementById("set_export").onclick=()=>{persistInputs();downloadBackup(JSON.stringify(state,null,2),"teacherchi-backup-"+todayStr()+".json");};
+  document.getElementById("set_import").onclick=()=>document.getElementById("set_file").click();
+  document.getElementById("set_file").onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;
+    if(f.size>10*1024*1024){toast("ファイルが大きすぎます（10MBまで）");return;}
+    try{const next=normalizeState(JSON.parse(await f.text()));
+      if(!confirm("現在の記録を上書きします。先にバックアップを保存しましたか？"))return;
+      const before=state;
+      if(!store.set(KEY,JSON.stringify(next))){store.set(KEY,JSON.stringify(before));storageStatus();toast("端末に保存できないため読み込みを中止しました");return;}
+      state=next;viewMonthKey=null;_flash=null;closeModal();render();toast("読み込みました");
+    }catch(err){toast("対応するバックアップ形式ではありません。元の記録は変更していません。");}
   };
   document.getElementById("set_reset").onclick=()=>{
     if(confirm("本当に全データを削除して最初からやり直しますか？この操作は元に戻せません。")){
-      store.del(KEY); state=defaultState(); _flash=null; closeModal(); render();
+      if(!store.del(KEY)){storageStatus();toast("削除できませんでした");return;}
+      state=defaultState();viewMonthKey=null;_flash=null;closeModal();render();
     }
   };
 }
@@ -1741,6 +1723,58 @@ function toast(msg){
 /* ---------- util ---------- */
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
+
+/* Psychological safety practice */
+let practiceFilter="all",practiceScope="all",practiceMore=false,practiceSearch="";
+function practiceYear(date){return Number(date.slice(0,4))-(Number(date.slice(5,7))<4?1:0);}
+function practiceKey(it,date,review=false){
+ const month=date.slice(0,7);
+ if(review)return "R"+month+"|"+it.id;
+ if(it.type==="setup")return "FY"+practiceYear(date)+"|"+it.id;
+ if(it.type==="routine"&&it.cycle==="daily")return "D"+date+"|"+it.id;
+ if(it.type==="routine"&&it.cycle==="weekly")return "W"+isoWeek(date)+"|"+it.id;
+ return "M"+month+"|"+it.id;
+}
+function practiceEntries(date){
+ const month=Number(date.slice(5,7)),out=[];
+ for(const it of PRACTICE.items){
+  if(it.months.includes(month))out.push({it,key:practiceKey(it,date),review:false});
+  if(it.type==="setup"&&it.reviewMonths?.includes(month))out.push({it,key:practiceKey(it,date,true),review:true});
+ }
+ return out;
+}
+function renderPractice(){
+ const date=todayStr(),all=practiceEntries(date),checked=all.filter(x=>state.practiceChecks[x.key]).length;
+ const match=all.filter(({it,review})=>(practiceFilter==="all"||practiceFilter===(review?"review":it.type))&&(practiceScope==="all"||practiceScope===it.scope)&&(practiceMore||it.core||practiceSearch)&&(!practiceSearch||(it.text+" "+it.block+" "+(it.prep||"")).includes(practiceSearch)));
+ const labels={setup:"仕込み",routine:"日常",review:"見直し"},cycles={daily:"毎日",weekly:"毎週",monthly:"毎月"};
+ const groups=PRACTICE.categories.map(cat=>{
+  const list=match.filter(x=>x.it.cat===cat.id);if(!list.length)return "";
+  return '<div class="card practice-group"><h2>'+esc(cat.name)+'</h2><p class="note">'+esc(cat.subtitle)+'</p>'+list.map(({it,key,review})=>{
+   const on=!!state.practiceChecks[key];
+   return '<button type="button" class="mcheck practice-row'+(on?' on':'')+'" data-practice-key="'+esc(key)+'" aria-pressed="'+on+'"><span class="mc-box">'+(on?'✓':'')+'</span><span class="mc-body"><span class="practice-block">'+esc(it.block)+'</span><span class="mc-text">'+(review?'見直す：':'')+esc(it.text)+'</span><span class="mc-meta">'+(review?'見直し':labels[it.type])+' · '+(it.scope==="grade"?'学年':'学級')+(it.cycle?' · '+cycles[it.cycle]:'')+'</span>'+(it.prep?'<span class="practice-prep">準備：'+esc(it.prep)+'</span>':'')+'</span></button>';
+  }).join("")+'</div>';
+ }).join("");
+ const buttons=(key,options,selected)=>'<div class="practice-filters">'+options.map(([v,t])=>'<button type="button" data-'+key+'="'+v+'" aria-pressed="'+(selected===v)+'" class="'+(selected===v?'on':'')+'">'+t+'</button>').join("")+'</div>';
+ return '<div class="card day-overview"><div class="day-label">🤝 心理的安全性のある学級・学年づくり</div><div class="day-count"><b>'+checked+'</b> / '+all.length+' 今月の対象・本日周期の達成</div><div class="day-track"><i style="width:'+(all.length?Math.round(checked/all.length*100):0)+'%"></i></div><p>全117項目から今の時期に必要な実践を表示。年度・日・週・月の周期で管理します。経験値には加算しません。</p></div>'
+ +'<div class="card"><div class="field"><label for="practice-query">実践を探す</label><input id="practice-query" value="'+esc(practiceSearch)+'" placeholder="例：学級目標、発言、準備" maxlength="80"></div>'
+ +'<button class="btn ghost" data-practice-search>検索</button>'
+ +buttons("practice-filter",[["all","すべて"],["setup","仕込み"],["routine","日常"],["review","見直し"]],practiceFilter)
+ +buttons("practice-scope",[["all","学級・学年"],["class","学級"],["grade","学年"]],practiceScope)
+ +'<div class="controls"><button class="btn ghost" data-practice-more aria-pressed="'+practiceMore+'">'+(practiceMore?'基本項目のみ':'詳しい項目も表示')+'</button></div><p class="note">'+match.length+'件表示 · 学年用もこの端末内の自己記録です。自動同期しません。</p></div>'
+ +(groups||'<div class="card empty">該当する実践がありません。フィルターを変えてみてください。</div>');
+}
+function bindPractice(){
+ app.querySelectorAll("[data-practice-key]").forEach(b=>b.onclick=()=>{const key=b.dataset.practiceKey;if(!practiceEntries(todayStr()).some(x=>x.key===key))return;if(state.practiceChecks[key])delete state.practiceChecks[key];else state.practiceChecks[key]=true;save();render();});
+ app.querySelectorAll("[data-practice-filter]").forEach(b=>b.onclick=()=>{practiceFilter=b.dataset.practiceFilter;render();});
+ app.querySelectorAll("[data-practice-scope]").forEach(b=>b.onclick=()=>{practiceScope=b.dataset.practiceScope;render();});
+ const more=app.querySelector("[data-practice-more]");if(more)more.onclick=()=>{practiceMore=!practiceMore;render();};
+ const q=document.getElementById("practice-query"),search=app.querySelector("[data-practice-search]");
+ if(q&&search){const go=()=>{practiceSearch=q.value.trim();render();};search.onclick=go;q.onkeydown=e=>{if(e.key==="Enter")go();};}
+}
+function renderDrafts(){
+ const list=Object.values(state.drafts).sort((a,b)=>b.date.localeCompare(a.date));if(!list.length)return "";
+ return '<div class="card"><h2>途中の記録</h2><p class="note">確定しなかった日次記録。経験値には加算していません。</p>'+list.map(d=>'<details class="draft"><summary>'+esc(d.date)+' · '+d.missions.filter(m=>m.done).length+'/'+d.missions.length+' 達成</summary>'+d.missions.map(m=>'<p>'+(m.done?'✓ ':'□ ')+esc(getMission(m.id)?.t||"")+'</p>').join("")+[['目標',d.intention],['Keep',d.kpt.k],['Problem',d.kpt.p],['Try',d.kpt.t],['できなかったこと',d.yaraka],['次の一手',d.yarakaNext]].filter(x=>x[1]).map(x=>'<p><b>'+x[0]+'</b>：'+esc(x[1])+'</p>').join("")+'</details>').join("")+'</div>';
+}
 /* ---------- init ---------- */
 load();
 render();
