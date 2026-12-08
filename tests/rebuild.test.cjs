@@ -34,3 +34,20 @@ test("navigation preserves prior tab and defaults to home for new or invalid tab
 test("CTA and reflection rendering preserve role labels and accessible task state",()=>{
  assert.equal(run("(()=>{state=defaultState();state.setup=true;state.profile=normalizeProfile({course:'middle',role:'coordinator',load:'2',focus:'team'});state.today={date:todayStr(),phase:'active',missions:generateMissions(),intention:'',kpt:{k:'',p:'',t:''},rating:0,gained:0};const work=renderToday();state.tab='records';return work.includes('主任・校務分掌')&&work.includes('2件')&&work.includes('未達成：')&&work.includes('振り返りを書く')&&renderHeader().includes('mini-player')&&!renderHeader().includes('class=\"device\"')})()"),true);
 });
+
+
+test("evolution unlock is based on distinct finalized daily missions, not XP or monthly checks",()=>{
+ assert.equal(run("(()=>{const s=defaultState();s.stats.jugyo=1000;s.monthChecks['2026-04']={m04e:true};s.history['2026-04-01']={missions:[{id:'j1',done:true},{id:'j2',done:true},{id:'j3',done:false}]};s.history['2026-04-02']={missions:[{id:'j1',done:true}]};s.evolution='jugyo';if(evolutionProgress(s).jugyo!==2||activeEvolution(s)!=='base')return false;s.history['2026-04-03']={missions:[{id:'j3',done:true}]};return evolutionProgress(s).jugyo===3&&activeEvolution(s)==='jugyo'&&evolutionName(s)===EVOLUTIONS.jugyo.name})()"),true);
+});
+test("legacy evolution defaults and annual memo migration",()=>{
+ assert.equal(run("(()=>{let d=defaultState();delete d.evolution;delete d.portfolioNotes;const a=normalizeState(d);if(a.evolution!=='base'||Object.keys(a.portfolioNotes).length!==0)return false;d.portfolioNotes={'2026':{goal:'test',learning:'learn',next:'next'}};d.evolution='jugyo';d.tab='portfolio';const b=normalizeState(d);return b.evolution==='base'&&b.tab==='portfolio'&&b.portfolioNotes['2026'].learning==='learn'})()"),true);
+});
+test("fiscal year boundaries and aggregation with daily and monthly XP separated",()=>{
+ assert.equal(run("(()=>{const s=defaultState();s.history['2026-03-31']={xp:99,missions:[{id:'j1',done:true}],kpt:{k:'before'}};s.history['2026-04-01']={xp:25,missions:[{id:'j1',done:true},{id:'j2',done:false}],kpt:{k:'ok'}};s.history['2027-03-31']={xp:10,missions:[{id:'j1',done:true}],kpt:{}};s.history['2027-04-01']={xp:99,missions:[{id:'j1',done:true}],kpt:{}};s.monthChecks['2026-04']={m04e:true};s.monthBonus['2026-04']=true;const p=portfolioSummary(s,2026),xp=XP[monthData('2026-04').items.find(x=>x.id==='m04e').lv];return p.months.length===12&&p.months[0].key==='2026-04'&&p.months[11].key==='2027-03'&&p.totals.days===2&&p.totals.completed===2&&p.totals.planned===3&&p.totals.reflections===1&&p.totals.dailyXp===35&&p.totals.monthXp===xp&&p.totals.bonusXp===40&&p.cats.jugyo===20+xp})()"),true);
+});
+test("portfolio CSV only contains numeric aggregate data, no free notes or names",()=>{
+ assert.equal(run("(()=>{const s=defaultState();s.player.name='SECRET_NAME';s.portfolioNotes['2026']={goal:'SECRET_GOAL'};s.history['2026-04-01']={xp:10,missions:[{id:'j1',done:true}],kpt:{k:'SECRET_NOTE'}};const csv=portfolioCSV(portfolioSummary(s,2026));return csv.startsWith('\\uFEFF')&&csv.split('\\r\\n').length===13&&!csv.includes('SECRET')&&csv.includes('2026-04')})()"),true);
+});
+test("report rendering provides print, CSV and memo controls without including names",()=>{
+ assert.equal(run("(()=>{state=defaultState();state.setup=true;state.player.name='SECRET_NAME';const html=renderPortfolio();return html.includes('年間成長ポートフォリオ')&&html.includes('printPortfolio')&&html.includes('exportPortfolio')&&html.includes('pf_goal')&&html.includes('portfolio-report')&&!html.includes('SECRET_NAME')})()"),true);
+});
