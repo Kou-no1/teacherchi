@@ -504,7 +504,7 @@ function activeSeasonal(){
   const today = todayStr().slice(5).replace("-","");
   return SEASONAL.filter(m=>{ const f=m.from, t=m.to; if(f<=t) return today>=f&&today<=t; return today>=f||today<=t; });
 }
-function getMission(id){return Object.hasOwn(MById,id)?MById[id]:Object.hasOwn(SById,id)?SById[id]:undefined;}
+function getMission(id){return typeof id!=="string"?undefined:Object.hasOwn(MById,id)?MById[id]:Object.hasOwn(SById,id)?SById[id]:undefined;}
 
 /* ============================================================
    12か月 学級経営チェックリスト（4月始まり）
