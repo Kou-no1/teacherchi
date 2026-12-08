@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>先生っち｜先生の成長手帳 by まなびたね</title>
 <meta name="description" content="今日の小さな実践から、先生としての成長を記録する育成型研修手帳。">
-<meta name="theme-color" content="#2f3b66">
+<meta name="theme-color" content="#285d4b">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -395,10 +400,24 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
 .portfolio-controls h1{font-size:21px;margin:12px 0 4px}.portfolio-report h2{font-size:20px;color:var(--cta-ink);margin:0}.portfolio-report h3{font-size:15px;margin:18px 0 8px}.portfolio-report>p{font-size:12px;color:var(--ink-soft)}.portfolio-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.portfolio-metrics>div{background:#f0f3f8;border:1px solid var(--line);border-radius:12px;padding:12px}.portfolio-metrics b,.portfolio-metrics small{display:block}.portfolio-metrics b{font-size:23px;color:var(--cta-ink)}.portfolio-metrics small{font-size:11px;color:var(--ink-soft)}.portfolio-bar{display:grid;grid-template-columns:minmax(78px,auto) 1fr 70px;gap:8px;align-items:center;font-size:12px;margin:8px 0}.portfolio-bar>span:last-child{text-align:right}.portfolio-table-wrap{overflow-x:auto}.portfolio-table{border-collapse:collapse;width:100%;font-size:11px;table-layout:fixed}.portfolio-table th,.portfolio-table td{padding:7px 3px;border-bottom:1px solid var(--line);text-align:center;overflow-wrap:anywhere}.portfolio-table thead{background:#eef1f5}.portfolio-table tbody th{font-weight:700}.portfolio-actions{display:grid;grid-template-columns:1fr;gap:8px}.portfolio-notes h2{font-size:16px}.portfolio-notes textarea{width:100%}#portfolio-print-notes p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
 @media(min-width:768px){.evo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.portfolio-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.portfolio-table{font-size:13px}}
 @media print{body.printing-portfolio{background:white!important;padding:0!important}body.printing-portfolio .wrap{max-width:none;padding:0;margin:0}body.printing-portfolio .topbar,body.printing-portfolio .mini-player,body.printing-portfolio nav,body.printing-portfolio .portfolio-controls,body.printing-portfolio .portfolio-notes,body.printing-portfolio #storage-status,body.printing-portfolio #toast{display:none!important}body.printing-portfolio #main-view{margin:0;animation:none}body.printing-portfolio #portfolio-report{box-shadow:none;border:0;padding:0;color:#111}body.printing-portfolio .portfolio-metrics>div{border:1px solid #aaa}body.printing-portfolio .portfolio-table-wrap{overflow:visible}body.printing-portfolio .portfolio-table tr{break-inside:avoid}body.printing-portfolio #portfolio-report{print-color-adjust:exact;-webkit-print-color-adjust:exact}body.printing-portfolio .portfolio-bar .preview-meter{border:1px solid #aaa}body.printing-portfolio h3{break-after:avoid}}
+/* PWA controls remain secondary and never cover the primary CTA. */
+.pwa-panel{max-width:960px;margin:12px auto 0;padding:0 12px;color:var(--ink-soft);font-size:12px}
+.pwa-panel[hidden],.pwa-panel [hidden]{display:none!important}
+.pwa-status{margin:0 0 5px;text-align:center}.pwa-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pwa-actions button{min-height:48px;font-size:12px}.pwa-guide{padding:10px;border:1px solid var(--cta-border);border-radius:12px;background:#fff;line-height:1.6}
+@media print{.pwa-panel{display:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<footer id="pwa-panel" class="pwa-panel" hidden>
+ <p id="pwa-status" class="pwa-status" role="status" aria-live="polite"></p>
+ <div class="pwa-actions">
+  <button type="button" class="btn ghost" id="pwa-install" hidden>ホーム画面に追加する</button>
+  <button type="button" class="btn ghost" id="pwa-update" hidden>新しい版を適用する</button>
+ </div>
+ <p id="pwa-guide" class="pwa-guide" hidden>iPhone・iPadはSafariの共有メニューから「ホーム画面に追加」。AndroidやPCは対応ブラウザのインストールメニューをご利用ください。追加できないブラウザでも通常のWeb版を使えます。記録はブラウザや端末ごとの保存です。移行前にJSONバックアップを取ってください。</p>
+</footer>
 <div id="modal-root"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1982,5 +2001,6 @@ function printPortfolio(){
 load();
 render();
 </script>
+<script src="./pwa.js" defer></script>
 </body>
 </html>
