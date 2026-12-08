@@ -25,6 +25,12 @@ test("seasonal missions use target date and cycle excludes already completed mis
  assert.equal(run("activeSeasonal('2026-12-08').some(m=>m.id==='se15')&&!activeSeasonal('2026-12-08').some(m=>m.id==='se01')&&activeSeasonal('2027-04-01').some(m=>m.id==='se01')"),true);
  assert.equal(run("(()=>{state=defaultState();state.history['2026-12-07']={missions:[{id:'ps2',done:true}]};return !missionCycleAvailable(getMission('ps2'),'2026-12-08')&&missionCycleAvailable(getMission('ps2'),'2026-12-14')})()"),true);
 });
-test("home rendering and compact navigation include profile and quick links",()=>{
- assert.equal(run("(()=>{state=defaultState();state.setup=true;state.profile=normalizeProfile({course:'middle',role:'coordinator',load:'2',focus:'team'});state.today={date:todayStr(),phase:'active',missions:generateMissions(),intention:'',kpt:{k:'',p:'',t:''},rating:0,gained:0};const home=renderHeader()+renderToday();state.tab='records';return home.includes('主任・校務分掌')&&home.includes('目的から選ぶ')&&home.includes('2件')&&renderHeader().includes('mini-player')&&!renderHeader().includes('class=\"device\"')})()"),true);
+test("home primary CTA changes with progress, has five unique entry cards",()=>{
+ assert.equal(run("(()=>{state=defaultState();state.setup=true;state.profile=normalizeProfile({course:'middle',role:'coordinator',load:'2',focus:'team'});state.today={date:todayStr(),phase:'active',missions:generateMissions(),intention:'',kpt:{k:'',p:'',t:''},rating:0,gained:0};const home=renderHome();if(!home.includes('今日の実践をチェックする')||!home.includes('目的から選ぶ')||!home.includes('mission-preview')||!home.includes('mini-kpt')||((home.match(/data-tab=/g)||[]).length!==5))return false;state.today.phase='reflect';if(!renderHome().includes('振り返りの続きを書く'))return false;state.today.phase='done';return renderHome().includes('明日の実践を準備する')})()"),true);
+});
+test("navigation preserves prior tab and defaults to home for new or invalid tab",()=>{
+ assert.equal(run("(()=>{const d=defaultState();if(d.tab!=='home')return false;d.tab='records';if(normalizeState(d).tab!=='records')return false;d.tab='invalid';return normalizeState(d).tab==='home'})()"),true);
+});
+test("CTA and reflection rendering preserve role labels and accessible task state",()=>{
+ assert.equal(run("(()=>{state=defaultState();state.setup=true;state.profile=normalizeProfile({course:'middle',role:'coordinator',load:'2',focus:'team'});state.today={date:todayStr(),phase:'active',missions:generateMissions(),intention:'',kpt:{k:'',p:'',t:''},rating:0,gained:0};const work=renderToday();state.tab='records';return work.includes('主任・校務分掌')&&work.includes('2件')&&work.includes('未達成：')&&work.includes('振り返りを書く')&&renderHeader().includes('mini-player')&&!renderHeader().includes('class=\"device\"')})()"),true);
 });
