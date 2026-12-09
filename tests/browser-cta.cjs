@@ -210,6 +210,41 @@ const server=http.createServer((req,res)=>{
    await page.evaluate(()=>window.dispatchEvent(new Event("afterprint")));
    await overflow();
    await page.screenshot({path:path.join(out,"after-annual-plan-"+width+".png"),fullPage:true});
+   await page.locator('[data-act="openTrainingMeeting"]').click();
+   assert.equal(await page.locator('#meeting-title').inputValue(),"Custom April theme");
+   assert.equal(await page.locator('#meeting-goal').inputValue(),"A small improvement");
+   await page.locator('#meeting-step-1').fill("Edited agenda step");
+   await page.locator('#meeting-review-learning').fill("PRIVATE_FACILITATOR_QA");
+   await page.locator('[data-meeting-preset="60"]').click();
+   assert.equal(await page.locator('#meeting-total').innerText(),"60");
+   assert.equal(await page.locator('#meeting-step-1').inputValue(),"Edited agenda step");
+   await page.locator('#meeting-min-0').fill("10");
+   assert.equal(await page.locator('#meeting-total').innerText(),"65");
+   await page.locator('#meeting-question-0').fill("Public discussion question");
+   await page.locator('[data-meeting-held="true"]').click();
+   await page.reload();
+   assert.equal(await page.locator('#meeting-review-learning').inputValue(),"PRIVATE_FACILITATOR_QA");
+   assert.equal(await page.locator('#meeting-question-0').inputValue(),"Public discussion question");
+   assert.match(await page.locator('.meeting-status').innerText(),/実施済み/);
+   await page.evaluate(()=>{window.print=()=>{};});
+   for(const [act,visible,hidden] of [["printMeetingAgenda","#meeting-agenda-print","#meeting-worksheet-print"],["printMeetingWorksheet","#meeting-worksheet-print","#meeting-agenda-print"]]){
+    page.once("dialog",d=>d.accept());await page.locator('[data-act="'+act+'"]').click();
+    await page.emulateMedia({media:"print"});
+    assert.equal(await page.locator(visible).isVisible(),true);
+    assert.equal(await page.locator(hidden).isVisible(),false);
+    assert.equal(await page.locator('.meeting-review').isVisible(),false);
+    assert.ok(!(await page.locator('#meeting-print-output').innerText()).includes("PRIVATE_FACILITATOR_QA"));
+    if(width===390)await page.pdf({path:path.join(out,act+"-390.pdf"),format:"A4",printBackground:true});
+    await page.emulateMedia({media:"screen"});await page.evaluate(()=>window.dispatchEvent(new Event("afterprint")));
+   }
+   await overflow();
+   await page.screenshot({path:path.join(out,"after-meeting-"+width+".png"),fullPage:true});
+   await page.locator('[data-act="backFromTrainingMeeting"]').click();
+   assert.equal(await page.locator('#annual-month-theme').inputValue(),"Custom April theme");
+   await page.locator('#annual-month-theme').fill("Changed annual theme");
+   await page.locator('[data-act="openTrainingMeeting"]').click();
+   assert.equal(await page.locator('#meeting-title').inputValue(),"Custom April theme");
+   assert.equal(await page.locator('#meeting-review-learning').inputValue(),"PRIVATE_FACILITATOR_QA");
    await page.locator(".brand-home").click();
    await page.locator(".action-primary").click();
    await page.locator("[data-toggle]").first().click();
@@ -355,6 +390,10 @@ const server=http.createServer((req,res)=>{
   await offlinePage.locator('#annual-month-theme').fill("Offline annual theme");
   await offlinePage.reload({waitUntil:"domcontentloaded"});
   assert.equal(await offlinePage.locator('#annual-month-theme').inputValue(),"Offline annual theme");
+  await offlinePage.locator('[data-act="openTrainingMeeting"]').click();
+  await offlinePage.locator('#meeting-review-next').fill("Offline follow-up");
+  await offlinePage.reload({waitUntil:"domcontentloaded"});
+  assert.equal(await offlinePage.locator('#meeting-review-next').inputValue(),"Offline follow-up");
   await offlineContext.close();
   console.log("PWA offline reload, data persistence and scoped cache passed");
   // Test enabled art and load failure using a small local fixture, not the production artwork.

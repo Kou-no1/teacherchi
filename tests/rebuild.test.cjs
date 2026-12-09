@@ -174,3 +174,23 @@ test("annual plan validation rejects invalid keys, year, references, and private
 test("annual plan year capacity and roundtrip preserve all previous personal data",()=>{
  assert.equal(run("(()=>{const s=defaultState();s.tab='annual-training';s.player.totalXp=123;for(let i=0;i<12;i++){const p=defaultAnnualPlan(2020+i);p.goal='Plan '+i;if(!annualSetPlan(s.annualTraining,p))return false;}const before=JSON.stringify(s.annualTraining);if(annualSetPlan(s.annualTraining,defaultAnnualPlan(2032))||JSON.stringify(s.annualTraining)!==before)return false;const n=normalizeState(s);return n.tab==='annual-training'&&JSON.stringify(n.annualTraining)===before&&n.player.totalXp===123})()"),true);
 });
+
+test("meeting month keys preserve fiscal-year boundaries and migrate old saves",()=>{
+ assert.equal(run("(()=>{const s=defaultState();delete s.meetingTraining;const n=normalizeState(s);return meetingKey(2026,'04')==='2026-04'&&meetingKey(2026,'03')==='2027-03'&&meetingFiscalYear('2027-03')===2026&&meetingValidKey('2101-03')&&!meetingValidKey('2101-04')&&Object.keys(n.meetingTraining.entries).length===0})()"),true);
+});
+test("meeting starts from annual plan once and later plan changes never overwrite the agenda or review",()=>{
+ assert.equal(run("(()=>{const s=defaultState(),p=defaultAnnualPlan(2026),m=p.months['04'];m.theme='Study';m.objective='Goal';m.activity='Prepare';const x=s.meetingTraining;if(!ensureTrainingMeeting(x,'2026-04',m))return false;const e=x.entries['2026-04'];e.review.learning='Keep';m.theme='Changed';ensureTrainingMeeting(x,'2026-04',m);return e.title==='Study'&&e.goal==='Goal'&&e.preparation==='Prepare'&&e.review.learning==='Keep'&&x.entries['2026-04']===e})()"),true);
+});
+test("30,45,60 minute presets change only time allocation and leave authored content untouched",()=>{
+ assert.equal(run("(()=>{const e=defaultTrainingMeeting();e.steps[1].text='Edited';e.review.next='Keep';for(const min of [30,45,60]){if(!applyMeetingPreset(e,min)||meetingTotal(e)!==min||e.steps[1].text!=='Edited'||e.review.next!=='Keep')return false;}return !applyMeetingPreset(e,99)&&meetingTotal(e)===60&&meetingMinutes(0)===null&&meetingMinutes(121)===null})()"),true);
+});
+test("handout data and print markup exclude facilitator review and personal records",()=>{
+ assert.equal(run("(()=>{const e=defaultTrainingMeeting();e.title='Public theme';e.review={learning:'SECRET',decision:'PRIVATE',next:'HIDDEN'};e.held=true;const raw=JSON.stringify(meetingHandout(e)),html=renderMeetingPrint(e,'2026-04');return raw.includes('Public theme')&&html.includes('Public theme')&&html.includes('meeting-worksheet-print')&&html.includes('meeting-agenda-print')&&!/SECRET|PRIVATE|HIDDEN|held|review/.test(raw)&&!/SECRET|PRIVATE|HIDDEN/.test(html)})()"),true);
+});
+test("meeting backup normalization preserves private review, selection, and independent data",()=>{
+ assert.equal(run("(()=>{const s=defaultState();s.player.totalXp=123;s.tab='training-meeting';ensureTrainingMeeting(s.meetingTraining,'2026-04',defaultAnnualMonth());const e=currentTrainingMeeting(s.meetingTraining);e.review.decision='Keep';e.held=true;e.steps[0].minutes=12;const n=normalizeState(s),copy=currentTrainingMeeting(n.meetingTraining);return n.tab==='training-meeting'&&n.player.totalXp===123&&n.meetingTraining.selected==='2026-04'&&copy.review.decision==='Keep'&&copy.held&&copy.steps[0].minutes===12&&Object.keys(n.annualTraining.plans).length===0})()"),true);
+});
+test("meeting records have bounded capacity and invalid month keys are rejected",()=>{
+ assert.equal(run("(()=>{const x=defaultMeetingTraining();for(let y=2000;y<2012;y++)for(const m of ANNUAL_MONTHS){if(!ensureTrainingMeeting(x,meetingKey(y,m),defaultAnnualMonth()))return false;}const before=JSON.stringify(x);return !ensureTrainingMeeting(x,'2012-04',defaultAnnualMonth())&&!ensureTrainingMeeting(x,'2026-13',defaultAnnualMonth())&&JSON.stringify(x)===before})()"),true);
+ assert.throws(()=>run("normalizeMeetingTraining({version:1,selected:'',entries:{'2026-13':defaultTrainingMeeting()}})"));
+});
