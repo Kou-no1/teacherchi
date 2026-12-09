@@ -25,6 +25,9 @@ const server=http.createServer((req,res)=>{
    await page.goto(base);
    await page.locator('[data-act="start"]').waitFor();
    assert.equal(await page.locator(".setup-options").getAttribute("open"),null);
+   assert.equal(await page.locator('[data-act="start-research"]').count(),1);
+   const startResearchBox=await page.locator('[data-act="start-research"]').boundingBox();
+   assert.ok(startResearchBox.height>=48&&startResearchBox.width>=48,"research setup target "+width);
    await page.screenshot({path:path.join(out,"after-setup-"+width+".png"),fullPage:true});
    await page.locator('[data-act="start"]').click();
    await page.locator(".action-primary").waitFor();
@@ -570,6 +573,34 @@ const server=http.createServer((req,res)=>{
   await a.locator('#annual-month-heading').waitFor();assert.match(await a.locator('#annual-month-heading').innerText(),/2027年11月/);
   await a.reload();assert.match(await a.locator('#annual-month-heading').innerText(),/2027年11月/);
   await qualityContext.close();console.log("Storage conflict, quota recovery, default-print privacy and backup restore passed");
+  // Independent onboarding and keyboard-only settings test.
+  const firstContext=await browser.newContext({viewport:{width:320,height:720},serviceWorkers:"block",reducedMotion:"reduce"});
+  const first=await firstContext.newPage();
+  await first.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
+  await first.goto(base);
+  await first.locator('[data-act="start-research"]').click();
+  assert.match(await first.locator('.research-home-lead h1').innerText(),/校内研修/);
+  await first.reload();assert.equal(await first.locator('[data-workspace-mode="research"]').getAttribute("aria-pressed"),"true");
+  await first.locator('[data-workspace-mode="personal"]').click();
+  const settings=first.locator('.topbar [data-act="settings"]');
+  await settings.focus();await first.keyboard.press("Enter");
+  const dialog=first.locator('#modal-root [role="dialog"]');
+  await dialog.waitFor();
+  assert.equal(await dialog.getAttribute("aria-modal"),"true");
+  assert.equal(await first.locator('#app').evaluate(el=>el.inert),true);
+  assert.equal(await first.evaluate(()=>document.activeElement.id),"pclose");
+  await first.keyboard.press("Shift+Tab");
+  assert.equal(await first.evaluate(()=>!!document.activeElement.closest('[role="dialog"]')),true);
+  await first.keyboard.press("Tab");
+  assert.equal(await first.evaluate(()=>document.activeElement.id),"pclose");
+  await first.keyboard.press("Escape");
+  assert.equal(await dialog.count(),0);
+  assert.equal(await first.locator('#app').evaluate(el=>el.inert),false);
+  assert.equal(await settings.evaluate(el=>document.activeElement===el),true);
+  await first.locator('.action-primary').click();await first.locator('[data-act="goReflect"]').click();
+  assert.equal(await first.locator('#k_k').evaluate(el=>el.labels.length),1);
+  assert.equal(await first.locator('#k_k').evaluate(el=>getComputedStyle(el).fontSize),"16px");
+  await firstContext.close();console.log("First-run research entry, keyboard dialog and mobile form checks passed");
   fs.writeFileSync(path.join(out,"layout-results.json"),JSON.stringify(checks,null,2));
   console.log(JSON.stringify(checks));
  }finally{await browser.close();server.close();}
