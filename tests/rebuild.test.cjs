@@ -103,3 +103,20 @@ test("program completion is independent, idempotent, reversible and preserves no
 test("all 30 themes finish the program and selection remains freely revisitable",()=>{
  assert.equal(run("(()=>{const p=defaultProgram30();for(const item of PROGRAM30)setProgramCompletion(p,item.id,true,'2026-12-09');const x=programSummary(p);if(x.completed!==30||x.next!==null||!ORDER.every(c=>x.categories[c]===5))return false;p.selected='p30-01';return selectedProgramDay(p).day===1})()"),true);
 });
+
+test("program report is derived from self-records and CSV excludes personal free text",()=>{
+ assert.equal(run("(()=>{const p=defaultProgram30();saveProgramFields(p,'p30-01','SECRET_NOTE','SECRET_NEXT');setProgramCompletion(p,'p30-01',true,'2026-12-09');const r=programReport(p),csv=programReportCSV(p);return r.completed===1&&r.noteCount===1&&r.nextCount===1&&r.first==='2026-12-09'&&!r.certificate&&r.rows.length===30&&!csv.includes('SECRET')&&csv.split('\\r\\n').length===31})()"),true);
+});
+test("achievement card is only available after all 30 recorded themes",()=>{
+ assert.equal(run("(()=>{const p=defaultProgram30();for(const item of PROGRAM30.slice(0,29))setProgramCompletion(p,item.id,true,'2026-12-09');if(programReport(p).certificate||renderProgramReport(p).includes('id=\"program-card-print\"'))return false;setProgramCompletion(p,'p30-30',true,'2026-12-10');if(!programReport(p).certificate||!renderProgramReport(p).includes('id=\"program-card-print\"'))return false;setProgramCompletion(p,'p30-30',false);return !programReport(p).certificate})()"),true);
+});
+test("custom courses have stable IDs and do not modify ordinary missions or the fixed program",()=>{
+ assert.equal(run("(()=>{const s=defaultState(),before=JSON.stringify({player:s.player,history:s.history,program:s.program30}),p=s.customTraining;if(!addCustomCourse(p,'理科研修','問いを改善'))return false;const c=customCurrent(p);if(!addCustomTheme(c,'jugyo','発問','問い返す','何が変わったか'))return false;const m=customTheme(c);m.note='keep';setCustomCompletion(c,m.id,true,'2026-12-09');setCustomCompletion(c,m.id,true,'2026-12-10');if(m.completedOn!=='2026-12-09'||customCourseSummary(c).done!==1)return false;setCustomArchived(c,true);if(addCustomTheme(c,'jugyo','x','y','')||setCustomCompletion(c,m.id,false))return false;setCustomArchived(c,false);setCustomCompletion(c,m.id,false);return c.id==='c1'&&m.id==='t1'&&m.note==='keep'&&m.completedOn===''&&before===JSON.stringify({player:s.player,history:s.history,program:s.program30})})()"),true);
+});
+test("custom training backup migration preserves notes, archive status, and rejects duplicates",()=>{
+ assert.equal(run("(()=>{const s=defaultState();delete s.customTraining;if(normalizeState(s).customTraining.courses.length!==0)return false;s.customTraining=defaultCustomTraining();addCustomCourse(s.customTraining,'course','goal');const c=customCurrent(s.customTraining);addCustomTheme(c,'anzen','theme','action','');customTheme(c).note='note';setCustomArchived(c,true);const n=normalizeState(s).customTraining;return n.courses[0].archived&&n.courses[0].themes[0].note==='note'&&n.nextCourse===2&&n.courses[0].nextTheme===2})()"),true);
+ assert.throws(()=>run("(()=>{const p=defaultCustomTraining();addCustomCourse(p,'c','');p.courses.push(p.courses[0]);return normalizeCustomTraining(p)})()"));
+});
+test("custom course and theme limits preserve prior entries",()=>{
+ assert.equal(run("(()=>{const p=defaultCustomTraining();for(let i=0;i<8;i++)addCustomCourse(p,'course '+i,'');const c=customCurrent(p);for(let i=0;i<30;i++)addCustomTheme(c,'team','theme '+i,'action','');return !addCustomCourse(p,'extra','')&&!addCustomTheme(c,'team','extra','action','')&&p.courses.length===8&&c.themes.length===30})()"),true);
+});
