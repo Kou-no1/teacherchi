@@ -1,6 +1,6 @@
 "use strict";
 // Versioned, scope-isolated public assets only. No personal data or third-party responses.
-const VERSION="2.15.0";
+const VERSION="2.16.0";
 const PREFIX="teacherchi-shell:"+self.registration.scope+":";
 const CACHE=PREFIX+VERSION;
 const SCOPE=new URL(self.registration.scope);
