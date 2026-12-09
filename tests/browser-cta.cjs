@@ -40,6 +40,18 @@ const server=http.createServer((req,res)=>{
    await page.locator("[data-toggle]").first().click();
    assert.equal(await page.locator("[data-toggle]").first().getAttribute("aria-pressed"),"true");
    await page.locator("#intention").fill("QA sample");
+   const priorIds=await page.locator("[data-toggle]").count();
+   await page.locator('[data-pace="light"]').click();
+   assert.equal(await page.locator('[data-pace="light"]').getAttribute("aria-pressed"),"true");
+   assert.ok(await page.locator("[data-toggle]").count()<=priorIds);
+   await page.locator('[data-pace="rest"]').click();
+   await page.locator(".rest-hero").waitFor();
+   await page.reload();
+   await page.locator(".rest-hero").waitFor();
+   await page.locator('.rest-hero [data-pace="normal"]').click();
+   assert.equal(await page.locator("[data-toggle]").count(),priorIds);
+   assert.equal(await page.locator("[data-toggle]").first().getAttribute("aria-pressed"),"true");
+   assert.equal(await page.locator("#intention").inputValue(),"QA sample");
    await page.screenshot({path:path.join(out,"after-today-"+width+".png"),fullPage:true});
    await overflow();
    await page.locator('[data-act="goReflect"]').click();
