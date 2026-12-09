@@ -1,7 +1,7 @@
 const fs=require("node:fs"),vm=require("node:vm"),test=require("node:test"),assert=require("node:assert/strict");
 const html=fs.readFileSync(require("node:path").join(__dirname,"../index.html"),"utf8");
 const js=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/load\(\);\s*render\(\);\s*$/,"");
-const context=vm.createContext({console,document:{getElementById(){return null},addEventListener(){}},localStorage:{getItem(){return null},setItem(){},removeItem(){}},setTimeout,clearTimeout});
+const context=vm.createContext({console,document:{getElementById(){return null},addEventListener(){}},localStorage:{data:new Map(),getItem(k){return this.data.get(k)??null},setItem(k,v){this.data.set(k,String(v))},removeItem(k){this.data.delete(k)}},setTimeout,clearTimeout});
 vm.runInContext(js,context);
 const run=expr=>vm.runInContext(expr,context);
 test("all data wired",()=>{assert.equal(run("MISSIONS.filter(m=>m.id.startsWith('ps')).length"),19);assert.equal(run("Object.values(MONTHLY).flatMap(m=>m.items).length"),73);assert.equal(run("PRACTICE.items.length"),117);assert.equal(run("new Set(MISSIONS.map(m=>m.id)).size===MISSIONS.length"),true);});
@@ -229,4 +229,18 @@ test("contextual research navigation follows the current annual, meeting and res
 });
 test("research dashboard shows real local summaries and no extra records are created by rendering",()=>{
  assert.equal(run("(()=>{state=defaultState();state.workspace={mode:'research',year:2026,month:'04'};const p=defaultAnnualPlan(2026);p.months['04'].theme='Study';annualSetPlan(state.annualTraining,p);ensureTrainingMeeting(state.meetingTraining,'2026-04',p.months['04']);state.meetingTraining.entries['2026-04'].held=true;addResearchLesson(state.researchTraining,2026,'04');researchCurrent(state.researchTraining).held=true;const before=JSON.stringify(state),d=researchWorkspaceData(state),html=renderResearchHome();return d.summary.totals.meetingHeld===1&&d.summary.totals.held===1&&d.lessons.length===1&&html.includes('Study')&&(html.match(/data-workspace-target=/g)||[]).length===5&&html.includes('年間研修計画を確認・編集する')&&JSON.stringify(state)===before})()"),true);
+});
+
+test("storage compares the saved snapshot before writing or deleting and blocks stale tabs",()=>{
+ assert.equal(run("(()=>{localStorage.removeItem(KEY);store.get(KEY);if(!store.set(KEY,'first'))return false;localStorage.setItem(KEY,'newer');const ok=!store.set(KEY,'stale')&&!store.del(KEY)&&storageConflict&&localStorage.getItem(KEY)==='newer';localStorage.removeItem(KEY);store.get(KEY);return ok})()"),true);
+});
+test("storage does not overwrite existing data if the initial read was unavailable",()=>{
+ assert.equal(run("(()=>{localStorage.setItem(KEY,'keep');storageBaselineKnown=false;storageConflict=false;const ok=!store.set(KEY,'replace')&&localStorage.getItem(KEY)==='keep';localStorage.removeItem(KEY);store.get(KEY);return ok})()"),true);
+});
+test("normal backup restore resets transient filters while retaining the saved fiscal month",()=>{
+ assert.equal(run("(()=>{state=defaultState();state.workspace={mode:'research',year:2028,month:'11'};state.annualTraining.selectedYear=2028;recordQuery='old';portfolioIncludeNotes=true;annualSelectedMonth='04';restoreViewContext();return annualSelectedMonth==='11'&&recordQuery===''&&!portfolioIncludeNotes&&state.workspace.mode==='research'})()"),true);
+});
+test("all explicit print paths use allowed classes while ordinary printing hides app contents",()=>{
+ assert.ok(html.includes('#print-safety-note'));
+ assert.ok(html.includes('body:not(:is(.printing-portfolio,.printing-program-report,.printing-program-card,.printing-annual-plan,.printing-meeting-agenda,.printing-meeting-worksheet,.printing-research-observation,.printing-research-discussion,.printing-research-summary)) #app{display:none!important}'));
 });
