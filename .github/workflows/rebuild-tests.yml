@@ -39,4 +39,5 @@ jobs:
           name: teacherchi-cta-screenshots
           path: |
             qa-screenshots/*.png
+            qa-screenshots/annual-plan-*.pdf
             qa-screenshots/layout-results.json
