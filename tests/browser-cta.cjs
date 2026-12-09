@@ -3,9 +3,12 @@ const {chromium}=require("playwright"),http=require("node:http"),fs=require("nod
 const root=path.resolve(__dirname,".."),out=path.join(root,"qa-screenshots");
 fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{
- const file=req.url==="/before"?path.join(out,"before.html"):path.join(root,"index.html");
- res.setHeader("Content-Type","text/html; charset=utf-8");
- res.end(fs.readFileSync(file));
+ const url=new URL(req.url,"http://localhost");
+ const pathname=url.pathname.startsWith("/teacherchi/")?url.pathname.slice("/teacherchi".length):url.pathname;
+ const routes={"/": ["index.html","text/html; charset=utf-8"],"/index.html":["index.html","text/html; charset=utf-8"],"/pwa.js":["pwa.js","text/javascript"],"/sw.js":["sw.js","text/javascript"],"/manifest.webmanifest":["manifest.webmanifest","application/manifest+json"],"/icons/icon-192.png":["icons/icon-192.png","image/png"],"/icons/icon-512.png":["icons/icon-512.png","image/png"]};
+ if(pathname==="/before"){res.setHeader("Content-Type","text/html; charset=utf-8");res.end(fs.readFileSync(path.join(out,"before.html")));return;}
+ const match=routes[pathname];if(!match){res.statusCode=404;res.end();return;}
+ res.setHeader("Content-Type",match[1]);res.end(fs.readFileSync(path.join(root,match[0])));
 });
 (async()=>{
  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
@@ -13,7 +16,7 @@ const server=http.createServer((req,res)=>{
  const checks=[];
  try{
   for(const width of [320,375,390,768,1024,1440]){
-   const context=await browser.newContext({viewport:{width,height:width<=390?780:900},reducedMotion:"reduce"});
+   const context=await browser.newContext({viewport:{width,height:width<=390?780:900},reducedMotion:"reduce",serviceWorkers:"block"});
    const page=await context.newPage(),errors=[];
    page.on("pageerror",e=>errors.push(e.message));
    // Avoid dependency on font CDNs during offline-capable app smoke test.
@@ -76,12 +79,37 @@ const server=http.createServer((req,res)=>{
    assert.deepEqual(errors,[],"page errors "+width);
    checks.push({width,primaryHeight:box.height,primaryTop:box.y,passed:true});
    await context.close();
-   const beforeContext=await browser.newContext({viewport:{width,height:width<=390?780:900},reducedMotion:"reduce"});
+   const beforeContext=await browser.newContext({viewport:{width,height:width<=390?780:900},reducedMotion:"reduce",serviceWorkers:"block"});
    const before=await beforeContext.newPage();await before.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
    await before.goto(base+"/before");await before.locator('[data-act="start"]').click();
    await before.screenshot({path:path.join(out,"before-today-"+width+".png"),fullPage:true});
    await beforeContext.close();
   }
+  const offlineContext=await browser.newContext({viewport:{width:390,height:780},reducedMotion:"reduce"});
+  const offlinePage=await offlineContext.newPage();
+  await offlinePage.goto(base+"/teacherchi/");
+  await offlinePage.locator('[data-act="start"]').click();
+  await offlinePage.waitForFunction(()=>!!navigator.serviceWorker.controller,undefined,{timeout:30000});
+  const iconSizes=await offlinePage.evaluate(async()=>Promise.all([192,512].map(async n=>{const b=await (await fetch("./icons/icon-"+n+".png")).blob();const img=await createImageBitmap(b);return [img.width,img.height];})));
+  assert.deepEqual(iconSizes,[[192,192],[512,512]]);
+  await offlinePage.locator('.action-primary').click();
+  await offlinePage.locator('#intention').fill("Offline QA");
+  await offlineContext.setOffline(true);
+  await offlinePage.reload({waitUntil:"domcontentloaded"});
+  await offlinePage.locator('#intention').waitFor();
+  assert.equal(await offlinePage.locator('#intention').inputValue(),"Offline QA");
+  await offlinePage.locator('[data-toggle]').first().click();
+  assert.equal(await offlinePage.locator('[data-toggle]').first().getAttribute("aria-pressed"),"true");
+  await offlinePage.locator('[data-act="goReflect"]').click();
+  await offlinePage.locator('#k_k').fill("Offline reflection");
+  await offlinePage.reload({waitUntil:"domcontentloaded"});
+  assert.equal(await offlinePage.locator('#k_k').inputValue(),"Offline reflection");
+  const keys=await offlinePage.evaluate(async()=>{const names=await caches.keys();const name=names.find(n=>n.startsWith("teacherchi-shell:"));const cache=await caches.open(name);return (await cache.keys()).map(r=>new URL(r.url).pathname).sort();});
+  assert.deepEqual(keys,["/icons/icon-192.png","/icons/icon-512.png","/index.html","/manifest.webmanifest","/pwa.js"].map(p=>"/teacherchi"+p).sort());
+  assert.equal(await offlinePage.evaluate(async()=>{try{await fetch("/unrelated-app/");return false;}catch{return true;}}),true,"unrelated paths must not be cached");
+  await offlinePage.screenshot({path:path.join(out,"after-offline-390.png"),fullPage:true});
+  await offlineContext.close();
+  console.log("PWA offline reload, data persistence and scoped cache passed");
   fs.writeFileSync(path.join(out,"layout-results.json"),JSON.stringify(checks,null,2));
   console.log(JSON.stringify(checks));
  }finally{await browser.close();server.close();}

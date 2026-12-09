@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "先生っち｜先生の成長手帳",
+  "short_name": "先生っち",
+  "description": "毎日の実践と振り返りを記録する、まなびたねの教師向け育成手帳。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#faf6ec",
+  "theme_color": "#285d4b",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
