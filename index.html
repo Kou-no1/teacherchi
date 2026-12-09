@@ -428,9 +428,100 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
 
 /* Full-history lookup and weekly planning. All filtering is on device. */
 .record-search .field input{width:100%}.record-search .controls{display:flex;gap:8px;flex-wrap:wrap}.record-search .controls .btn.primary{width:auto;flex:1 1 116px}.record-filter-panel{border:1px solid var(--line);border-radius:12px;padding:0 10px 10px;margin:12px 0}.record-filter-panel:not([open]){padding-bottom:0}.record-filter-panel summary{min-height:48px;display:flex;align-items:center;font-size:14px;font-weight:700;cursor:pointer}.record-filter-panel label{font-size:12px;font-weight:700;display:block;margin-top:10px}.record-filters{display:flex;flex-wrap:wrap;gap:8px}.record-filters button{min-height:48px;min-width:48px;overflow-wrap:anywhere;max-width:100%}.record-result{font-size:12px;color:var(--ink-soft);margin:12px 0}.record-entry{margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.record-entry .log-head{display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between}.record-entry h3{font-size:14px;margin:0}.record-note{min-width:0;white-space:pre-wrap}.record-note b{display:block;font-size:11px;margin-bottom:4px;color:var(--ink-soft)}.record-note>span{display:block}.record-intention{font-size:12px;line-height:1.65;margin:6px 0}.record-missions summary{min-height:48px;padding:14px 0;font-size:12px;font-weight:700;cursor:pointer}.record-missions p{font-size:12px;line-height:1.6;margin:6px 0}.record-cat{font-size:11px;font-weight:700;color:var(--cta-primary)}.record-more{width:100%;margin-top:10px}.weekly-focus{border-color:#9fbcae;background:#f2f7f3}.weekly-focus h2{font-size:16px;margin:0 0 5px}.weekly-focus p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6;margin:6px 0}.weekly-focus small{display:block;color:var(--ink-soft);font-size:11px}.weekly-focus .btn{margin-top:10px;width:100%}
+
+/* 30-day program: a teacher's self-paced practice notebook, not a second daily obligation. */
+.program-home-preview{display:flex;flex-direction:column;gap:5px;width:100%;font-size:11px;color:var(--cta-primary)}.program-home-preview b{font-size:17px}.program-home-preview small{font-size:10px;line-height:1.4}.program-home-preview .preview-meter{height:6px;flex:none;width:100%}
+.program-intro h1{font-size:21px;line-height:1.4;margin:12px 0 6px}.program-intro>p,.program-overview>p{font-size:13px;color:var(--ink-soft);line-height:1.65}.program-count{font-size:15px;font-weight:700;color:var(--cta-ink);margin:12px 0 6px}.program-count b{font-size:28px;color:var(--cta-primary)}.program-count small{font-size:12px;color:var(--ink-soft);font-weight:400}.program-intro .btn.primary{margin-top:8px}.program-theme{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;color:var(--cta-primary);font-size:13px;font-weight:700}.program-theme small{color:var(--ink-soft);font-size:11px}.program-detail h2{font-size:21px;line-height:1.45;margin:10px 0}.program-task{background:#eef5ef;border:1px solid #abc6b5;border-radius:12px;padding:12px;font-size:15px;line-height:1.7}.program-task b,.program-reflect b{display:block;font-size:12px;color:var(--cta-primary);margin-bottom:6px}.program-reflect{padding:12px 0 8px;color:var(--cta-ink);font-size:14px}.program-reflect p{margin:0;line-height:1.6}.program-detail textarea{width:100%;max-width:100%;min-height:72px;font-size:16px;line-height:1.5}.program-detail .field label{font-size:13px;font-weight:700}.program-detail .btn.ghost[data-program-complete]{width:100%}.program-finished{border:1px solid #8aaf96;background:#edf5ef;color:#285d4b;padding:12px;border-radius:10px;font-size:14px;font-weight:700;margin:8px 0}.program-navigation{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.program-navigation .btn{font-size:13px;min-width:0;white-space:normal}.program-overview h2{font-size:18px}.program-stage{border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#fff;overflow:hidden}.program-stage summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:8px;padding:9px 12px;cursor:pointer}.program-stage summary small{display:block;color:var(--ink-soft);font-size:10px}.program-stage summary b{font-size:14px}.program-stage-count{font-size:12px;white-space:nowrap;color:var(--cta-primary);font-weight:700}.program-day-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 8px 8px}.program-day{min-width:0;min-height:94px;display:flex;flex-direction:column;gap:5px;text-align:left;padding:10px;border:1px solid var(--cta-border);border-radius:10px;background:white;overflow-wrap:anywhere}.program-day small,.program-day>span{font-size:11px;color:var(--ink-soft)}.program-day b{font-size:13px;line-height:1.4}.program-day>span{margin-top:auto;font-weight:700}.program-day.selected{border:2px solid var(--cta-primary);background:#e8f2eb;padding:9px}.program-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.program-category-grid>div{display:flex;flex-direction:column;gap:5px;padding:10px;background:#f3f5f3;border:1px solid var(--line);border-radius:10px}.program-category-grid b,.program-category-grid span{font-size:12px}.program-category-grid .preview-meter{height:6px;flex:none;width:100%}.program-overview h3{font-size:15px;margin:14px 0 7px}
+@media(min-width:768px){.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.program-day-grid,.program-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:375px){.program-day-grid{grid-template-columns:1fr}.program-detail h2{font-size:19px}}
+
+.training-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.training-links .btn{font-size:13px;white-space:normal}.training-report-controls .btn,.custom-form .btn{width:100%;margin:5px 0}.training-report-controls h1,.custom-intro h1{font-size:21px;margin:10px 0}.training-report h2,.training-certificate h2{font-size:20px}.training-report h3{font-size:15px;margin:14px 0 7px}.training-report p{font-size:13px;line-height:1.6}.training-table-wrap{overflow-x:auto;width:100%}.training-table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.45;table-layout:fixed}.training-table th,.training-table td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}.training-table thead th{background:#eef4ef}.training-table th:first-child{width:9%}.training-table th:nth-child(2){width:38%}.training-table th:nth-child(3){width:19%}.training-table th:nth-child(4){width:14%}.training-table th:last-child{width:20%}.training-certificate{text-align:center;border:2px solid #a8bda9;padding:24px 14px;background:#f7f9f3}.certificate-mark{font-size:32px;color:#a88340}.training-certificate strong{font-size:38px;color:var(--cta-primary);display:block;margin:14px 0}.training-certificate small{display:block;font-size:11px;color:var(--ink-soft);margin-top:14px}.training-note{overflow-wrap:anywhere}.training-note p{white-space:pre-wrap}
+.custom-intro p,.custom-overview p{font-size:13px;line-height:1.6;color:var(--ink-soft)}.custom-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.custom-course{display:flex;flex-direction:column;gap:5px;min-height:68px;padding:10px;border:1px solid var(--cta-border);border-radius:10px;background:white;text-align:left;overflow-wrap:anywhere;min-width:0}.custom-course.selected{border:2px solid var(--cta-primary);padding:9px;background:#e8f2eb}.custom-course b{font-size:14px}.custom-course small{font-size:11px;color:var(--ink-soft)}.custom-form{border:1px solid var(--line);border-radius:12px;padding:0 10px 10px;margin:10px 0}.custom-form:not([open]){padding-bottom:0}.custom-form summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;font-size:14px}.custom-form input:not([type=radio]),.custom-form textarea,.custom-detail textarea{width:100%;max-width:100%;font-size:16px}.custom-category{display:flex;flex-wrap:wrap;gap:8px}.custom-category label{display:flex;align-items:center;gap:6px;min-height:48px;padding:8px;border:1px solid var(--cta-border);border-radius:10px;background:white;font-size:12px}.custom-category label:has(input:checked){border:2px solid var(--cta-primary);padding:7px;background:#e8f2eb}.custom-category input{width:18px;height:18px}.custom-overview h2,.custom-detail h2{overflow-wrap:anywhere;font-size:19px}.custom-goal,.custom-detail .program-task,.custom-detail .program-reflect p{white-space:pre-wrap;overflow-wrap:anywhere}.custom-overview [data-custom-archive],.custom-detail [data-custom-complete]{width:100%;margin-top:10px}
+@media(max-width:375px){.training-links,.custom-course-grid{grid-template-columns:1fr}.training-table{font-size:10px}}
+@media print{
+ body.printing-program-report,body.printing-program-card{background:#fff!important;padding:0!important}
+ body.printing-program-report .wrap,body.printing-program-card .wrap{max-width:none;padding:0;margin:0}
+ body.printing-program-report .topbar,body.printing-program-report .mini-player,body.printing-program-report nav,body.printing-program-report .training-report-controls,body.printing-program-report .training-certificate,body.printing-program-report #storage-status,body.printing-program-report #toast,body.printing-program-card .topbar,body.printing-program-card .mini-player,body.printing-program-card nav,body.printing-program-card .training-report-controls,body.printing-program-card .training-report,body.printing-program-card #storage-status,body.printing-program-card #toast{display:none!important}
+ body.printing-program-report #main-view,body.printing-program-card #main-view{margin:0;animation:none}
+ body.printing-program-report #program-report-print,body.printing-program-card #program-card-print{box-shadow:none;margin:0;color:#111;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body.printing-program-report #program-report-print{border:0;padding:0}
+ .training-table-wrap{overflow:visible}.training-table tr,.training-note,.training-certificate{break-inside:avoid}.training-report h3{break-after:avoid}.training-certificate{margin:12mm auto!important;max-width:160mm;padding:22mm 10mm!important}
+}
+
+/* Teacher training templates: preview before exporting/importing, no records in the file. */
+.training-template-panel{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.training-template-panel h2{font-size:17px;margin:0 0 6px}.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.template-choice{min-height:112px;min-width:0;background:white;border:1px solid var(--cta-border);border-radius:12px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}.template-choice small{font-size:11px;color:var(--ink-soft)}.template-choice b{font-size:14px;line-height:1.4}.template-choice span{font-size:12px;line-height:1.5}.template-choice-link{margin-top:auto;color:var(--cta-primary);font-weight:700}.template-choice:disabled{opacity:.5;cursor:not-allowed}.template-import-button{width:100%;margin:8px 0;min-height:48px}.template-preview-title{font-size:18px;font-weight:800;overflow-wrap:anywhere}.template-dialog .custom-goal,.template-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}.template-dialog .template-preview-list{margin:10px 0}.template-dialog .template-preview-list summary{height:auto;min-height:48px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}.template-confirm{display:flex;gap:8px;min-height:48px;align-items:center;margin:10px 0}.template-confirm input{flex:none;width:20px;height:20px}.template-dialog #template-apply{width:100%}.template-dialog #template-apply:disabled{opacity:.5;cursor:not-allowed}.template-edit{margin-top:14px}
+@media(max-width:520px){.template-grid{grid-template-columns:1fr}}
+
+/* A separate library keeps personal course editing manageable as the catalog grows. */
+.library-intro h1{font-size:22px;line-height:1.4;margin:12px 0 6px}.library-intro p{font-size:13px;line-height:1.65;color:var(--ink-soft)}.library-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.library-stats>div{padding:12px;border-radius:12px;border:1px solid #b0c6b7;background:#eef5ef}.library-stats b{display:block;font-size:26px;color:var(--cta-primary)}.library-stats small{display:block;font-size:12px;color:var(--ink-soft)}.library-capacity{padding:10px;border:1px solid #b7a77d;border-radius:10px;background:#faf5e7}.library-results h2{font-size:18px}.library-results h3,.template-panel-heading{font-size:14px;margin:12px 0 6px}.library-results .controls{display:flex;gap:8px;flex-wrap:wrap}.library-results .controls .btn.primary{width:auto;flex:1 1 116px}.library-results input{width:100%}.library-role-panel{border:1px solid var(--line);border-radius:10px;padding:0 10px 10px;margin-top:10px}.library-role-panel:not([open]){padding-bottom:0}.library-role-panel summary{min-height:48px;display:flex;align-items:center;font-size:13px;font-weight:700;cursor:pointer}.library-filters{display:flex;flex-wrap:wrap;gap:8px}.library-filters button{min-height:48px;min-width:48px;max-width:100%;overflow-wrap:anywhere}.template-choice .library-roles{color:var(--ink-soft);font-size:11px;line-height:1.45}.library-results .template-grid{gap:8px}.library-results .template-choice{min-height:154px}.template-dialog #template-save-copy{min-height:48px;width:100%;margin-top:8px}
+@media(min-width:768px){.library-results .template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Annual planning: 12 months, explicit selection, local-only definition files. */
+.annual-intro h1{font-size:22px;margin:12px 0 6px;line-height:1.4}.annual-intro h2,.annual-map h2,.annual-month-detail h2{font-size:17px;margin:10px 0 7px}.annual-intro p,.annual-map p,.annual-month-detail p{font-size:13px;line-height:1.65;color:var(--ink-soft)}.annual-intro .field input,.annual-intro .field textarea,.annual-month-detail input,.annual-month-detail textarea{width:100%;max-width:100%;font-size:16px;line-height:1.55}.annual-year-buttons{display:flex;flex-wrap:wrap;gap:8px}.annual-year-buttons button{min-height:48px;min-width:48px}.annual-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}.annual-actions .btn{width:100%;min-height:48px}.annual-fill-button{width:100%;min-height:48px}.annual-month-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.annual-month-choice{min-width:0;min-height:94px;display:flex;flex-direction:column;gap:5px;padding:10px;background:#fff;border:1px solid var(--cta-border);border-radius:10px;text-align:left;overflow-wrap:anywhere}.annual-month-choice small,.annual-month-choice span{font-size:11px;color:var(--ink-soft)}.annual-month-choice b{font-size:13px;line-height:1.45}.annual-month-choice span{margin-top:auto}.annual-month-choice.selected,.annual-course-picker .template-choice.selected{border:2px solid var(--cta-primary);background:#e8f2eb;padding:9px}.annual-linked-course{border:1px solid var(--line);border-radius:10px;background:#f3f6f3;padding:12px;margin:12px 0}.annual-linked-course>b{font-size:12px;color:var(--cta-primary)}.annual-linked-course .controls{display:grid;gap:8px}.annual-linked-course p{font-size:14px;margin:6px 0}.annual-plan-print h2{font-size:19px;overflow-wrap:anywhere}.annual-print-goal{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}.annual-table-wrap{width:100%;overflow-x:auto}.annual-plan-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;line-height:1.5;min-width:540px}.annual-plan-table th,.annual-plan-table td{padding:7px 5px;border:1px solid var(--line);text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}.annual-plan-table thead th{background:#eef4ef}.annual-plan-table th:first-child{width:12%}.annual-plan-table th:nth-child(2){width:20%}.annual-plan-table th:nth-child(3){width:22%}.annual-plan-table th:nth-child(4){width:29%}.annual-plan-table th:nth-child(5){width:17%}
+@media(min-width:768px){.annual-month-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.annual-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.annual-actions .btn{white-space:normal}}
+@media(max-width:375px){.annual-month-grid{grid-template-columns:1fr}}
+@media print{
+ body.printing-annual-plan{background:#fff!important;padding:0!important}
+ body.printing-annual-plan .wrap{max-width:none;padding:0;margin:0}
+ body.printing-annual-plan .topbar,body.printing-annual-plan .mini-player,body.printing-annual-plan nav,body.printing-annual-plan .annual-intro,body.printing-annual-plan .annual-map,body.printing-annual-plan .annual-month-detail,body.printing-annual-plan #storage-status,body.printing-annual-plan #toast{display:none!important}
+ body.printing-annual-plan #main-view{margin:0;animation:none}
+ body.printing-annual-plan .annual-plan-print{box-shadow:none;border:0;margin:0;padding:0;color:#111;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body.printing-annual-plan .annual-table-wrap{overflow:visible}
+ body.printing-annual-plan .annual-plan-table{min-width:0;font-size:10px}
+ body.printing-annual-plan .annual-plan-table thead{display:table-header-group}
+}
+
+/* Facilitator's agenda, participant worksheet, and private reflection. */
+.annual-meeting-link{width:100%;margin-top:8px;min-height:48px}.annual-month-choice .meeting-month-status{margin-top:0;color:var(--cta-primary);font-weight:700}.meeting-intro h1{font-size:22px;line-height:1.4;margin:12px 0 6px}.meeting-intro p,.meeting-agenda p,.meeting-worksheet p,.meeting-review p{font-size:13px;line-height:1.65;color:var(--ink-soft)}.meeting-intro .field input,.meeting-intro .field textarea,.meeting-step textarea,.meeting-worksheet textarea,.meeting-review textarea{width:100%;max-width:100%;font-size:16px;line-height:1.55}.meeting-agenda h2,.meeting-worksheet h2,.meeting-review h2{font-size:18px;margin:8px 0}.meeting-status{display:inline-block;border:1px solid #afc6b8;border-radius:9px;background:#eef5ef;padding:6px 10px;font-weight:700}.meeting-preset-row{display:flex;gap:8px;flex-wrap:wrap}.meeting-preset-row button{min-height:48px;min-width:70px}.meeting-total{margin:10px 0;padding:12px;background:#eef5ef;border:1px solid #b0c6b7;border-radius:10px;font-size:14px}.meeting-total b{font-size:25px;color:var(--cta-primary)}.meeting-step{border:1px solid var(--line);border-radius:11px;padding:10px;margin:8px 0}.meeting-step-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.meeting-step-head h3{margin:0;line-height:1.5;font-size:14px;min-width:0}.meeting-step-head label{display:flex;flex-direction:row;align-items:center;gap:5px;font-size:12px;flex:none}.meeting-step-head input{width:70px;max-width:100%;height:48px;font-size:16px}.meeting-print-actions{display:grid;grid-template-columns:1fr;gap:8px}.meeting-print-actions .btn,.meeting-review [data-meeting-held]{width:100%;min-height:48px}.meeting-print-output{display:none}.meeting-print-meta{font-size:11px;color:#555}.meeting-print-block{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:12px}.meeting-agenda-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;line-height:1.6}.meeting-agenda-table th,.meeting-agenda-table td{padding:7px;border:1px solid #b8c4bd;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;vertical-align:top}.meeting-agenda-table th:first-child{width:26%}.meeting-agenda-table th:nth-child(2){width:12%}.meeting-agenda-table thead{background:#eef5ef}.meeting-worksheet-question{break-inside:avoid;margin:10mm 0}.meeting-worksheet-question h3{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.meeting-writing-lines i{display:block;border-bottom:1px solid #bfc8c3;height:10mm}
+@media(min-width:768px){.meeting-print-actions{grid-template-columns:1fr 1fr}}
+@media print{
+ body.printing-meeting-agenda,body.printing-meeting-worksheet{background:#fff!important;padding:0!important}
+ body.printing-meeting-agenda .wrap,body.printing-meeting-worksheet .wrap{max-width:none;padding:0;margin:0}
+ body.printing-meeting-agenda .topbar,body.printing-meeting-agenda .mini-player,body.printing-meeting-agenda nav,body.printing-meeting-agenda .meeting-intro,body.printing-meeting-agenda .meeting-agenda,body.printing-meeting-agenda .meeting-worksheet,body.printing-meeting-agenda .meeting-review,body.printing-meeting-agenda #storage-status,body.printing-meeting-agenda #toast,body.printing-meeting-worksheet .topbar,body.printing-meeting-worksheet .mini-player,body.printing-meeting-worksheet nav,body.printing-meeting-worksheet .meeting-intro,body.printing-meeting-worksheet .meeting-agenda,body.printing-meeting-worksheet .meeting-worksheet,body.printing-meeting-worksheet .meeting-review,body.printing-meeting-worksheet #storage-status,body.printing-meeting-worksheet #toast{display:none!important}
+ body.printing-meeting-agenda #main-view,body.printing-meeting-worksheet #main-view{margin:0;animation:none}
+ body.printing-meeting-agenda #meeting-print-output,body.printing-meeting-worksheet #meeting-print-output{display:block!important;color:#111;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body.printing-meeting-agenda #meeting-worksheet-print,body.printing-meeting-worksheet #meeting-agenda-print{display:none!important}
+ .meeting-print-output h1{font-size:22px;margin:0 0 4mm}.meeting-print-output h2{font-size:17px;overflow-wrap:anywhere}.meeting-agenda-table thead{display:table-header-group}.meeting-agenda-table tr{break-inside:avoid}
+}
+
+/* Research records: separate printable sheets and local private notes. */
+.research-intro h1,.research-summary-controls h1{font-size:22px;line-height:1.4;margin:12px 0 8px}.research-intro h2,.research-list h2,.research-definition h2,.research-observation h2,.research-discussion h2,.research-year-notes h2{font-size:18px;margin:8px 0}.research-intro p,.research-summary-controls p{font-size:13px;line-height:1.65;color:var(--ink-soft)}.research-years{display:flex;flex-wrap:wrap;gap:8px}.research-years button{min-height:48px}.research-full-button{width:100%;min-height:48px;margin:8px 0}.research-month-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.research-month-grid .research-month-choice{min-height:66px;text-align:center;align-items:center;justify-content:center;padding:7px}.research-month-grid .research-month-choice.selected{padding:6px}.research-month-choice span{margin-top:0}.research-definition input,.research-definition textarea,.research-observation textarea,.research-discussion textarea,.research-year-notes textarea{width:100%;max-width:100%;font-size:16px;line-height:1.55}.research-print{display:none}.research-print h1{font-size:22px;margin:0 0 4mm}.research-print h2{font-size:17px;overflow-wrap:anywhere}.research-print p,.research-summary-block p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:12px}.research-print-meta{font-size:11px;color:#555}.research-writing-block{break-inside:avoid;margin:8mm 0}.research-writing-block h3,.research-summary-block h3{font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.research-summary-block{margin:12px 0;break-inside:avoid}.research-summary-print h2{font-size:19px}.research-summary-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;line-height:1.5}.research-summary-table th,.research-summary-table td{padding:6px 3px;border:1px solid var(--line);text-align:center;vertical-align:top;overflow-wrap:anywhere}.research-summary-table thead{background:#eef4ef}.research-summary-controls .btn.primary{width:100%;margin-top:8px}.research-summary-controls .privacy-opt{margin-top:10px}
+@media(max-width:375px){.research-month-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.research-summary-table{font-size:10px}}
+@media print{
+ body.printing-research-observation,body.printing-research-discussion,body.printing-research-summary{background:#fff!important;padding:0!important}
+ body.printing-research-observation .wrap,body.printing-research-discussion .wrap,body.printing-research-summary .wrap{max-width:none;padding:0;margin:0}
+ body.printing-research-observation .topbar,body.printing-research-observation .mini-player,body.printing-research-observation nav,body.printing-research-observation #storage-status,body.printing-research-observation #toast,body.printing-research-discussion .topbar,body.printing-research-discussion .mini-player,body.printing-research-discussion nav,body.printing-research-discussion #storage-status,body.printing-research-discussion #toast,body.printing-research-summary .topbar,body.printing-research-summary .mini-player,body.printing-research-summary nav,body.printing-research-summary #storage-status,body.printing-research-summary #toast{display:none!important}
+ body.printing-research-observation #main-view>*,body.printing-research-discussion #main-view>*,body.printing-research-summary #main-view>*{display:none!important}
+ body.printing-research-observation #research-observation-print,body.printing-research-discussion #research-discussion-print,body.printing-research-summary #research-summary-print{display:block!important;color:#111;box-shadow:none;border:0;margin:0;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body.printing-research-observation #main-view,body.printing-research-discussion #main-view,body.printing-research-summary #main-view{margin:0;animation:none}
+ .research-summary-table thead{display:table-header-group}.research-summary-table tr{break-inside:avoid}
+}
+
+/* Two purpose-led workspaces; all existing functions remain available. */
+.workspace-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:3px;background:#e8eee9;border:1px solid var(--cta-border);border-radius:14px;margin:0 0 6px}.workspace-switch button{min-width:0;min-height:48px;border:1px solid transparent;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 4px;color:var(--cta-ink);background:transparent}.workspace-switch button b{font-size:13px;line-height:1.3;white-space:normal}.workspace-switch button.selected{background:#fff;border-color:#759d8b;box-shadow:0 2px 5px #263f3315;color:#285d4b}.workspace-switch button.selected b::after{content:" ✓";font-size:12px}.workspace-switch button:focus-visible,.workspace-month-grid button:focus-visible{outline:3px solid var(--cta-focus);outline-offset:2px}.workspace-research-nav .t-lab{font-size:10px;line-height:1.3;overflow-wrap:anywhere}.workspace-research-nav .tab{min-height:52px;min-width:48px}.workspace-lead-mark{width:66px;height:66px;display:grid;place-items:center;flex:none;background:#e5f0ea;border:1px solid #9db8a9;border-radius:16px;color:#285d4b;font-weight:800;font-size:30px}.workspace-preview{width:100%;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:left;line-height:1.45;overflow-wrap:anywhere}.workspace-preview small{font-size:11px;color:var(--ink-soft);font-weight:700}.workspace-preview b{font-size:18px;color:var(--cta-primary)}.workspace-preview span{font-size:12px;color:var(--ink-soft)}.action-primary .workspace-preview b{color:var(--cta-primary)}.workspace-context-picker{margin:8px 0 12px}.workspace-context-picker summary{display:flex;align-items:center;min-height:48px;cursor:pointer;font-weight:700;font-size:13px}.workspace-context-picker:not([open]){padding-top:0;padding-bottom:0}.workspace-context-picker .field input{width:100%;max-width:100%;font-size:16px}.workspace-context-picker #workspace-year-form{margin:10px 0}.workspace-year-buttons{display:flex;flex-wrap:wrap;gap:8px}.workspace-year-buttons button{min-height:48px}.workspace-month-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.workspace-month-grid button{min-height:48px;min-width:0;border:1px solid var(--cta-border);background:#fff;border-radius:9px;color:var(--cta-ink);font-size:13px;font-weight:700}.workspace-month-grid button.selected{background:#e5f0e9;border:2px solid #285d4b;color:#285d4b}.workspace-month-grid button.selected::after{content:" ✓"}.workspace-privacy h2{font-size:15px;margin:0 0 6px}.workspace-privacy p{font-size:12px;line-height:1.65;color:var(--ink-soft)}
+@media(max-width:375px){.workspace-switch button b{font-size:12px}.workspace-month-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:768px){.research-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-research-nav .t-lab{font-size:13px}}
+@media print{.workspace-switch{display:none!important}}
+
+/* Protect unsaved work and keep ordinary browser printing free of private inputs. */
+.storage-warning{max-width:936px;margin:10px auto 0;padding:14px;border:2px solid #98732a;border-radius:12px;background:#fff9e8;color:#503b15;position:relative}.storage-warning[hidden],#print-safety-note{display:none!important}.storage-warning h2{font-size:17px;margin:0 0 6px}.storage-warning p{font-size:13px;line-height:1.65;margin:0 0 10px}.storage-warning-actions{display:flex;gap:8px;flex-wrap:wrap}.storage-warning-actions .btn{flex:1 1 240px;white-space:normal;min-height:48px}.storage-warning-actions .btn.primary{width:auto}
+@media(max-width:980px){.storage-warning{margin:10px 12px 0}}
+@media print{
+ #storage-warning,#modal-root,#toast,#pwa-panel,.teacher-guide-link{display:none!important}
+ body:not(:is(.printing-portfolio,.printing-program-report,.printing-program-card,.printing-annual-plan,.printing-meeting-agenda,.printing-meeting-worksheet,.printing-research-observation,.printing-research-discussion,.printing-research-summary)) #app{display:none!important}
+ body:not(:is(.printing-portfolio,.printing-program-report,.printing-program-card,.printing-annual-plan,.printing-meeting-agenda,.printing-meeting-worksheet,.printing-research-observation,.printing-research-discussion,.printing-research-summary)) #print-safety-note{display:block!important;color:#111;background:#fff;padding:12mm;font-size:12pt;line-height:1.6}
+ #print-safety-note h1{font-size:18pt;margin:0 0 6mm}
+}
+
+/* Onboarding, keyboard focus, and readable mobile form controls. */
+.setup-starts{display:grid;gap:8px;margin-top:16px}.setup-starts .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;white-space:normal;width:100%;min-height:68px;padding:12px 16px}.setup-starts .btn span{font-size:16px;font-weight:800}.setup-starts .btn small{font-size:12px;line-height:1.5;font-weight:500}.setup-starts .btn.primary small{color:#edf5ef}.setup-research{border-color:#8fae9f!important}.setup-research small{color:var(--ink-soft)}
+body.modal-open{overflow:hidden}.sheet{overscroll-behavior:contain}.sheet-close{min-height:48px;min-width:64px;z-index:2}.sheet :is(button,summary,input,textarea,select,a):focus-visible,.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--cta-focus);outline-offset:2px}.sheet .cat-filter button{min-height:48px}.sheet .pick{min-height:52px}.sheet .pick.cur{border-width:2px}.field input:not([type=checkbox]):not([type=radio]):not([type=file]),.field textarea{font-size:16px}
+@media(max-width:520px){.sheet{max-height:88vh;max-height:88dvh}.setup-starts .btn{padding:12px}.setup-starts .btn span{font-size:15px}}
 </style>
 </head>
 <body>
+<aside id="storage-warning" class="storage-warning" hidden aria-labelledby="storage-warning-heading"><h2 id="storage-warning-heading">端末への保存に注意が必要です</h2><p id="storage-warning-text" role="status" aria-live="polite"></p><div class="storage-warning-actions"><button type="button" class="btn primary" id="storage-export-draft">このタブの記録を保存用JSONにする</button><button type="button" class="btn ghost" id="storage-reload">再読み込みして端末の記録を確認</button></div></aside>
+<div id="print-safety-note" hidden><h1>先生っち｜印刷する資料を選んでください</h1><p>個人の入力内容を守るため、通常の画面は印刷しません。アプリ内の「印刷・PDF保存」ボタンから、印刷するレポート・計画・ワークシートを選んでください。</p></div>
 <div class="wrap" id="app"></div>
 <footer id="pwa-panel" class="pwa-panel" hidden>
  <p id="pwa-status" class="pwa-status" role="status" aria-live="polite"></p>
@@ -452,13 +543,36 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
    参考資料：埼玉県教育委員会『教師となって第一歩』(令和8年度)
    ============================================================ */
 
-/* ---- safe storage (localStorage with in-memory fallback for previews) ---- */
-const _mem = Object.create(null);
-let storageFailed=false, recoveryRaw=null;
-const store = {
- get(k){if(Object.hasOwn(_mem,k))return _mem[k];try{return localStorage.getItem(k);}catch(e){storageFailed=true;return null;}},
- set(k,v){_mem[k]=v;try{localStorage.setItem(k,v);storageFailed=false;return true;}catch(e){storageFailed=true;return false;}},
- del(k){try{localStorage.removeItem(k);delete _mem[k];storageFailed=false;return true;}catch(e){storageFailed=true;return false;}}
+/* ---- local storage: guard against writing a stale snapshot from another tab. ---- */
+let storageFailed=false,storageConflict=false,recoveryRaw=null,storageBaseline=null,storageBaselineKnown=false;
+function checkStorageBaseline(k){
+ if(storageConflict){storageFailed=true;return false;}
+ try{
+  const actual=localStorage.getItem(k);
+  if(!storageBaselineKnown){
+   // An initial read failure must never authorize replacing an existing record.
+   if(actual!==null){storageConflict=true;storageFailed=true;return false;}
+   storageBaseline=actual;storageBaselineKnown=true;
+  }
+  if(actual!==storageBaseline){storageConflict=true;storageFailed=true;return false;}
+  return true;
+ }catch{storageFailed=true;return false;}
+}
+const store={
+ get(k){
+  try{const raw=localStorage.getItem(k);storageBaseline=raw;storageBaselineKnown=true;storageFailed=false;storageConflict=false;return raw;}
+  catch{storageBaselineKnown=false;storageFailed=true;return null;}
+ },
+ set(k,v){
+  if(!checkStorageBaseline(k))return false;
+  try{if(v!==storageBaseline)localStorage.setItem(k,v);storageBaseline=v;storageFailed=false;return true;}
+  catch{storageFailed=true;return false;}
+ },
+ del(k){
+  if(!checkStorageBaseline(k))return false;
+  try{localStorage.removeItem(k);storageBaseline=null;storageFailed=false;return true;}
+  catch{storageFailed=true;return false;}
+ }
 };
 const KEY = "sensei_egg_v1";
 const COURSES={balanced:{label:"自由育成",desc:"6分野をバランスよく"},early:{label:"初任・若手",desc:"基礎の実践から"},middle:{label:"中堅",desc:"改善と連携"},veteran:{label:"ベテラン",desc:"実践の継承と組織改善"}};
@@ -739,7 +853,7 @@ function openCollectionPicker(id){
  const slots=collectionSlots(state,id),m=getMission(id);
  if(!slots.length||!m){toast("今は入れ替えできる実践がありません");return;}
  modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="quest-dialog-title"><button class="sheet-close" id="pclose">とじる</button><h3 id="quest-dialog-title">入れ替える実践を選ぶ</h3><p class="desc">新しい実践：'+esc(m.t)+'</p><p class="note">達成済みの実践や記録は変更しません。選んだ1件だけを入れ替えます。</p>'+slots.map(i=>'<button type="button" class="pick" data-quest-swap="'+i+'"><span class="ptext">'+esc(getMission(state.today.missions[i].id).t)+'</span><span> → 入れ替え</span></button>').join("")+'</div></div>';
- const close=document.getElementById("pclose");close.onclick=closeModal;close.focus();
+ const close=document.getElementById("pclose");close.onclick=closeModal;activateModal();
  document.getElementById("scrim").onclick=e=>{if(e.target.id==="scrim")closeModal();};
  modalRoot.querySelectorAll("[data-quest-swap]").forEach(btn=>btn.onclick=()=>{
   if(state.today?.date!==todayStr()||!replaceCollectionMission(state,id,Number(btn.dataset.questSwap))){closeModal();render();toast("入れ替えできませんでした");return;}
@@ -827,6 +941,1798 @@ function fmtJP(str){ const d=new Date(str+"T00:00:00"); const w=["日","月","�
 /* ---------------------- state ---------------------- */
 let state = null;
 let viewMonthKey = null; // 月次レビューで表示中の月キー（null=今月）
+
+/* 30-day practice program. Stable IDs correspond to the separately authored workbook. */
+const PROGRAM30=[
+ {
+  "id": "p30-01",
+  "day": 1,
+  "cat": "jugyo",
+  "title": "学びのゴールを見える化する",
+  "action": "授業の導入で学習のゴールを示し、終末に何ができたかを確かめる。",
+  "reflection": "子どもが捉えたゴールと自分の意図は一致していたか。"
+ },
+ {
+  "id": "p30-02",
+  "day": 2,
+  "cat": "seito",
+  "title": "いつもと違う声を拾う",
+  "action": "挙手以外の参加の形に目を向け、短い肯定的な声かけを一つする。",
+  "reflection": "見落としていた参加の形は何か。"
+ },
+ {
+  "id": "p30-03",
+  "day": 3,
+  "cat": "gakkyu",
+  "title": "朝の流れを小さく整える",
+  "action": "朝の手順を一つ短く表示し、子ども自身が確認できるようにする。",
+  "reflection": "次に減らせそうな追加指示は何か。"
+ },
+ {
+  "id": "p30-04",
+  "day": 4,
+  "cat": "ningen",
+  "title": "一日の小さな学びを言葉にする",
+  "action": "再現したい工夫を、場面・行動・変化の3点で記す。",
+  "reflection": "次に試すとき何を変えたいか。"
+ },
+ {
+  "id": "p30-05",
+  "day": 5,
+  "cat": "team",
+  "title": "同僚から一つの工夫を受け取る",
+  "action": "同僚の時間に配慮し、身近な実践の工夫を一つ尋ねる。",
+  "reflection": "受け取った学びを自分の仕事にどう生かすか。"
+ },
+ {
+  "id": "p30-06",
+  "day": 6,
+  "cat": "anzen",
+  "title": "教室の通り道を見直す",
+  "action": "動線を点検し、安全に改善できる箇所を一つ整える。重大な危険は学校の手順で報告する。",
+  "reflection": "改善を維持するために何が必要か。"
+ },
+ {
+  "id": "p30-07",
+  "day": 7,
+  "cat": "jugyo",
+  "title": "発問を一つ深める",
+  "action": "中心となる問いを選び、答えに対して考えの根拠を問い返す。",
+  "reflection": "考える時間を十分に支えられたか。"
+ },
+ {
+  "id": "p30-08",
+  "day": 8,
+  "cat": "seito",
+  "title": "困ったときの伝え方を増やす",
+  "action": "話す・書く・合図するなど、困りごとを伝える複数の方法を示す。",
+  "reflection": "どの方法なら伝えやすそうか。"
+ },
+ {
+  "id": "p30-09",
+  "day": 9,
+  "cat": "gakkyu",
+  "title": "約束の理由を一緒に確認する",
+  "action": "約束の理由と続けやすくする方法を子どもと考える。",
+  "reflection": "教師だけの説明になっていなかったか。"
+ },
+ {
+  "id": "p30-10",
+  "day": 10,
+  "cat": "ningen",
+  "title": "手立ての効き方を観察する",
+  "action": "手立てを一つ試し、実際に見えた変化を事実として記録する。",
+  "reflection": "次はどんな条件を揃えて比べるか。"
+ },
+ {
+  "id": "p30-11",
+  "day": 11,
+  "cat": "team",
+  "title": "引き継ぎを受け取りやすくする",
+  "action": "引き継ぐ要点を、時期・事項・担当・次の行動に整理する。個別情報は学校指定の方法で扱う。",
+  "reflection": "受け手にとって分かりやすかったか。"
+ },
+ {
+  "id": "p30-12",
+  "day": 12,
+  "cat": "anzen",
+  "title": "情報の置き場所を点検する",
+  "action": "保管場所とアクセス権限が学校のルールに合うか確認する。",
+  "reflection": "次に確認すべき点は何か。"
+ },
+ {
+  "id": "p30-13",
+  "day": 13,
+  "cat": "jugyo",
+  "title": "選べる表現方法を用意する",
+  "action": "学習目標は共通にし、文章・図・口頭など表現の選択肢を用意する。",
+  "reflection": "選択肢は学びやすさにつながったか。"
+ },
+ {
+  "id": "p30-14",
+  "day": 14,
+  "cat": "seito",
+  "title": "注意のあとに関係をつなぎ直す",
+  "action": "指導が必要なときは事実と望ましい行動を伝え、その後も安心して関われるようにする。",
+  "reflection": "行動に向けた言葉になっていたか。"
+ },
+ {
+  "id": "p30-15",
+  "day": 15,
+  "cat": "gakkyu",
+  "title": "係の仕事を見直す",
+  "action": "子どもと役割や手順、助け合い方を一つ見直す。",
+  "reflection": "続けやすい仕組みになったか。"
+ },
+ {
+  "id": "p30-16",
+  "day": 16,
+  "cat": "ningen",
+  "title": "忙しい日の仕事を一つ手放す",
+  "action": "必要な連携や期限を確認し、後日でもよい作業を一つ調整する。",
+  "reflection": "生まれた時間を何に使いたいか。"
+ },
+ {
+  "id": "p30-17",
+  "day": 17,
+  "cat": "team",
+  "title": "会議を一つの決定につなげる",
+  "action": "会議の目的と決定事項、担当、期限を確認する。",
+  "reflection": "決めなかった事項を適切に整理できたか。"
+ },
+ {
+  "id": "p30-18",
+  "day": 18,
+  "cat": "anzen",
+  "title": "ヒヤリとした場面を予防につなげる",
+  "action": "危険が起きやすい条件と予防策を整理し、必要な報告を学校の手順に従って行う。",
+  "reflection": "設備・手順・見守りの何を改善できるか。"
+ },
+ {
+  "id": "p30-19",
+  "day": 19,
+  "cat": "jugyo",
+  "title": "誤答から考えを広げる",
+  "action": "誤答を匿名の考え方として扱い、根拠を比較して再挑戦を支える。",
+  "reflection": "子どもが訂正しやすい雰囲気だったか。"
+ },
+ {
+  "id": "p30-20",
+  "day": 20,
+  "cat": "seito",
+  "title": "努力の具体的な場面を認める",
+  "action": "実際に観察した工夫や行動を、具体的な言葉で本人に伝える。",
+  "reflection": "他者との比較ではなく本人の変化に着目できたか。"
+ },
+ {
+  "id": "p30-21",
+  "day": 21,
+  "cat": "gakkyu",
+  "title": "安心して意見を出せる話合いをつくる",
+  "action": "書く時間を先に取り、異なる意見も理由とともに扱う。",
+  "reflection": "話しにくい子どもへの工夫は十分だったか。"
+ },
+ {
+  "id": "p30-22",
+  "day": 22,
+  "cat": "ningen",
+  "title": "振り返りを次の実験にする",
+  "action": "次回の実践で変えることと、その効果を確かめる方法を一つ決める。",
+  "reflection": "いつ、どの場面で確認するか。"
+ },
+ {
+  "id": "p30-23",
+  "day": 23,
+  "cat": "team",
+  "title": "よい実践を再利用できる形にする",
+  "action": "工夫の目的・手順・準備物・注意点を短く整理する。",
+  "reflection": "別の学年でも使いやすくするには何を変えるか。"
+ },
+ {
+  "id": "p30-24",
+  "day": 24,
+  "cat": "anzen",
+  "title": "対応に迷う場面の相談先を確認する",
+  "action": "学校の相談・報告経路と担当者を確認する。緊急事態は実践課題より現場対応を優先する。",
+  "reflection": "連絡手順が曖昧な箇所はないか。"
+ },
+ {
+  "id": "p30-25",
+  "day": 25,
+  "cat": "jugyo",
+  "title": "学びを別の場面で使ってみる",
+  "action": "学んだ考え方を新しい例に当てはめ、理由や手順を説明してもらう。",
+  "reflection": "転用しにくかった理由は何か。"
+ },
+ {
+  "id": "p30-26",
+  "day": 26,
+  "cat": "seito",
+  "title": "選択できる支援を確認する",
+  "action": "本人の意見を確かめ、利用可能な道具・手順・時間などを選べるようにする。",
+  "reflection": "本人の選択を尊重できたか。"
+ },
+ {
+  "id": "p30-27",
+  "day": 27,
+  "cat": "gakkyu",
+  "title": "一週間の学級をみんなで振り返る",
+  "action": "子どもの意見を集め、次週に向けた小さな改善を一つ選ぶ。",
+  "reflection": "改善を確かめる機会を決められたか。"
+ },
+ {
+  "id": "p30-28",
+  "day": 28,
+  "cat": "ningen",
+  "title": "自分の成長を行動で確かめる",
+  "action": "以前と今の行動を比べ、続けたいことを一つ言葉にする。",
+  "reflection": "自分に合う次の目標は何か。"
+ },
+ {
+  "id": "p30-29",
+  "day": 29,
+  "cat": "team",
+  "title": "相談と感謝の循環をつくる",
+  "action": "具体的な感謝を伝え、次に互いに協力できることを考える。",
+  "reflection": "今後共有するとよい情報は何か。"
+ },
+ {
+  "id": "p30-30",
+  "day": 30,
+  "cat": "anzen",
+  "title": "続けられる安全習慣を一つ決める",
+  "action": "確認する場面・タイミング・必要な連携を決める。",
+  "reflection": "無理なく継続するために何を簡素化できるか。"
+ }
+];
+const PROGRAM_STAGES=["身近な実践から始める","見取りと仕組みを整える","選択肢と連携を広げる","安心と改善を深める","自分の実践をつなぐ"];
+const PROGRAM_BY_ID=Object.fromEntries(PROGRAM30.map(x=>[x.id,x]));
+function defaultProgram30(){return {version:1,selected:"",entries:{}};}
+function normalizeProgram30(value){
+ const out=defaultProgram30();
+ if(value==null)return out;
+ if(!isObj(value)||value.version!==1||!isObj(value.entries))throw Error("30-day program format");
+ if(typeof value.selected==="string"&&Object.hasOwn(PROGRAM_BY_ID,value.selected))out.selected=value.selected;
+ for(const item of PROGRAM30){
+  const entry=value.entries[item.id];if(!isObj(entry))continue;
+  out.entries[item.id]={note:str(entry.note,3000),next:str(entry.next,3000),done:entry.done===true,completedOn:entry.done===true&&validDate(entry.completedOn)?entry.completedOn:""};
+ }
+ return out;
+}
+function programSummary(program){
+ const completed=PROGRAM30.filter(x=>program.entries[x.id]?.done===true).length;
+ const drafts=PROGRAM30.filter(x=>{const e=program.entries[x.id];return e&&!e.done&&(e.note.trim()||e.next.trim());}).length;
+ const next=PROGRAM30.find(x=>!program.entries[x.id]?.done)||null;
+ const categories=Object.fromEntries(ORDER.map(c=>[c,PROGRAM30.filter(x=>x.cat===c&&program.entries[x.id]?.done).length]));
+ return {completed,drafts,next,categories};
+}
+function selectedProgramDay(program){return PROGRAM_BY_ID[program.selected]||programSummary(program).next||PROGRAM30[29];}
+function programEntry(program,id){return program.entries[id]||{note:"",next:"",done:false,completedOn:""};}
+function saveProgramFields(program,id,note,next){
+ if(!Object.hasOwn(PROGRAM_BY_ID,id))return false;
+ const e=programEntry(program,id);program.entries[id]={...e,note:str(note,3000),next:str(next,3000)};
+ return true;
+}
+function setProgramCompletion(program,id,done,date=todayStr()){
+ if(!Object.hasOwn(PROGRAM_BY_ID,id)||typeof done!=="boolean"||done&&!validDate(date))return false;
+ const e=programEntry(program,id);
+ program.entries[id]={...e,done,completedOn:done?(e.done&&e.completedOn?e.completedOn:date):""};
+ return true;
+}
+function renderProgramHomePreview(){
+ const {completed,next}=programSummary(state.program30);
+ return '<span class="program-home-preview"><span><b>'+completed+' / 30</b> 実践</span><span class="preview-meter"><i style="width:'+Math.round(completed/30*100)+'%"></i></span><small>'+esc(next?"Day "+next.day+" · "+next.title:"30テーマの実践を完了")+'</small></span>';
+}
+function renderProgram30(){
+ const p=state.program30,summary=programSummary(p),item=selectedProgramDay(p),entry=programEntry(p,item.id),stage=Math.floor((item.day-1)/6);
+ const groups=PROGRAM_STAGES.map((name,i)=>{
+  const part=PROGRAM30.slice(i*6,i*6+6),done=part.filter(x=>p.entries[x.id]?.done).length;
+  return '<details class="program-stage"'+(stage===i?' open':'')+'><summary><span><small>STEP '+(i+1)+' / 5</small><b>'+esc(name)+'</b></span><span class="program-stage-count">'+done+' / 6</span></summary><div class="program-day-grid">'+part.map(x=>{
+   const e=programEntry(p,x.id),on=x.id===item.id;
+   const status=e.done?"✓ 完了":(e.note.trim()||e.next.trim())?"下書き":"未実践";
+   return '<button type="button" class="program-day'+(on?' selected':'')+'" data-program-day="'+x.id+'" aria-pressed="'+on+'"><small>DAY '+String(x.day).padStart(2,"0")+' · '+esc(CATS[x.cat].label)+'</small><b>'+esc(x.title)+'</b><span>'+status+(on?' · 表示中':'')+'</span></button>';
+  }).join("")+'</div></details>';
+ }).join("");
+ const next=summary.next;
+ return '<section class="card program-intro"><button class="btn ghost" data-tab="home">← ホームへ</button><h1>30日実践プログラム</h1><p>毎日一つ、6分野の小さな実践を積み重ねる。30日連続でなくても、休息や順番の変更は自由です。</p><div class="program-count"><b>'+summary.completed+'</b> / 30 テーマ完了'+(summary.drafts?' <small>下書き '+summary.drafts+' 件</small>':'')+'</div><div class="day-track" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="'+summary.completed+'" aria-label="30日プログラム達成数"><i style="width:'+summary.completed/30*100+'%"></i></div><p class="note">通常ミッションとは別の自己研修コースです。経験値・連続記録・進化条件は変えません。</p>'
+ +(next&&next.id!==item.id?'<button type="button" class="btn primary" data-program-day="'+next.id+'">次の未完了テーマへ · Day '+next.day+' →</button>':'')+(summary.completed===30?'<div class="program-finished" role="status">30テーマ完了！自分の実践を振り返り、これからも無理なく続けよう。</div>':'')+'<div class="training-links"><button class="btn ghost" data-tab="program-report">実践成果レポートを見る</button><button class="btn ghost" data-tab="custom-program">自分の研修コースを作る</button></div></section>'
+ +'<section class="card program-detail" id="program-detail"><div class="program-theme"><span>'+esc(CATS[item.cat].label)+'</span><small>DAY '+String(item.day).padStart(2,"0")+' / 30</small></div><h2 tabindex="-1" id="program-title">'+esc(item.title)+'</h2><p class="program-task"><b>実践すること</b>'+esc(item.action)+'</p><div class="program-reflect"><b>振り返りの問い</b><p>'+esc(item.reflection)+'</p></div><div class="field"><label for="program-note">気づいたこと（任意）</label><textarea id="program-note" rows="3" maxlength="3000" placeholder="匿名の行動・工夫・変化を記録">'+esc(entry.note)+'</textarea></div><div class="field"><label for="program-next">次に試したいこと（任意）</label><textarea id="program-next" rows="2" maxlength="3000" placeholder="次の小さな一手">'+esc(entry.next)+'</textarea></div><p class="note">入力は自動保存。児童・保護者・同僚を特定する情報は記入しないでください。</p>'
+ +(entry.done?'<p class="program-finished" role="status">✓ 実践完了'+(entry.completedOn?' · '+esc(entry.completedOn):'')+'</p><button type="button" class="btn ghost" data-program-complete="false">未完了に戻す（メモは保持）</button>':'<button type="button" class="btn primary" data-program-complete="true">このテーマを実践した ✓</button>')
+ +'<div class="program-navigation">'+(item.day>1?'<button type="button" class="btn ghost" data-program-day="'+PROGRAM30[item.day-2].id+'">← 前のテーマ</button>':'<span></span>')+(item.day<30?'<button type="button" class="btn ghost" data-program-day="'+PROGRAM30[item.day].id+'">次のテーマ →</button>':'<button type="button" class="btn ghost" data-program-day="p30-01">最初のテーマへ</button>')+'</div></section>'
+ +'<section class="card program-overview"><h2>5ステップの実践マップ</h2><p>気になるテーマから始めても大丈夫。完了と下書きが見分けられます。</p>'+groups+'<h3>6分野の実践</h3><div class="program-category-grid">'+ORDER.map(c=>'<div><b>'+esc(CATS[c].label)+'</b><span>'+summary.categories[c]+' / 5</span><span class="preview-meter"><i style="width:'+summary.categories[c]*20+'%"></i></span></div>').join("")+'</div><p class="note">個人の自己研修用です。教員の能力・人事評価・正式な研修修了の認定ではありません。</p></section>';
+}
+function persistProgram30(){
+ if(state.tab!=="program")return;
+ const note=document.getElementById("program-note"),next=document.getElementById("program-next");
+ if(note&&next)saveProgramFields(state.program30,selectedProgramDay(state.program30).id,note.value,next.value);
+}
+function bindProgram30(){
+ app.querySelectorAll("[data-program-day]").forEach(btn=>btn.onclick=()=>{
+  const id=btn.dataset.programDay;if(!Object.hasOwn(PROGRAM_BY_ID,id))return;
+  persistInputs();state.program30.selected=id;save();render();
+  const target=document.getElementById("program-title");target?.focus({preventScroll:true});target?.scrollIntoView({block:"nearest",behavior:"instant"});
+ });
+ const complete=app.querySelector("[data-program-complete]");
+ if(complete)complete.onclick=()=>{
+  persistInputs();const id=selectedProgramDay(state.program30).id,done=complete.dataset.programComplete==="true";
+  if(!setProgramCompletion(state.program30,id,done))return;
+  state.program30.selected=id;save();render();document.getElementById("program-title")?.focus({preventScroll:true});toast(done?"実践プログラムに記録しました":"未完了に戻しました。メモはそのままです");
+ };
+}
+
+
+/* The report is an individual practice record, never an official training certificate. */
+function programReport(program){
+ const summary=programSummary(program);
+ const rows=PROGRAM30.map(item=>{const entry=programEntry(program,item.id);return {id:item.id,day:item.day,cat:item.cat,title:item.title,done:entry.done===true,completedOn:entry.done&&validDate(entry.completedOn)?entry.completedOn:"",hasNote:!!entry.note.trim(),hasNext:!!entry.next.trim()};});
+ const dates=rows.map(x=>x.completedOn).filter(Boolean).sort();
+ return {...summary,rows,first:dates[0]||"",last:dates[dates.length-1]||"",noteCount:rows.filter(x=>x.hasNote).length,nextCount:rows.filter(x=>x.hasNext).length,certificate:summary.completed===30};
+}
+function csvCell(v){return '"'+String(v??"").replaceAll('"','""')+'"';}
+function programReportCSV(program){
+ const report=programReport(program);
+ return "\uFEFF"+[["テーマID","Day","分野","テーマ","完了","完了日","気づきの記入","次の一手の記入"],...report.rows.map(x=>[x.id,x.day,CATS[x.cat].label,x.title,x.done?1:0,x.completedOn,x.hasNote?1:0,x.hasNext?1:0])].map(row=>row.map(csvCell).join(",")).join("\r\n");
+}
+function renderProgramReport(program){
+ const report=programReport(program);
+ const categories=ORDER.map(cat=>'<div><b>'+esc(CATS[cat].label)+'</b><span>'+report.categories[cat]+' / 5</span><span class="preview-meter"><i style="width:'+report.categories[cat]*20+'%"></i></span></div>').join("");
+ const rows=report.rows.map(x=>'<tr><th scope="row">'+String(x.day).padStart(2,"0")+'</th><td>'+esc(x.title)+'</td><td>'+esc(CATS[x.cat].label)+'</td><td>'+(x.done?'完了':'未完了')+'</td><td>'+esc(x.completedOn||"—")+'</td></tr>').join("");
+ return '<section class="card training-report-controls"><button class="btn ghost" data-tab="program">← 30日実践へ</button><h1>30日実践 成果レポート</h1><p class="note">端末内の自己記録を集計。個人名・自由記述は初期状態で出力しません。</p><button class="btn primary" data-act="printProgramReport">レポートを印刷・PDF保存</button><button class="btn ghost" data-act="exportProgramReport">30テーマの集計CSVを書き出す</button><label class="privacy-opt"><input type="checkbox" id="program-report-include">気づき・次の一手も印刷に含める（任意）</label>'
+ +(report.certificate?'<button class="btn ghost" data-act="printProgramCard">30テーマ達成記念カードを印刷</button>':'<p class="note">30テーマ達成すると、自己記録に基づく達成記念カードを出力できます。</p>')+'</section>'
+ +'<article class="card training-report" id="program-report-print"><h2>教師の30日実践 成果レポート</h2><p class="note">自己研修の匿名記録｜正式な研修修了・人事評価の証明ではありません。</p><div class="portfolio-metrics">'+[["完了テーマ",report.completed+" / 30"],["気づき記入",report.noteCount+" 件"],["次の一手記入",report.nextCount+" 件"],["未完了の下書き",report.drafts+" 件"]].map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join("")+'</div><p>完了日の範囲：'+(report.first?esc(report.first+" 〜 "+report.last):"記録なし")+'</p><h3>6分野の実践</h3><div class="program-category-grid">'+categories+'</div><h3>テーマ別の記録</h3><div class="training-table-wrap"><table class="training-table"><thead><tr><th>Day</th><th>テーマ</th><th>分野</th><th>状態</th><th>完了日</th></tr></thead><tbody>'+rows+'</tbody></table></div><section id="program-report-notes" hidden></section></article>'
+ +(report.certificate?'<article class="card training-certificate" id="program-card-print"><div class="certificate-mark" aria-hidden="true">✦</div><p>まなびたね｜先生っち</p><h2>30テーマ達成記念</h2><p>小さな実践を積み重ね、30テーマに取り組みました。</p><strong>30 / 30</strong><p>'+(report.last?'記録上の最終完了日 '+esc(report.last):'日付の記録なし')+'</p><small>本人の自己記録に基づく記念カードです。正式な研修修了・資格・能力の証明ではありません。</small></article>':'');
+}
+function printProgramDocument(mode){
+ if(mode==="card"&&!programReport(state.program30).certificate)return;
+ const target=document.getElementById("program-report-notes");
+ if(!target)return;
+ const include=mode==="report"&&document.getElementById("program-report-include")?.checked;
+ if(include&&!confirm("自由記述に個人名・学校名や個別事案などを含めていないことを確認しましたか？"))return;
+ target.innerHTML=include?'<h3>実践の振り返り（任意記録）</h3>'+PROGRAM30.filter(x=>{const e=programEntry(state.program30,x.id);return e.note.trim()||e.next.trim();}).map(x=>{const e=programEntry(state.program30,x.id);return '<section class="training-note"><h4>Day '+x.day+'｜'+esc(x.title)+'</h4>'+(e.note?'<p><b>気づき：</b> '+esc(e.note)+'</p>':'')+(e.next?'<p><b>次の一手：</b> '+esc(e.next)+'</p>':'')+'</section>';}).join(""):"";
+ target.hidden=!include;
+ document.body.classList.add(mode==="card"?"printing-program-card":"printing-program-report");
+ const clear=()=>{document.body.classList.remove("printing-program-card","printing-program-report");target.hidden=true;target.innerHTML="";window.removeEventListener("afterprint",clear);};
+ window.addEventListener("afterprint",clear,{once:true});
+ try{window.print();}catch(e){clear();toast("印刷を開始できませんでした");}
+}
+function exportProgramReport(){
+ const blob=new Blob([programReportCSV(state.program30)],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="teacherchi-program30-"+todayStr()+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+/* User-authored courses are separate from the fixed workbook and normal missions. */
+const CUSTOM_MAX_COURSES=8,CUSTOM_MAX_THEMES=30;
+function defaultCustomTraining(){return {version:1,nextCourse:1,selected:"",courses:[]};}
+function customId(v,prefix){return typeof v==="string"&&new RegExp("^"+prefix+"[1-9][0-9]{0,7}$").test(v);}
+function normalizeCustomTraining(v){
+ const out=defaultCustomTraining();if(v==null)return out;
+ if(!isObj(v)||v.version!==1||!Array.isArray(v.courses)||v.courses.length>CUSTOM_MAX_COURSES)throw Error("custom course format");
+ const seen=new Set();
+ for(const c of v.courses){
+  if(!isObj(c)||!customId(c.id,"c")||seen.has(c.id)||!Array.isArray(c.themes)||c.themes.length>CUSTOM_MAX_THEMES||!str(c.title,80).trim())throw Error("custom course");
+  seen.add(c.id);const course={id:c.id,title:str(c.title,80),goal:str(c.goal,500),archived:c.archived===true,nextTheme:1,selected:"",themes:[]};
+  const themeIds=new Set();
+  for(const m of c.themes){
+   if(!isObj(m)||!customId(m.id,"t")||themeIds.has(m.id)||!str(m.title,100).trim()||!str(m.action,800).trim()||!ORDER.includes(m.cat))throw Error("custom theme");
+   themeIds.add(m.id);course.themes.push({id:m.id,cat:m.cat,title:str(m.title,100),action:str(m.action,800),reflection:str(m.reflection,500),note:str(m.note,3000),next:str(m.next,3000),definitionLocked:m.definitionLocked===true||m.done===true||!!str(m.note,3000).trim()||!!str(m.next,3000).trim()||validDate(m.completedOn),done:m.done===true,completedOn:m.done===true&&validDate(m.completedOn)?m.completedOn:""});
+  }
+  course.nextTheme=Math.max(1,...course.themes.map(m=>Number(m.id.slice(1))+1),nat(c.nextTheme,100000000));
+  if(themeIds.has(c.selected))course.selected=c.selected;
+  out.courses.push(course);
+ }
+ out.nextCourse=Math.max(1,...out.courses.map(c=>Number(c.id.slice(1))+1),nat(v.nextCourse,100000000));
+ if(seen.has(v.selected))out.selected=v.selected;
+ return out;
+}
+function customCurrent(training){return training.courses.find(c=>c.id===training.selected)||training.courses.find(c=>!c.archived)||null;}
+function customTheme(course){return course?.themes.find(m=>m.id===course.selected)||course?.themes.find(m=>!m.done)||course?.themes[0]||null;}
+function customCourseSummary(c){return {total:c.themes.length,done:c.themes.filter(m=>m.done).length,drafts:c.themes.filter(m=>!m.done&&(m.note.trim()||m.next.trim())).length};}
+function addCustomCourse(training,title,goal){
+ title=str(title,80).trim();goal=str(goal,500).trim();
+ if(!title||training.courses.length>=CUSTOM_MAX_COURSES||training.nextCourse>99999999)return false;
+ const id="c"+training.nextCourse++;training.courses.push({id,title,goal,archived:false,nextTheme:1,selected:"",themes:[]});training.selected=id;return true;
+}
+function addCustomTheme(course,cat,title,action,reflection){
+ title=str(title,100).trim();action=str(action,800).trim();reflection=str(reflection,500).trim();
+ if(!course||course.archived||!ORDER.includes(cat)||!title||!action||course.themes.length>=CUSTOM_MAX_THEMES||course.nextTheme>99999999)return false;
+ const id="t"+course.nextTheme++;course.themes.push({id,cat,title,action,reflection,note:"",next:"",done:false,completedOn:""});course.selected=id;return true;
+}
+function setCustomCompletion(course,id,done,date=todayStr()){
+ if(!course||course.archived||typeof done!=="boolean"||done&&!validDate(date))return false;
+ const m=course.themes.find(x=>x.id===id);if(!m)return false;
+ if(done)m.definitionLocked=true;m.completedOn=done?(m.done&&m.completedOn?m.completedOn:date):"";m.done=done;return true;
+}
+function setCustomArchived(course,on){if(!course||typeof on!=="boolean")return false;course.archived=on;return true;}
+
+/* Share only course definitions, never personal learning records. */
+const TRAINING_TEMPLATE_PRESETS=[
+ {
+  "id": "class-safety",
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "安心して学べる学級づくり",
+   "goal": "子どもが安心して参加・相談できる仕組みを見直す。",
+   "themes": [
+    {
+     "cat": "gakkyu",
+     "title": "安心できる約束",
+     "action": "困ったときの伝え方と、意見が異なっても尊重する約束を確認する。",
+     "reflection": "子ども自身の言葉で説明できるか。"
+    },
+    {
+     "cat": "seito",
+     "title": "参加方法の選択肢",
+     "action": "挙手・短い記述・合図など複数の参加方法を用意する。",
+     "reflection": "実際に使いやすかったか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "間違いから学ぶ授業",
+     "action": "考え方の違いを理由とともに扱い、再挑戦の機会を設ける。",
+     "reflection": "安心して考え直せる雰囲気だったか。"
+    },
+    {
+     "cat": "team",
+     "title": "学年で対応をそろえる",
+     "action": "個人情報を共有せず共通する声かけや相談手順を確認する。",
+     "reflection": "一人で抱え込まない仕組みか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "相談経路を確認する",
+     "action": "学校で定めた相談先と報告手順を確認する。緊急時は現場対応を優先する。",
+     "reflection": "迷う場合の相談先が明確か。"
+    },
+    {
+     "cat": "ningen",
+     "title": "次の改善を一つ決める",
+     "action": "行った働きかけと見えた変化を、個人を特定しない形で整理する。",
+     "reflection": "次に確かめたい手立ては何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "lesson-study",
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "授業研究・発問と見取り",
+   "goal": "授業の目標から発問・子どもの反応・改善をつなぐ。",
+   "themes": [
+    {
+     "cat": "jugyo",
+     "title": "ゴールを言葉にする",
+     "action": "本時のゴールと子どもが説明できる姿を一つ考える。",
+     "reflection": "学習活動とつながるか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "中心発問を練る",
+     "action": "答えだけでなく根拠が見える問いを一つ作る。",
+     "reflection": "どのような考えが生まれたか。"
+    },
+    {
+     "cat": "seito",
+     "title": "参加の様子を見取る",
+     "action": "発言だけでなく書く・操作する・聴く参加にも着目する。",
+     "reflection": "次に支援したい学び方は何か。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "終末で学びを確認する",
+     "action": "短い説明や例題で本時の学びを確かめる。",
+     "reflection": "ゴールに対し何が分かったか。"
+    },
+    {
+     "cat": "team",
+     "title": "研究協議を行動につなぐ",
+     "action": "事実・解釈・提案を分けて協議し改善点を一つ選ぶ。",
+     "reflection": "次に試す行動は明確か。"
+    },
+    {
+     "cat": "ningen",
+     "title": "改善結果を比べる",
+     "action": "次の授業で手立てを試し条件と見えた変化を振り返る。",
+     "reflection": "継続点と改善点は何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "school-research",
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "校内研究・実践の共有",
+   "goal": "研究主題を日常の実践に結びつけ、同僚と学び合う。",
+   "themes": [
+    {
+     "cat": "team",
+     "title": "主題を実践の問いに変える",
+     "action": "研究主題から各学級・教科で試せる問いを一つ選ぶ。",
+     "reflection": "どの行動が主題と結びつくか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "手立てと観察点を決める",
+     "action": "試す手立てと確認する行動や成果を決める。",
+     "reflection": "観察点は具体的か。"
+    },
+    {
+     "cat": "ningen",
+     "title": "短い実践メモを作る",
+     "action": "目的・手立て・変化・次の一手を整理する。児童個人の情報は書かない。",
+     "reflection": "再現できる情報になったか。"
+    },
+    {
+     "cat": "team",
+     "title": "短時間の実践共有",
+     "action": "同僚の都合に配慮し一つの工夫と質問を共有する。",
+     "reflection": "次につながる気づきはあったか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "研究記録の扱いを点検",
+     "action": "学校の情報管理ルールと共有範囲を確認する。",
+     "reflection": "外部に出せる情報とそうでない情報を区別できるか。"
+    },
+    {
+     "cat": "gakkyu",
+     "title": "次の実践を無理なく続ける",
+     "action": "状況に合う継続方法と振り返る時期を決める。",
+     "reflection": "負担を増やさない工夫は何か。"
+    }
+   ]
+  }
+ }
+];
+
+
+/* v2.12 public, original training library. Catalog metadata never enters template files. */
+const TRAINING_LIBRARY_GROUPS={foundation:"基礎・自己研修",lesson:"授業づくり",support:"学級・支援・人権",organization:"校内連携・運営",safety:"ICT・安全"};
+const TRAINING_LIBRARY_META={"class-safety":{"group":"support","roles":["class","support","coordinator"]},"lesson-study":{"group":"lesson","roles":["class","specialist","coordinator"]},"school-research":{"group":"organization","roles":["coordinator","leader","class","specialist"]}};
+TRAINING_TEMPLATE_PRESETS.forEach(p=>Object.assign(p,TRAINING_LIBRARY_META[p.id]||{}));
+TRAINING_TEMPLATE_PRESETS.push(...[
+ {
+  "id": "early-career",
+  "group": "foundation",
+  "roles": [
+   "class",
+   "general",
+   "specialist"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "初任・若手の実践スタート",
+   "goal": "日々の授業と学級経営を無理なく始め、相談しながら改善する。",
+   "themes": [
+    {
+     "cat": "jugyo",
+     "title": "授業の流れを短く整理する",
+     "action": "本時の目標、活動、終末の確認を3行で書いてから授業する。",
+     "reflection": "活動と目標がつながったか。"
+    },
+    {
+     "cat": "gakkyu",
+     "title": "朝と帰りの流れを見える化",
+     "action": "一つの場面の手順を簡潔に示し、子ども自身が確認できるようにする。",
+     "reflection": "追加指示が必要だった点は何か。"
+    },
+    {
+     "cat": "seito",
+     "title": "小さなよさを見取る",
+     "action": "普段目立ちにくい参加や工夫にも着目し、具体的な言葉で認める。",
+     "reflection": "誰でも参加できる条件は何か。"
+    },
+    {
+     "cat": "team",
+     "title": "困ったときの相談経路",
+     "action": "校内の担当者を確認し、一人で抱えない相談の方法を整理する。",
+     "reflection": "迷う場面で誰に相談できるか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "日常の安全点検",
+     "action": "移動・活動・教材の扱いを点検し、危険は学校の手順で対応する。",
+     "reflection": "次も継続したい確認は何か。"
+    },
+    {
+     "cat": "ningen",
+     "title": "一週間の実践を整える",
+     "action": "できたこと一つと次に試すこと一つを記録する。",
+     "reflection": "無理なく続けるために減らせる負担は何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "inclusive-support",
+  "group": "support",
+  "roles": [
+   "support",
+   "class",
+   "specialist"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "特別支援・学びへの参加",
+   "goal": "本人の意見と個別の学び方を尊重し、参加しやすい手立てを試す。",
+   "themes": [
+    {
+     "cat": "seito",
+     "title": "本人の選択を確かめる",
+     "action": "本人が選べる方法で希望や困りごとを確かめる。診断や決めつけをしない。",
+     "reflection": "本人にとって選びやすい方法だったか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "指示を分かりやすくする",
+     "action": "活動の手順を短く示し、実物・文字・絵など必要な表し方を選ぶ。",
+     "reflection": "次の行動を自分で確認できたか。"
+    },
+    {
+     "cat": "gakkyu",
+     "title": "環境を整える",
+     "action": "座席や音、掲示、動線などから改善できる条件を一つ考える。",
+     "reflection": "どんな環境なら参加しやすいか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "表現方法を選べるようにする",
+     "action": "共通の学習目標に対し、口頭・記述・操作など必要な選択肢を用意する。",
+     "reflection": "学びを確かめられたか。"
+    },
+    {
+     "cat": "team",
+     "title": "支援をチームで見直す",
+     "action": "本人・保護者の意向と校内の手順を尊重し、関係者と必要な支援を検討する。個人情報は指定方法で扱う。",
+     "reflection": "役割と見直しの時期は共有できたか。"
+    },
+    {
+     "cat": "ningen",
+     "title": "手立ての効果を振り返る",
+     "action": "参加のしやすさや本人の反応を確かめ、続ける手立てを一つ選ぶ。",
+     "reflection": "次回の確認方法は何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "science-safety",
+  "group": "lesson",
+  "roles": [
+   "specialist",
+   "class",
+   "coordinator"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "理科専科・実験と授業改善",
+   "goal": "理科の授業で安全を優先し、予想・観察・根拠をつなぐ。",
+   "themes": [
+    {
+     "cat": "anzen",
+     "title": "実験の安全条件を確かめる",
+     "action": "予定する実験の危険、器具、保護具、換気、緊急時の手順を学校の基準と教材の説明で確認する。危険を解消できなければ実施しない。",
+     "reflection": "実施前に誰と何を確認するか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "予想と根拠をつなぐ",
+     "action": "結果を予想し、その理由を子どもが言葉や図で表す機会をつくる。",
+     "reflection": "考えの根拠が見えたか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "変える条件を整理する",
+     "action": "比較したい条件と同じにする条件を確かめ、観察や測定の方法を整理する。",
+     "reflection": "比較可能な記録になったか。"
+    },
+    {
+     "cat": "seito",
+     "title": "全員が実験に参加できる役割",
+     "action": "観察・記録・安全確認など、活動に応じた役割と交代の方法を考える。",
+     "reflection": "参加機会の偏りはなかったか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "結果と考察を分ける",
+     "action": "観察事実とそこから考えたことを分け、根拠を示して説明する活動をつくる。",
+     "reflection": "結果から言えることと推測を分けられたか。"
+    },
+    {
+     "cat": "team",
+     "title": "実験後の改善と点検",
+     "action": "器具・薬品の片付けと保管を学校の手順で確認し、次の授業への改善点を整理する。",
+     "reflection": "安全と学びを両立する工夫は何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "digital-citizenship",
+  "group": "safety",
+  "roles": [
+   "class",
+   "specialist",
+   "coordinator",
+   "leader"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "ICT活用・情報の扱い",
+   "goal": "ICTを学習の目的に合わせて活用し、安全な情報の扱いを見直す。",
+   "themes": [
+    {
+     "cat": "jugyo",
+     "title": "ICTの目的を確認する",
+     "action": "紙や対話との違いを考え、端末を使うと学びやすくなる場面を一つ選ぶ。",
+     "reflection": "操作ではなく学びの成果を確認できたか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "使い方の見通しを示す",
+     "action": "必要な操作を短く実演し、端末を使わない代替手段も用意する。",
+     "reflection": "操作が学習の妨げにならなかったか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "公開範囲と個人情報の確認",
+     "action": "提出物や共有設定を学校のルールに沿って確認し、不要な個人情報を収集しない。",
+     "reflection": "必要最小限の情報になっているか。"
+    },
+    {
+     "cat": "seito",
+     "title": "ネットの困りごとを相談する",
+     "action": "困ったときの相談相手と、相手を傷つけない伝え方を確認する。",
+     "reflection": "子どもが相談先を説明できるか。"
+    },
+    {
+     "cat": "ningen",
+     "title": "AIの回答を確かめる",
+     "action": "AIの出力を鵜呑みにせず、一次資料と照合する例を考える。個人情報を入力しない。",
+     "reflection": "誤りと不確かさを区別できるか。"
+    },
+    {
+     "cat": "team",
+     "title": "校内で活用例を共有する",
+     "action": "個人情報を含まない教材の工夫と注意点を整理して共有する。",
+     "reflection": "他の先生が安全に再利用できるか。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "human-rights",
+  "group": "support",
+  "roles": [
+   "class",
+   "support",
+   "coordinator"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "人権教育・対話と尊重",
+   "goal": "多様な意見を尊重し、安心して話せる学級の関わり方を見直す。",
+   "themes": [
+    {
+     "cat": "seito",
+     "title": "決めつけを避ける言葉",
+     "action": "本人の意見を確かめ、属性や外見で能力・気持ちを決めつけない声かけを考える。",
+     "reflection": "本人の選択を尊重できたか。"
+    },
+    {
+     "cat": "gakkyu",
+     "title": "話さない自由も大切にする",
+     "action": "対話活動で発言・記述・パスなどの選択肢を用意し、個人的な経験の開示を強制しない。",
+     "reflection": "安心して参加方法を選べたか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "異なる視点から考える",
+     "action": "架空の場面を用いて、複数の登場人物の考えと理由を比較する。",
+     "reflection": "一つの正解や属性の優劣に誘導していないか。"
+    },
+    {
+     "cat": "gakkyu",
+     "title": "からかいを見過ごさない",
+     "action": "傷つける言動があれば安全確保と学校の対応手順を優先し、尊重する行動を具体的に示す。",
+     "reflection": "相談しやすい環境をどう整えるか。"
+    },
+    {
+     "cat": "team",
+     "title": "人権教育の実践を共有",
+     "action": "個人情報を含めず、発問や参加方法などの手立てを同僚と確認する。",
+     "reflection": "学級間で共通に大切にできることは何か。"
+    },
+    {
+     "cat": "ningen",
+     "title": "日常の関わりを振り返る",
+     "action": "自分の言葉や進め方で改善できる点を一つ選び、次の機会に試す。",
+     "reflection": "変化をどのように確かめるか。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "grade-team",
+  "group": "organization",
+  "roles": [
+   "class",
+   "coordinator",
+   "leader"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "学年経営・保護者との連携",
+   "goal": "学年内の見通しをそろえ、必要な情報を適切に伝える。",
+   "themes": [
+    {
+     "cat": "team",
+     "title": "学年の予定をそろえる",
+     "action": "期限と役割、共有が必要な事項を短く整理して確認する。",
+     "reflection": "重複や抜けはないか。"
+    },
+    {
+     "cat": "gakkyu",
+     "title": "共通する生活の約束",
+     "action": "学年で大切にする約束と学級ごとの工夫を区別して整理する。",
+     "reflection": "共通化する理由が明確か。"
+    },
+    {
+     "cat": "seito",
+     "title": "保護者との対話を整える",
+     "action": "事実・相手の希望・今後の対応を分けて聴く。個別記録は校内の指定方法で扱う。",
+     "reflection": "一方的な説明になっていないか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "連絡手段と記録の確認",
+     "action": "学校指定の連絡手段と共有範囲を確認し、個人情報を適切に扱う。",
+     "reflection": "必要な相手にだけ伝わるか。"
+    },
+    {
+     "cat": "team",
+     "title": "役割の偏りを見直す",
+     "action": "業務量と期限を確認し、相談して分担や手順を調整する。",
+     "reflection": "誰かに負担が集中していないか。"
+    },
+    {
+     "cat": "ningen",
+     "title": "学年の改善を一つ決める",
+     "action": "うまくいった仕組みと次に変えることを整理する。",
+     "reflection": "来週に試せる行動は何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mentor",
+  "group": "organization",
+  "roles": [
+   "coordinator",
+   "leader",
+   "class",
+   "specialist"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "中堅・若手への伴走支援",
+   "goal": "若手教員の主体性を尊重して相談と学び合いを支える。",
+   "themes": [
+    {
+     "cat": "team",
+     "title": "相談の目的を確かめる",
+     "action": "相手が必要としている支援を聴き、助言を押し付けない。",
+     "reflection": "本人が決めたいことを確認できたか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "授業を見る観点を共有",
+     "action": "本人と相談して観察する視点を一つ決め、事実に着目する。",
+     "reflection": "観察は評価の押し付けになっていないか。"
+    },
+    {
+     "cat": "team",
+     "title": "よかった点を具体的に伝える",
+     "action": "観察できた工夫を行動と結びつけて伝える。",
+     "reflection": "相手の次の実践につながるか。"
+    },
+    {
+     "cat": "ningen",
+     "title": "小さな改善案を一緒に考える",
+     "action": "本人の目標と負担を確認して、試せる改善を一つ選ぶ。",
+     "reflection": "本人の意思が反映されているか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "相談内容の扱いを確認",
+     "action": "必要な共有範囲と学校の報告手順を守る。守秘と緊急対応の両方を考える。",
+     "reflection": "安心して相談できる条件は何か。"
+    },
+    {
+     "cat": "team",
+     "title": "次の相談機会を確保する",
+     "action": "相手の都合に合わせて振り返る機会を相談する。",
+     "reflection": "無理なく継続できるか。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "school-leadership",
+  "group": "organization",
+  "roles": [
+   "leader",
+   "coordinator"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "管理職・学校改善",
+   "goal": "学校全体の安心・教育活動・業務の改善を小さな行動につなげる。",
+   "themes": [
+    {
+     "cat": "team",
+     "title": "改善する課題を一つ選ぶ",
+     "action": "教職員の意見や学校の状況を確認し、目的と対象範囲を整理する。",
+     "reflection": "現場の困りごととつながっているか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "授業改善を支える条件",
+     "action": "教材・時間・相談の機会など、実践を支える条件を一つ整える。",
+     "reflection": "先生が自分で選べる余地はあるか。"
+    },
+    {
+     "cat": "seito",
+     "title": "相談体制の利用しやすさ",
+     "action": "児童生徒・教職員の相談経路を確認し、必要な改善を関係者と検討する。",
+     "reflection": "困ったときに相談先が分かるか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "緊急時の連携を点検",
+     "action": "学校の危機管理手順と役割を確認し、不明点を関係者と整理する。",
+     "reflection": "実際の対応に迷いがないか。"
+    },
+    {
+     "cat": "team",
+     "title": "業務の優先順位を調整",
+     "action": "目的・期限・負担を確認し、重複する作業や会議の見直しを検討する。",
+     "reflection": "教育活動に必要な時間を確保できるか。"
+    },
+    {
+     "cat": "ningen",
+     "title": "改善の結果を振り返る",
+     "action": "実行した手立てと確認できた事実を整理し、次の見直し時期を決める。",
+     "reflection": "継続・変更・停止の判断根拠は何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "sustainable-work",
+  "group": "foundation",
+  "roles": [
+   "general",
+   "class",
+   "specialist",
+   "support",
+   "coordinator",
+   "leader"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "働き方・持続可能な自己研修",
+   "goal": "休息と業務の見通しを大切にし、無理なく学び続ける。",
+   "themes": [
+    {
+     "cat": "ningen",
+     "title": "今週の優先事項を整理",
+     "action": "必要な仕事の目的と期限を見て、今週取り組むことを一つ決める。",
+     "reflection": "後日でもよいことは何か。"
+    },
+    {
+     "cat": "team",
+     "title": "抱え込みを減らす相談",
+     "action": "必要な協力と期限を明確にして、担当者に相談する。",
+     "reflection": "共有できる役割は何か。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "教材準備を再利用する",
+     "action": "学習目標に合う既存教材を選び、必要な部分だけ調整する。",
+     "reflection": "準備時間と学習価値の両方を確認できたか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "情報の整理と保管",
+     "action": "必要な記録を学校の手順に沿って整理する。自己研修アプリに個人情報を移さない。",
+     "reflection": "迷わず探せる状態になったか。"
+    },
+    {
+     "cat": "ningen",
+     "title": "休息の時間を確保する",
+     "action": "学校の勤務・連絡のルールに沿って、休息を妨げない予定を考える。",
+     "reflection": "無理なく続ける条件は何か。"
+    },
+    {
+     "cat": "ningen",
+     "title": "続けたい習慣を一つ選ぶ",
+     "action": "一週間の負担と実践を振り返り、次週も続けられる一つの習慣を決める。",
+     "reflection": "減らすことと続けることは何か。"
+    }
+   ]
+  }
+ }
+]);
+
+let libraryGroup="all",libraryRole="all",libraryQuery="",libraryLimit=6;
+function libraryEntries({group="all",role="all",query="",preferredRole="general"}={}){
+ const terms=String(query??"").normalize("NFKC").toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+ return TRAINING_TEMPLATE_PRESETS.map((p,index)=>({p,index})).filter(({p})=>{
+  if(group!=="all"&&p.group!==group)return false;
+  if(role!=="all"&&!p.roles?.includes(role))return false;
+  const fields=[p.template.title,p.template.goal,TRAINING_LIBRARY_GROUPS[p.group],...(p.roles||[]).map(r=>ROLES[r]?.label),...p.template.themes.flatMap(m=>[CATS[m.cat]?.label,m.title,m.action,m.reflection])];
+  const hay=fields.join(" ").normalize("NFKC").toLocaleLowerCase();
+  return terms.every(term=>hay.includes(term));
+ }).sort((a,b)=>(preferredRole==="general"?0:Number(b.p.roles?.includes(preferredRole))-Number(a.p.roles?.includes(preferredRole)))||a.index-b.index).map(x=>x.p);
+}
+function libraryCard(p,mode="library"){
+ const recommended=state.profile.role!=="general"&&p.roles?.includes(state.profile.role);
+ return '<button type="button" class="template-choice" '+(mode==="library"?'data-library-preset':'data-template-preset')+'="'+p.id+'"><small>'+esc(TRAINING_LIBRARY_GROUPS[p.group])+' · '+p.template.themes.length+' テーマ'+(recommended?' · 担当に関連':'')+'</small><b>'+esc(p.template.title)+'</b><span>'+esc(p.template.goal)+'</span><span class="library-roles">'+p.roles.map(r=>esc(ROLES[r].label)).join('・')+'</span><span class="template-choice-link">内容を確認する →</span></button>';
+}
+function renderTrainingLibrary(){
+ const full=state.customTraining.courses.length>=CUSTOM_MAX_COURSES;
+ const items=libraryEntries({group:libraryGroup,role:libraryRole,query:libraryQuery,preferredRole:state.profile.role});
+ const filter=(key,options,selected)=>'<div class="practice-filters library-filters">'+options.map(([id,label])=>'<button type="button" data-library-'+key+'="'+id+'" class="'+(selected===id?'on':'')+'" aria-pressed="'+(selected===id)+'">'+esc(label)+'</button>').join("")+'</div>';
+ return '<section class="card library-intro"><button class="btn ghost" data-tab="custom-program">← 自分の研修コースへ</button><h1>先生の研修ライブラリー</h1><p>研修の目的や担当に合わせて、必要な実践コースを選ぶ。すべて無料で内容を確認・配布できます。</p><button class="btn ghost template-import-button" data-tab="annual-training">年間校内研修計画を作る →</button><div class="library-stats"><div><b>'+TRAINING_TEMPLATE_PRESETS.length+'</b><small>コース</small></div><div><b>'+TRAINING_TEMPLATE_PRESETS.reduce((n,p)=>n+p.template.themes.length,0)+'</b><small>実践テーマ</small></div></div><p class="note">研修担当者への個人記録の送信は行いません。正式な研修修了・能力評価を認定するものではありません。</p>'+(full?'<p class="library-capacity">8コース登録済みです。内容の閲覧・配布用JSONの保存は引き続き利用できます。</p>':'')+'</section>'
+ +'<section class="card library-results"><h2>目的から研修を探す</h2><div class="field"><label for="library-query">キーワード</label><input id="library-query" maxlength="100" value="'+esc(libraryQuery)+'" placeholder="例：理科、発問、人権、支援"></div><div class="controls"><button class="btn primary" data-library-search>検索する</button><button class="btn ghost" data-library-reset>絞り込みを解除</button></div><h3>研修の目的</h3>'+filter("group",[["all","すべて"],...Object.entries(TRAINING_LIBRARY_GROUPS)],libraryGroup)+'<details class="library-role-panel"'+(libraryRole!=="all"?' open':'')+'><summary>担当で絞り込む</summary>'+filter("role",[["all","全担当"],...Object.entries(ROLES).map(([k,r])=>[k,r.label])],libraryRole)+'</details><p class="record-result" role="status">'+items.length+' コース中 '+Math.min(items.length,libraryLimit)+' 件表示</p><div class="template-grid">'+items.slice(0,libraryLimit).map(p=>libraryCard(p)).join("")+'</div>'+(!items.length?'<p class="empty">条件に合う研修がありません。別のキーワードや絞り込みを試してください。</p>':'')+(items.length>libraryLimit?'<button class="btn ghost record-more" data-library-more>さらに6コースを見る</button>':'')+'</section>';
+}
+function bindTrainingLibrary(){
+ if(state.tab!=="training-library")return;
+ const q=document.getElementById("library-query");
+ const refresh=(selector)=>{libraryQuery=q.value.trim();libraryLimit=6;render();app.querySelector(selector)?.focus({preventScroll:true});};
+ app.querySelector("[data-library-search]").onclick=()=>refresh("[data-library-search]");
+ q.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();refresh("[data-library-search]");}};
+ app.querySelector("[data-library-reset]").onclick=()=>{q.value="";libraryGroup="all";libraryRole="all";refresh("[data-library-reset]");};
+ for(const key of ["group","role"])app.querySelectorAll("[data-library-"+key+"]").forEach(btn=>btn.onclick=()=>{
+  const v=btn.getAttribute("data-library-"+key);if(key==="group")libraryGroup=v;else libraryRole=v;
+  refresh("[data-library-"+key+'="'+v+'"]');
+ });
+ const more=app.querySelector("[data-library-more]");if(more)more.onclick=()=>{libraryLimit+=6;render();app.querySelector("[data-library-more]")?.focus({preventScroll:true});};
+ app.querySelectorAll("[data-library-preset]").forEach(btn=>btn.onclick=()=>{
+  const p=TRAINING_TEMPLATE_PRESETS.find(x=>x.id===btn.dataset.libraryPreset);if(p){persistInputs();showTemplatePreview(p.template,"library");}
+ });
+}
+
+const TEMPLATE_MAX_BYTES=256*1024;
+function templateString(value,max,required=false){
+ if(typeof value!=="string"||value.length>max||required&&!value.trim())throw Error("template field");
+ return value.trim();
+}
+function exactTemplateKeys(value,keys){
+ return isObj(value)&&Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k));
+}
+function validateTrainingTemplate(value){
+ if(!exactTemplateKeys(value,["format","version","title","goal","themes"])||value.format!=="teacherchi-course-template"||value.version!==1||!Array.isArray(value.themes)||value.themes.length<1||value.themes.length>CUSTOM_MAX_THEMES)throw Error("template format");
+ return {format:"teacherchi-course-template",version:1,title:templateString(value.title,80,true),goal:templateString(value.goal,500),themes:value.themes.map(m=>{
+  if(!exactTemplateKeys(m,["cat","title","action","reflection"])||!ORDER.includes(m.cat))throw Error("template theme");
+  return {cat:m.cat,title:templateString(m.title,100,true),action:templateString(m.action,800,true),reflection:templateString(m.reflection,500)};
+ })};
+}
+function courseTemplate(course){
+ if(!course)throw Error("course required");
+ return validateTrainingTemplate({format:"teacherchi-course-template",version:1,title:course.title,goal:course.goal,themes:course.themes.map(({cat,title,action,reflection})=>({cat,title,action,reflection}))});
+}
+function importTrainingTemplate(training,value){
+ const v=validateTrainingTemplate(value);
+ if(training.courses.length>=CUSTOM_MAX_COURSES||!Number.isInteger(training.nextCourse)||training.nextCourse<1||training.nextCourse>99999999)return false;
+ const id="c"+training.nextCourse;if(training.courses.some(c=>c.id===id))return false;
+ const themes=v.themes.map((m,i)=>({...m,id:"t"+(i+1),note:"",next:"",done:false,completedOn:""}));
+ training.courses.push({id,title:v.title,goal:v.goal,archived:false,nextTheme:themes.length+1,selected:themes[0].id,themes});
+ training.nextCourse++;training.selected=id;return true;
+}
+function themeCanEdit(course,m){
+ return !!course&&!course.archived&&!!m&&!m.done&&!m.completedOn&&!m.note.trim()&&!m.next.trim()&&!m.definitionLocked;
+}
+function editCustomTheme(course,id,cat,title,action,reflection){
+ const m=course?.themes.find(x=>x.id===id);
+ if(!themeCanEdit(course,m)||!ORDER.includes(cat))return false;
+ try{title=templateString(title,100,true);action=templateString(action,800,true);reflection=templateString(reflection,500);}catch{return false;}
+ Object.assign(m,{cat,title,action,reflection});return true;
+}
+function renderTemplatePanel(training){
+ const full=training.courses.length>=CUSTOM_MAX_COURSES;
+ return '<section class="training-template-panel"><h2>先生の研修ライブラリー</h2><p>'+TRAINING_TEMPLATE_PRESETS.length+' コース・'+TRAINING_TEMPLATE_PRESETS.reduce((n,p)=>n+p.template.themes.length,0)+' テーマから、目的や担当に合わせて選べます。</p><button class="btn primary template-import-button" data-tab="training-library">研修ライブラリーから選ぶ →</button><h3 class="template-panel-heading">すぐ使える3つの見本</h3><div class="template-grid">'+TRAINING_TEMPLATE_PRESETS.slice(0,3).map(p=>libraryCard(p,"preset")).join("")+'</div><button class="btn ghost template-import-button" data-template-import'+(full?' disabled':'')+'>研修テンプレートJSONを読み込む</button><input id="template-file" type="file" accept=".json,application/json" hidden>'+(full?'<p class="note">最大8コースに達しています。保管済みも件数に含みます。ライブラリーでは閲覧・配布用JSON保存を続けられます。</p>':'<p class="note">読み込みは端末内で行い、既存コースを上書きしません。</p>')+'</section>';
+}
+function renderThemeEdit(course,m){
+ if(!themeCanEdit(course,m))return '<p class="note">実践・記入したことのあるテーマの内容は固定します。別の内容は新しいテーマとして追加してください。</p>';
+ return '<details class="custom-form template-edit"><summary>実践前のテーマ内容を編集する</summary><form id="custom-edit-form"><div class="field"><label>分野</label><div class="practice-filters custom-category">'+ORDER.map(c=>'<label><input type="radio" name="edit-category" value="'+c+'"'+(c===m.cat?' checked':'')+'> '+esc(CATS[c].label)+'</label>').join("")+'</div></div><div class="field"><label for="edit-theme-title">テーマ名</label><input id="edit-theme-title" required maxlength="100" value="'+esc(m.title)+'"></div><div class="field"><label for="edit-theme-action">実践すること</label><textarea id="edit-theme-action" required maxlength="800" rows="3">'+esc(m.action)+'</textarea></div><div class="field"><label for="edit-theme-question">振り返りの問い</label><textarea id="edit-theme-question" maxlength="500" rows="2">'+esc(m.reflection)+'</textarea></div><button class="btn primary" type="submit">テーマ内容を保存する</button></form></details>';
+}
+function showTemplatePreview(value,mode){
+ const template=validateTrainingTemplate(value),training=state.customTraining,importing=mode==="import"||mode==="library";
+ const close=()=>closeModal();
+ const full=training.courses.length>=CUSTOM_MAX_COURSES;
+ modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet template-dialog" role="dialog" aria-modal="true" aria-labelledby="template-heading" tabindex="-1"><button class="sheet-close" id="pclose" type="button">とじる</button><h3 id="template-heading">'+(importing?'取り込む研修コースを確認':'配布する研修内容を確認')+'</h3><p class="template-preview-title">'+esc(template.title)+'</p><p class="custom-goal">'+esc(template.goal)+'</p><p class="note">'+template.themes.length+' テーマ。'+(importing?'新しいコースとして追加します。':'研修内容だけを書き出します。気づき・次の一手・完了状態・日付・氏名は含みません。')+'</p><div class="template-preview-list">'+template.themes.map((m,i)=>'<details class="custom-form"><summary>'+String(i+1).padStart(2,"0")+'｜'+esc(m.title)+'</summary><p class="note">'+esc(CATS[m.cat].label)+'</p><p class="template-text">'+esc(m.action)+'</p>'+(m.reflection?'<p class="template-text"><b>振り返り：</b>'+esc(m.reflection)+'</p>':'')+'</details>').join("")+'</div><p class="note">学校名・児童・保護者・同僚を特定する情報を定義文に含めないでください。</p><label class="privacy-opt template-confirm"><input type="checkbox" id="template-confirm">研修内容に個人を特定する情報がないことを確認しました</label><button class="btn primary" id="template-apply" disabled>'+(importing?'新しいコースとして追加する':'テンプレートJSONを書き出す')+'</button>'+(importing&&full?'<p class="note">コース上限のため追加できません。</p>':'')+(importing?'<button class="btn ghost template-import-button" id="template-save-copy" disabled>配布用JSONだけ保存する</button>':'')+'</div></div>';
+ const sheet=modalRoot.querySelector(".template-dialog"),check=document.getElementById("template-confirm"),apply=document.getElementById("template-apply"),cancel=document.getElementById("pclose");
+ cancel.onclick=close;document.getElementById("scrim").onclick=e=>{if(e.target.id==="scrim")close();};
+ const copy=document.getElementById("template-save-copy");
+ check.onchange=()=>{apply.disabled=!check.checked||(importing&&full);if(copy)copy.disabled=!check.checked;};
+ if(copy)copy.onclick=()=>{if(!check.checked)return;downloadBackup(JSON.stringify(template,null,2),"teacherchi-course-template.json");close();toast("研修内容のみを書き出しました");};
+ apply.onclick=()=>{
+  if(!check.checked||state.customTraining!==training||importing&&full)return;
+  if(importing){
+   const candidate=normalizeCustomTraining(training);
+   if(!importTrainingTemplate(candidate,template)){toast("コースを追加できませんでした");return;}
+   const priorTab=state.tab;state.customTraining=candidate;state.tab="custom-program";
+   if(!save()){state.customTraining=training;state.tab=priorTab;save();toast("保存できませんでした。元のコースを保持しました");return;}
+   close();render();document.getElementById("main-view")?.focus({preventScroll:true});toast("新しい研修コースを追加しました");
+  }else{downloadBackup(JSON.stringify(template,null,2),"teacherchi-course-template.json");close();toast("研修内容のみを書き出しました");}
+ };
+ activateModal();
+}
+function bindTrainingTemplates(){
+ if(state.tab!=="custom-program")return;
+ const training=state.customTraining;
+ app.querySelectorAll("[data-template-preset]").forEach(btn=>btn.onclick=()=>{persistInputs();const p=TRAINING_TEMPLATE_PRESETS.find(x=>x.id===btn.dataset.templatePreset);if(p)showTemplatePreview(p.template,"import");});
+ const input=document.getElementById("template-file"),imp=app.querySelector("[data-template-import]");
+ if(input&&imp){
+  imp.onclick=()=>input.click();
+  input.onchange=async()=>{
+   const file=input.files?.[0];input.value="";if(!file)return;
+   if(file.size>TEMPLATE_MAX_BYTES){toast("256KB以内のテンプレートJSONを選んでください");return;}
+   try{const template=validateTrainingTemplate(JSON.parse((await file.text()).replace(/^\uFEFF/,"")));if(state.customTraining!==training||state.tab!=="custom-program")return;persistInputs();showTemplatePreview(template,"import");}
+   catch{toast("対応する研修テンプレートではありません。元の記録は変更していません");}
+  };
+ }
+ const exp=app.querySelector("[data-template-export]");
+ if(exp)exp.onclick=()=>{persistInputs();try{showTemplatePreview(courseTemplate(customCurrent(training)),"export");}catch{toast("実践テーマを1件以上作成してください");}};
+ const edit=document.getElementById("custom-edit-form");
+ if(edit)edit.onsubmit=e=>{
+  e.preventDefault();persistInputs();const course=customCurrent(training),m=customTheme(course);
+  if(!m||!editCustomTheme(course,m.id,edit.querySelector('input[name="edit-category"]:checked')?.value,document.getElementById("edit-theme-title").value,document.getElementById("edit-theme-action").value,document.getElementById("edit-theme-question").value)){toast("未実践・未記入のテーマだけ編集できます");return;}
+  save();render();toast("実践テーマを更新しました");
+ };
+}
+
+function renderCustomTraining(){
+ const training=state.customTraining,course=customCurrent(training),m=customTheme(course);
+ const list=training.courses.map(c=>{const p=customCourseSummary(c);return '<button type="button" class="custom-course'+(course?.id===c.id?' selected':'')+'" data-custom-course="'+c.id+'" aria-pressed="'+(course?.id===c.id)+'"><b>'+esc(c.title)+'</b><small>'+p.done+' / '+p.total+' テーマ完了'+(c.archived?' · 保管中':'')+'</small></button>';}).join("");
+ const creation=training.courses.length<CUSTOM_MAX_COURSES?'<details class="custom-form"'+(!training.courses.length?' open':'')+'><summary>＋ 新しい研修コースを作る</summary><form id="custom-course-form"><div class="field"><label for="custom-course-title">コース名</label><input id="custom-course-title" maxlength="80" required placeholder="例：理科の発問を改善する"></div><div class="field"><label for="custom-course-goal">研修のねらい（任意）</label><textarea id="custom-course-goal" maxlength="500" rows="2"></textarea></div><button class="btn primary" type="submit">コースを作成</button></form></details>':'<p class="note">コースは保管済みを含め最大8件です。</p>';
+ const start='<section class="card custom-intro"><button class="btn ghost" data-tab="program">← 30日実践へ</button><h1>オリジナル研修コース</h1><p>自分の研修テーマを作り、実践と振り返りを積み重ねます。すべて端末内の記録です。標準30日コースや経験値には影響しません。</p><p class="note">個人を特定する情報は入力しないでください。未保存の作成フォームは移動前に保存してください。</p><div class="custom-course-grid">'+list+'</div>'+creation+renderTemplatePanel(training)+'</section>';
+ if(!course)return start+'<p class="card empty">最初の研修コースを作ってみましょう。</p>';
+ const p=customCourseSummary(course);
+ const tabs=course.themes.map((x,i)=>'<button type="button" class="program-day'+(x.id===m?.id?' selected':'')+'" data-custom-theme="'+x.id+'" aria-pressed="'+(x.id===m?.id)+'"><small>テーマ '+(i+1)+' · '+esc(CATS[x.cat].label)+'</small><b>'+esc(x.title)+'</b><span>'+(x.done?'✓ 完了':x.note.trim()||x.next.trim()?'下書き':'未実践')+'</span></button>').join("");
+ const detail=m?'<section class="card custom-detail"><h2 id="custom-theme-heading" tabindex="-1">'+esc(m.title)+'</h2><p class="note">'+esc(CATS[m.cat].label)+'</p><p class="program-task"><b>実践すること</b>'+esc(m.action)+'</p>'+(m.reflection?'<div class="program-reflect"><b>振り返りの問い</b><p>'+esc(m.reflection)+'</p></div>':'')+'<div class="field"><label for="custom-note">気づいたこと</label><textarea id="custom-note" rows="3" maxlength="3000"'+(course.archived?' readonly':'')+'>'+esc(m.note)+'</textarea></div><div class="field"><label for="custom-next">次の一手</label><textarea id="custom-next" rows="2" maxlength="3000"'+(course.archived?' readonly':'')+'>'+esc(m.next)+'</textarea></div>'+(course.archived?'<p class="note">保管中です。再開すれば編集できます。</p>':m.done?'<p class="program-finished">✓ 完了 '+esc(m.completedOn)+'</p><button class="btn ghost" data-custom-complete="false">未完了に戻す（メモ保持）</button>':'<button class="btn primary" data-custom-complete="true">実践した ✓</button>')+renderThemeEdit(course,m)+'</section>':'';
+ const add=!course.archived&&course.themes.length<CUSTOM_MAX_THEMES?'<details class="custom-form"'+(!course.themes.length?' open':'')+'><summary>＋ 実践テーマを追加する</summary><form id="custom-theme-form"><div class="field"><label>分野</label><div class="practice-filters custom-category">'+ORDER.map(c=>'<label><input type="radio" name="custom-category" value="'+c+'"'+(c===ORDER[0]?' checked':'')+'> '+esc(CATS[c].label)+'</label>').join("")+'</div></div><div class="field"><label for="custom-theme-title">テーマ名</label><input id="custom-theme-title" required maxlength="100"></div><div class="field"><label for="custom-theme-action">実践すること</label><textarea id="custom-theme-action" required rows="3" maxlength="800"></textarea></div><div class="field"><label for="custom-theme-question">振り返りの問い（任意）</label><textarea id="custom-theme-question" rows="2" maxlength="500"></textarea></div><button class="btn primary" type="submit">テーマを追加</button></form></details>':'<p class="note">'+(course.archived?'保管中のコースです。':'テーマは1コース最大30件です。')+'</p>';
+ return start+'<section class="card custom-overview"><h2>'+esc(course.title)+'</h2>'+(course.goal?'<p class="custom-goal">'+esc(course.goal)+'</p>':'')+'<div class="program-count"><b>'+p.done+'</b> / '+p.total+' テーマ完了</div><div class="day-track"><i style="width:'+(p.total?p.done/p.total*100:0)+'%"></i></div><p class="note">'+(p.drafts?'下書き '+p.drafts+' 件。':'')+'テーマを選んで記録を続けられます。</p><div class="program-day-grid">'+tabs+'</div>'+add+(course.themes.length?'<button class="btn ghost template-import-button" data-template-export>研修内容を配布用JSONに書き出す</button>':'')+'<button class="btn ghost" data-custom-archive="'+(!course.archived)+'">'+(course.archived?'このコースを再開する':'このコースを保管する（記録保持）')+'</button></section>'+detail;
+}
+function persistCustomTraining(){
+ if(state.tab!=="custom-program")return;
+ const c=customCurrent(state.customTraining),m=customTheme(c),note=document.getElementById("custom-note"),next=document.getElementById("custom-next");
+ if(c&&!c.archived&&m&&note&&next){m.note=str(note.value,3000);m.next=str(next.value,3000);if(m.note.trim()||m.next.trim())m.definitionLocked=true;}
+}
+function bindCustomTraining(){
+ if(state.tab!=="custom-program")return;
+ const training=state.customTraining;
+ const change=()=>{save();render();};
+ app.querySelectorAll("[data-custom-course]").forEach(btn=>btn.onclick=()=>{persistInputs();if(!training.courses.some(c=>c.id===btn.dataset.customCourse))return;training.selected=btn.dataset.customCourse;change();});
+ app.querySelectorAll("[data-custom-theme]").forEach(btn=>btn.onclick=()=>{persistInputs();const c=customCurrent(training);if(!c?.themes.some(m=>m.id===btn.dataset.customTheme))return;c.selected=btn.dataset.customTheme;change();document.getElementById("custom-theme-heading")?.scrollIntoView({block:"nearest"});});
+ const form=document.getElementById("custom-course-form");
+ if(form)form.onsubmit=e=>{e.preventDefault();persistInputs();if(addCustomCourse(training,document.getElementById("custom-course-title").value,document.getElementById("custom-course-goal").value))change();else toast("コース名を確認してください");};
+ const tf=document.getElementById("custom-theme-form");
+ if(tf)tf.onsubmit=e=>{e.preventDefault();persistInputs();const c=customCurrent(training);if(addCustomTheme(c,tf.querySelector('input[name="custom-category"]:checked')?.value,document.getElementById("custom-theme-title").value,document.getElementById("custom-theme-action").value,document.getElementById("custom-theme-question").value)){change();document.getElementById("custom-theme-heading")?.scrollIntoView({block:"nearest"});}else toast("テーマ名と実践内容を確認してください");};
+ const complete=app.querySelector("[data-custom-complete]");
+ if(complete)complete.onclick=()=>{persistInputs();const c=customCurrent(training),m=customTheme(c);if(m&&setCustomCompletion(c,m.id,complete.dataset.customComplete==="true"))change();};
+ const archive=app.querySelector("[data-custom-archive]");
+ if(archive)archive.onclick=()=>{persistInputs();const c=customCurrent(training),on=archive.dataset.customArchive==="true";if(on&&!confirm("記録を残したままコースを保管しますか？"))return;if(setCustomArchived(c,on))change();};
+}
+
+
+/* Annual school training planning is independent of each teacher's personal records. */
+const ANNUAL_MONTHS=["04","05","06","07","08","09","10","11","12","01","02","03"];
+const ANNUAL_MAX_YEARS=12,ANNUAL_DEFAULT_TITLE="校内研修年間計画";
+const ANNUAL_DRAFT_IDS=["early-career","class-safety","lesson-study","inclusive-support","sustainable-work","school-research","human-rights","science-safety","digital-citizenship","grade-team","mentor","school-leadership"];
+function annualValidYear(year){return Number.isInteger(year)&&year>=2000&&year<=2100;}
+function annualCourse(id){return TRAINING_TEMPLATE_PRESETS.find(p=>p.id===id)||null;}
+function defaultAnnualMonth(){return {theme:"",objective:"",activity:"",course:""};}
+function defaultAnnualPlan(year){
+ if(!annualValidYear(year))throw Error("annual year");
+ return {year,title:ANNUAL_DEFAULT_TITLE,goal:"",months:Object.fromEntries(ANNUAL_MONTHS.map(k=>[k,defaultAnnualMonth()]))};
+}
+function defaultAnnualTraining(){return {version:1,selectedYear:null,plans:{}};}
+function annualMonthBlank(row){return !row.theme.trim()&&!row.objective.trim()&&!row.activity.trim()&&!row.course;}
+function annualPlanBlank(plan){return plan.title===ANNUAL_DEFAULT_TITLE&&!plan.goal.trim()&&ANNUAL_MONTHS.every(k=>annualMonthBlank(plan.months[k]));}
+function validAnnualPlan(value){
+ if(!exactTemplateKeys(value,["year","title","goal","months"])||!annualValidYear(value.year)||!exactTemplateKeys(value.months,ANNUAL_MONTHS))throw Error("annual plan format");
+ const plan=defaultAnnualPlan(value.year);
+ plan.title=templateString(value.title,100,true);plan.goal=templateString(value.goal,1000);
+ for(const k of ANNUAL_MONTHS){
+  const row=value.months[k];
+  if(!exactTemplateKeys(row,["theme","objective","activity","course"])||typeof row.course!=="string"||(row.course&&!annualCourse(row.course)))throw Error("annual month format");
+  plan.months[k]={theme:templateString(row.theme,120),objective:templateString(row.objective,400),activity:templateString(row.activity,800),course:row.course};
+ }
+ return plan;
+}
+function normalizeAnnualTraining(value){
+ const out=defaultAnnualTraining();
+ if(value==null)return out;
+ if(!isObj(value)||value.version!==1||!isObj(value.plans)||Object.keys(value.plans).length>ANNUAL_MAX_YEARS)throw Error("annual training format");
+ for(const [key,raw] of Object.entries(value.plans)){
+  const plan=validAnnualPlan(raw);
+  if(String(plan.year)!==key)throw Error("annual year mismatch");
+  out.plans[key]=plan;
+ }
+ if(annualValidYear(value.selectedYear))out.selectedYear=value.selectedYear;
+ return out;
+}
+function annualCurrentYear(training,date=todayStr()){
+ const current=practiceYear(date);
+ return annualValidYear(training.selectedYear)?training.selectedYear:annualValidYear(current)?current:2026;
+}
+function annualCurrentPlan(training,date=todayStr()){
+ const year=annualCurrentYear(training,date);
+ return training.plans[year]||defaultAnnualPlan(year);
+}
+function annualSetPlan(training,plan){
+ const candidate=validAnnualPlan(plan);
+ if(!Object.hasOwn(training.plans,candidate.year)&&Object.keys(training.plans).length>=ANNUAL_MAX_YEARS)return false;
+ training.plans[candidate.year]=candidate;training.selectedYear=candidate.year;return true;
+}
+function annualFillDraft(plan){
+ let count=0;
+ for(let i=0;i<ANNUAL_MONTHS.length;i++){
+  const key=ANNUAL_MONTHS[i],p=annualCourse(ANNUAL_DRAFT_IDS[i]);
+  if(!p||!annualMonthBlank(plan.months[key]))continue;
+  plan.months[key]={theme:p.template.title,objective:p.template.goal,activity:p.template.themes[0].action,course:p.id};
+  count++;
+ }
+ return count;
+}
+function annualPlanFile(plan){return {format:"teacherchi-annual-training-plan",version:1,plan:validAnnualPlan(plan)};}
+function validateAnnualPlanFile(value){
+ if(!exactTemplateKeys(value,["format","version","plan"])||value.format!=="teacherchi-annual-training-plan"||value.version!==1)throw Error("annual file format");
+ return validAnnualPlan(value.plan);
+}
+function annualImportPlan(training,value){
+ const plan=validateAnnualPlanFile(value),existing=training.plans[plan.year];
+ if(existing&&!annualPlanBlank(existing))return false;
+ return annualSetPlan(training,plan);
+}
+function annualMonthLabel(year,key){return (Number(key)<4?year+1:year)+"年"+Number(key)+"月";}
+function annualSummary(plan){
+ return {planned:ANNUAL_MONTHS.filter(k=>!annualMonthBlank(plan.months[k])).length,linked:ANNUAL_MONTHS.filter(k=>!!annualCourse(plan.months[k].course)).length};
+}
+let annualSelectedMonth="04";
+function renderAnnualTable(plan){
+ const rows=ANNUAL_MONTHS.map(k=>{
+  const m=plan.months[k],p=annualCourse(m.course);
+  return '<tr><th scope="row">'+esc(annualMonthLabel(plan.year,k))+'</th><td>'+esc(m.theme||"未設定")+'</td><td>'+esc(m.objective||"—")+'</td><td>'+esc(m.activity||"—")+'</td><td>'+esc(p?.template.title||"—")+'</td></tr>';
+ }).join("");
+ return '<article class="card annual-plan-print" id="annual-plan-print"><h2>'+esc(plan.year+"年度 "+plan.title)+'</h2><p class="annual-print-goal"><b>年間のねらい：</b>'+esc(plan.goal||"未設定")+'</p><p class="note">4月〜翌年3月｜年間研修計画案。各学校の実情に応じて調整してください。</p><div class="annual-table-wrap"><table class="annual-plan-table"><thead><tr><th>月</th><th>重点・研修テーマ</th><th>ねらい</th><th>実践・研修の内容</th><th>関連コース</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="note">まなびたね｜先生っち　個人の実践記録・経験値・達成状況は含まれません。</p></article>';
+}
+function renderAnnualTraining(){
+ const training=state.annualTraining,plan=annualCurrentPlan(training),year=plan.year,summary=annualSummary(plan);
+ const month=ANNUAL_MONTHS.includes(annualSelectedMonth)?annualSelectedMonth:"04",row=plan.months[month],course=annualCourse(row.course);
+ const current=annualCurrentYear(defaultAnnualTraining()),years=[...new Set([current,current+1,year,...Object.keys(training.plans).map(Number)].filter(annualValidYear))].sort((a,b)=>a-b);
+ const monthButtons=ANNUAL_MONTHS.map(k=>{
+  const m=plan.months[k],on=k===month,has=!annualMonthBlank(m);
+  return '<button type="button" class="annual-month-choice'+(on?' selected':'')+'" data-annual-month="'+k+'" aria-pressed="'+on+'"><small>'+esc(annualMonthLabel(year,k))+'</small><b>'+esc(m.theme||annualCourse(m.course)?.template.title||"テーマ未設定")+'</b><span>'+(has?'✓ 計画あり':'未設定')+(on?' · 表示中':'')+'</span>'+(meetingMonthStatus(state.meetingTraining,meetingKey(year,k))?'<span class="meeting-month-status">'+meetingMonthStatus(state.meetingTraining,meetingKey(year,k))+'</span>':'')+'</button>';
+ }).join("");
+ const courseChoices=TRAINING_TEMPLATE_PRESETS.map(p=>'<button type="button" class="template-choice'+(row.course===p.id?' selected':'')+'" data-annual-course="'+p.id+'" aria-pressed="'+(row.course===p.id)+'"><small>'+esc(TRAINING_LIBRARY_GROUPS[p.group])+' · '+p.template.themes.length+' テーマ</small><b>'+esc(p.template.title)+'</b><span>'+esc(p.template.goal)+'</span><span class="template-choice-link">'+(row.course===p.id?"✓ 関連コースに設定中":"関連コースに設定する")+'</span></button>').join("");
+ const full=!Object.hasOwn(training.plans,year)&&Object.keys(training.plans).length>=ANNUAL_MAX_YEARS;
+ return '<section class="card annual-intro"><button class="btn ghost" data-tab="training-library">← 研修ライブラリーへ</button><h1>年間校内研修計画</h1><p>4月から翌年3月まで、重点・ねらい・研修内容を組み立てる。個人の達成記録とは分離した計画用の手帳です。</p><div class="annual-year-row"><h2>年度を選ぶ</h2><div class="practice-filters annual-year-buttons">'+years.map(y=>'<button type="button" data-annual-year="'+y+'" class="'+(y===year?'on':'')+'" aria-pressed="'+(y===year)+'">'+y+'年度</button>').join("")+'</div><details class="custom-form"><summary>別の年度を指定する</summary><form id="annual-year-form"><div class="field"><label for="annual-year-input">開始年度（西暦）</label><input id="annual-year-input" type="number" min="2000" max="2100" step="1" value="'+year+'" required></div><button class="btn ghost" type="submit">この年度を開く</button></form></details></div>'
+ +(full?'<p class="library-capacity">保存済み12年度に達しました。新しい年度の計画は保存できません。既存の年度を選んでください。</p>':'<div class="field"><label for="annual-title">計画名</label><input id="annual-title" maxlength="100" value="'+esc(plan.title)+'"></div><div class="field"><label for="annual-goal">年間の研修のねらい</label><textarea id="annual-goal" maxlength="1000" rows="3" placeholder="例：研究主題を日々の授業に結びつける">'+esc(plan.goal)+'</textarea></div><p class="note">入力は端末に自動保存します。児童・教職員などを特定する情報は入力しないでください。</p>')
+ +'<div class="library-stats"><div><b>'+summary.planned+' / 12</b><small>計画を設定した月</small></div><div><b>'+summary.linked+' / 12</b><small>関連コースを設定した月</small></div></div><div class="controls annual-actions"><button class="btn primary" data-act="printAnnualPlan">計画を印刷・PDF保存</button><button class="btn ghost" data-act="exportAnnualPlan">年間計画JSONを保存</button><button class="btn ghost" data-annual-import>年間計画JSONを読み込む</button><input id="annual-file" type="file" accept=".json,application/json" hidden></div><p class="note">年間計画JSONは別端末への配布・読み込み用です。既存の同年度計画は上書きしません。月別の関連コースは任意の参考教材です。</p><button class="btn ghost annual-meeting-link" data-act="openResearchHubOverview">研究授業・年度末の成果まとめを開く →</button></section>'
+ +(full?'':'<section class="card annual-map"><h2>12か月の研修マップ</h2><button class="btn ghost annual-fill-button" data-act="fillAnnualDraft">未設定の月にたたき台を入れる</button><p class="note">用意した年間案を空欄の月にだけ追加。すでに入力した月は変更しません。</p><div class="annual-month-grid">'+monthButtons+'</div></section>'
+ +'<section class="card annual-month-detail" id="annual-month-detail"><h2 id="annual-month-heading" tabindex="-1">'+esc(annualMonthLabel(year,month))+' の計画</h2><div class="field"><label for="annual-month-theme">重点・研修テーマ</label><input id="annual-month-theme" maxlength="120" value="'+esc(row.theme)+'"></div><div class="field"><label for="annual-month-objective">ねらい</label><textarea id="annual-month-objective" rows="2" maxlength="400">'+esc(row.objective)+'</textarea></div><div class="field"><label for="annual-month-activity">実践・研修の内容</label><textarea id="annual-month-activity" rows="4" maxlength="800">'+esc(row.activity)+'</textarea></div>'
+ +'<div class="annual-linked-course"><b>関連コース</b><p>'+esc(course?.template.title||"未設定")+'</p>'+(course?'<div class="controls"><button class="btn ghost" data-act="annualCourseCopy">このコースの内容を見る・配布する</button><button class="btn ghost" data-annual-course="">関連付けを解除する</button></div>':'')+'</div><details class="custom-form annual-course-picker"><summary>研修ライブラリーから関連コースを選ぶ</summary><p class="note">関連付けだけを変更します。入力済みのテーマ・ねらい・実践内容はそのままです。</p><div class="template-grid">'+courseChoices+'</div></details><button class="btn primary" data-act="saveAnnualMonth">この月の計画を保存する</button><button class="btn ghost annual-meeting-link" data-act="openTrainingMeeting">この月の研修会を準備する →</button><button class="btn ghost annual-meeting-link" data-act="openResearchHub">この月の研究授業・研究協議へ →</button></section>')
+ +renderAnnualTable(plan);
+}
+function persistAnnualTraining(){
+ if(state.tab!=="annual-training")return;
+ const title=document.getElementById("annual-title"),goal=document.getElementById("annual-goal");
+ if(!title||!goal)return;
+ const current=annualCurrentPlan(state.annualTraining),plan=validAnnualPlan(current),k=annualSelectedMonth;
+ // Preserve in-progress spaces when typing, trim only on explicit export/print.
+ plan.title=str(title.value,100).trim()||ANNUAL_DEFAULT_TITLE;plan.goal=str(goal.value,1000);
+ const theme=document.getElementById("annual-month-theme"),objective=document.getElementById("annual-month-objective"),activity=document.getElementById("annual-month-activity");
+ if(ANNUAL_MONTHS.includes(k)&&theme&&objective&&activity){
+  const row=plan.months[k];row.theme=str(theme.value,120);row.objective=str(objective.value,400);row.activity=str(activity.value,800);
+ }
+ if(!annualPlanBlank(plan)||Object.hasOwn(state.annualTraining.plans,plan.year))annualSetPlan(state.annualTraining,plan);
+}
+function annualChangeYear(year){
+ if(!annualValidYear(year))return;
+ persistInputs();state.annualTraining.selectedYear=year;annualSelectedMonth="04";rememberWorkspaceContext();save();render();
+}
+function bindAnnualTraining(){
+ if(state.tab!=="annual-training")return;
+ app.querySelectorAll("[data-annual-year]").forEach(btn=>btn.onclick=()=>annualChangeYear(Number(btn.dataset.annualYear)));
+ const form=document.getElementById("annual-year-form");
+ if(form)form.onsubmit=e=>{e.preventDefault();annualChangeYear(Number(document.getElementById("annual-year-input").value));};
+ app.querySelectorAll("[data-annual-month]").forEach(btn=>btn.onclick=()=>{
+  if(!ANNUAL_MONTHS.includes(btn.dataset.annualMonth))return;
+  persistInputs();annualSelectedMonth=btn.dataset.annualMonth;rememberWorkspaceContext();save();render();
+  const h=document.getElementById("annual-month-heading");h?.focus({preventScroll:true});h?.scrollIntoView({block:"nearest",behavior:"instant"});
+ });
+ app.querySelectorAll("[data-annual-course]").forEach(btn=>btn.onclick=()=>{
+  const id=btn.dataset.annualCourse;if(id&&!annualCourse(id))return;persistInputs();
+  const plan=annualCurrentPlan(state.annualTraining);
+  const next=validAnnualPlan(plan);next.months[annualSelectedMonth].course=id;
+  if(!annualSetPlan(state.annualTraining,next)){toast("保存できる年度数の上限です");return;}
+  save();render();document.getElementById("annual-month-heading")?.focus({preventScroll:true});
+  toast(id?"関連コースを設定しました":"関連コースを解除しました");
+ });
+ const file=document.getElementById("annual-file"),imp=app.querySelector("[data-annual-import]");
+ if(imp&&file){imp.onclick=()=>file.click();file.onchange=async()=>{
+  const picked=file.files?.[0];file.value="";if(!picked)return;
+  const training=state.annualTraining;
+  if(picked.size>TEMPLATE_MAX_BYTES){toast("256KB以内の年間計画JSONを選んでください");return;}
+  try{
+   const value=JSON.parse((await picked.text()).replace(/^\uFEFF/,"")),plan=validateAnnualPlanFile(value);
+   if(state.tab!=="annual-training"||state.annualTraining!==training)return;
+   persistInputs();
+   const existing=training.plans[plan.year];
+   if(existing&&!annualPlanBlank(existing)){toast("同年度の計画があるため読み込みを中止しました");return;}
+   const candidate=normalizeAnnualTraining(training);
+   if(!annualImportPlan(candidate,value)){toast("保存できる年度数の上限です");return;}
+   const info=annualSummary(plan);
+   if(!confirm(plan.year+"年度「"+plan.title+"」を読み込みますか？\n設定済み "+info.planned+" か月。既存の計画・個人記録は上書きしません。定義文に個人を特定する情報がないことを確認してください。"))return;
+   state.annualTraining=candidate;
+   if(!save()){state.annualTraining=training;save();toast("保存できませんでした。元の計画を保持しました");return;}
+   annualSelectedMonth="04";render();toast("年間計画を読み込みました");
+  }catch{toast("対応する年間計画JSONではありません。元の記録は変更していません");}
+ };}
+}
+function fillAnnualDraft(){
+ persistInputs();const plan=validAnnualPlan(annualCurrentPlan(state.annualTraining));
+ const count=annualFillDraft(plan);
+ if(!count){toast("すべての月に計画が設定されています");return;}
+ if(!confirm("未設定の "+count+" か月に年間研修のたたき台を入れますか？ 記入済みの月は変更しません。"))return;
+ if(!annualSetPlan(state.annualTraining,plan)){toast("保存できる年度数の上限です");return;}
+ save();render();toast(count+" か月にたたき台を追加しました");
+}
+function saveAnnualMonth(){persistInputs();render();toast(storageFailed?"端末に保存できません。バックアップを確認してください":"月別の計画を保存しました");}
+function annualCourseCopy(){
+ persistInputs();const row=annualCurrentPlan(state.annualTraining).months[annualSelectedMonth],p=annualCourse(row?.course);
+ if(p)showTemplatePreview(p.template,"library");
+}
+function exportAnnualPlan(){
+ persistInputs();const plan=annualCurrentPlan(state.annualTraining);
+ if(!confirm("年間計画の定義文に個人名・学校名や個別事案が含まれていないことを確認しましたか？ 個人の実践記録は書き出しません。"))return;
+ downloadBackup(JSON.stringify(annualPlanFile(plan),null,2),"teacherchi-annual-plan-"+plan.year+".json");
+}
+function printAnnualPlan(){
+ persistInputs();
+ if(!confirm("計画の定義文に個人を特定する情報がないことを確認しましたか？ A4横向きを推奨します。記入量により複数ページになります。"))return;
+ render();document.body.classList.add("printing-annual-plan");
+ const clear=()=>{document.body.classList.remove("printing-annual-plan");window.removeEventListener("afterprint",clear);};
+ window.addEventListener("afterprint",clear,{once:true});
+ try{window.print();}catch{clear();toast("印刷を開始できませんでした");}
+}
+
+
+/* Monthly facilitator materials: share the agenda and blank discussion sheets, not personal records. */
+const MEETING_MAX=144;
+const MEETING_PHASES=["導入・目的の確認","実践・資料の共有","協議・改善案の検討","まとめ・次の一手"];
+const MEETING_PRESETS={30:[5,5,15,5],45:[5,10,20,10],60:[5,15,25,15]};
+const MEETING_DEFAULT_STEPS=[
+ "研修のねらいを共有し、今日考えることを確認する。",
+ "実践や資料を共有し、見えた事実と解釈を分ける。",
+ "個人で考える時間を取り、グループで手立てと改善案を検討する。",
+ "次に試す行動を一つ選び、確認する時期を決める。"
+];
+const MEETING_DEFAULT_QUESTIONS=[
+ "今日のテーマに関して、実践から分かったことは何か。",
+ "どのような手立てを次に試せそうか。",
+ "その手立ての効果を、いつ、どのように確かめるか。"
+];
+function meetingKey(year,month){
+ if(!annualValidYear(year)||!ANNUAL_MONTHS.includes(month))throw Error("meeting month");
+ return (Number(month)<4?year+1:year)+"-"+month;
+}
+function meetingValidKey(key){
+ if(typeof key!=="string"||!validMonth(key))return false;
+ const [y,m]=key.split("-").map(Number);return annualValidYear(m<4?y-1:y);
+}
+function meetingFiscalYear(key){return Number(key.slice(0,4))-(Number(key.slice(5))<4?1:0);}
+function defaultMeetingTraining(){return {version:1,selected:"",entries:{}};}
+function defaultTrainingMeeting(row=defaultAnnualMonth()){
+ const p=annualCourse(row.course);
+ return {title:row.theme||p?.template.title||"校内研修会",goal:row.objective||p?.template.goal||"",date:"",
+  preparation:row.activity||"",steps:MEETING_PHASES.map((name,i)=>({minutes:MEETING_PRESETS[45][i],text:MEETING_DEFAULT_STEPS[i]})),
+  questions:[...MEETING_DEFAULT_QUESTIONS],held:false,review:{learning:"",decision:"",next:""}};
+}
+function meetingMinutes(value){return Number.isInteger(value)&&value>=1&&value<=120?value:null;}
+function normalizeTrainingMeeting(value){
+ if(!isObj(value)||!Array.isArray(value.steps)||value.steps.length!==4||!Array.isArray(value.questions)||value.questions.length!==3||!isObj(value.review))throw Error("meeting format");
+ return {title:str(value.title,120),goal:str(value.goal,600),date:validDate(value.date)?value.date:"",
+  preparation:str(value.preparation,1500),steps:value.steps.map((step,i)=>{if(!isObj(step))throw Error("meeting step");return {minutes:meetingMinutes(step.minutes)??MEETING_PRESETS[45][i],text:str(step.text,800)};}),
+  questions:value.questions.map(q=>str(q,600)),held:value.held===true,
+  review:{learning:str(value.review.learning,3000),decision:str(value.review.decision,3000),next:str(value.review.next,3000)}};
+}
+function normalizeMeetingTraining(value){
+ const result=defaultMeetingTraining();if(value==null)return result;
+ if(!isObj(value)||value.version!==1||!isObj(value.entries)||Object.keys(value.entries).length>MEETING_MAX)throw Error("meeting training format");
+ for(const [key,entry] of Object.entries(value.entries)){
+  if(!meetingValidKey(key))throw Error("meeting key");result.entries[key]=normalizeTrainingMeeting(entry);
+ }
+ if(meetingValidKey(value.selected)&&Object.hasOwn(result.entries,value.selected))result.selected=value.selected;
+ return result;
+}
+function ensureTrainingMeeting(training,key,row){
+ if(!meetingValidKey(key))return false;
+ if(!Object.hasOwn(training.entries,key)){
+  if(Object.keys(training.entries).length>=MEETING_MAX)return false;
+  training.entries[key]=normalizeTrainingMeeting(defaultTrainingMeeting(row));
+ }
+ training.selected=key;return true;
+}
+function meetingTotal(entry){return entry.steps.reduce((sum,step)=>sum+step.minutes,0);}
+function applyMeetingPreset(entry,minutes){
+ if(!Object.hasOwn(MEETING_PRESETS,minutes))return false;
+ // Only the duration allocation changes; authored content and the review remain untouched.
+ entry.steps.forEach((step,i)=>{step.minutes=MEETING_PRESETS[minutes][i];});return true;
+}
+function meetingHandout(entry){
+ // Explicit allowlist. Never include review, completion status, personal history or XP.
+ return {title:entry.title,goal:entry.goal,date:entry.date,preparation:entry.preparation,
+  steps:entry.steps.map((step,i)=>({phase:MEETING_PHASES[i],minutes:step.minutes,text:step.text})),
+  questions:[...entry.questions],total:meetingTotal(entry)};
+}
+function currentTrainingMeeting(training=state.meetingTraining){return training.entries[training.selected]||null;}
+function meetingMonthStatus(training,key){const entry=training.entries[key];return entry?(entry.held?"実施済み":"進行案あり"):"";}
+function openTrainingMeeting(){
+ persistInputs();const plan=annualCurrentPlan(state.annualTraining),key=meetingKey(plan.year,annualSelectedMonth);
+ if(!ensureTrainingMeeting(state.meetingTraining,key,plan.months[annualSelectedMonth])){toast("保存できる研修会数の上限です");return;}
+ state.tab="training-meeting";save();render();window.scrollTo(0,0);document.getElementById("main-view")?.focus({preventScroll:true});
+}
+function backFromTrainingMeeting(){
+ persistInputs();const key=state.meetingTraining.selected;
+ if(meetingValidKey(key)){state.annualTraining.selectedYear=meetingFiscalYear(key);annualSelectedMonth=key.slice(5);}
+ state.tab="annual-training";save();render();document.getElementById("annual-month-heading")?.focus({preventScroll:true});
+}
+function renderMeetingPrint(entry,key){
+ const v=meetingHandout(entry),date=v.date||"未定";
+ const agendaRows=v.steps.map((step,i)=>'<tr><th scope="row">'+esc(step.phase)+'</th><td>'+step.minutes+'分</td><td>'+esc(step.text||"—")+'</td></tr>').join("");
+ const prompts=v.questions.map((q,i)=>'<section class="meeting-worksheet-question"><h3>問'+(i+1)+'　'+esc(q||"自由に考える")+'</h3><div class="meeting-writing-lines" aria-hidden="true"><i></i><i></i><i></i></div></section>').join("");
+ return '<section class="meeting-print-output" id="meeting-print-output" hidden><article id="meeting-agenda-print"><h1>研修会 進行案</h1><p class="meeting-print-meta">'+esc(key)+'｜実施日：'+esc(date)+'｜所要 '+v.total+'分</p><h2>'+esc(v.title||"校内研修会")+'</h2><p class="meeting-print-block"><b>ねらい：</b>'+esc(v.goal||"未設定")+'</p><p class="meeting-print-block"><b>準備すること：</b>'+esc(v.preparation||"未設定")+'</p><table class="meeting-agenda-table"><thead><tr><th>進行</th><th>時間</th><th>内容</th></tr></thead><tbody>'+agendaRows+'</tbody></table><p class="note">まなびたね｜先生っち　個人の実践・振り返り記録は含みません。</p></article><article id="meeting-worksheet-print"><h1>研修協議ワークシート</h1><p class="meeting-print-meta">'+esc(key)+'｜'+esc(date)+'</p><h2>'+esc(v.title||"校内研修会")+'</h2><p class="meeting-print-block"><b>ねらい：</b>'+esc(v.goal||"未設定")+'</p>'+prompts+'<p class="note">記入内容の扱いは学校の情報管理ルールに従ってください。児童・保護者・教職員を特定する情報は書かないでください。</p></article></section>';
+}
+function renderTrainingMeeting(){
+ const training=state.meetingTraining,key=training.selected,entry=currentTrainingMeeting(training);
+ if(!entry)return '<section class="card"><h1>月別研修会の準備</h1><p>年間計画で月を選んで研修会を作成してください。</p><button class="btn primary" data-tab="annual-training">年間研修計画へ</button></section>';
+ const stepFields=entry.steps.map((step,i)=>'<section class="meeting-step"><div class="meeting-step-head"><h3>'+String(i+1).padStart(2,"0")+' '+MEETING_PHASES[i]+'</h3><label for="meeting-min-'+i+'">分 <input id="meeting-min-'+i+'" data-meeting-minute="'+i+'" type="number" min="1" max="120" step="1" value="'+step.minutes+'"></label></div><div class="field"><label for="meeting-step-'+i+'">進行内容</label><textarea id="meeting-step-'+i+'" rows="3" maxlength="800">'+esc(step.text)+'</textarea></div></section>').join("");
+ const questionFields=entry.questions.map((q,i)=>'<div class="field"><label for="meeting-question-'+i+'">協議の問い '+(i+1)+'</label><textarea id="meeting-question-'+i+'" rows="2" maxlength="600">'+esc(q)+'</textarea></div>').join("");
+ return '<section class="card meeting-intro"><button class="btn ghost" data-act="backFromTrainingMeeting">← 年間研修計画へ戻る</button><h1>'+esc(annualMonthLabel(meetingFiscalYear(key),key.slice(5)))+'の研修会</h1><p>年間計画の内容を最初に取り込みます。後から年間計画を変更しても、この進行案と振り返りは上書きしません。</p><p class="meeting-status">'+(entry.held?"✓ 実施済み":"準備・実施前")+'</p><div class="field"><label for="meeting-title">研修会のテーマ</label><input id="meeting-title" maxlength="120" value="'+esc(entry.title)+'"></div><div class="field"><label for="meeting-date">実施予定日・実施日（任意）</label><input id="meeting-date" type="date" value="'+esc(entry.date)+'"></div><div class="field"><label for="meeting-goal">研修のねらい</label><textarea id="meeting-goal" rows="3" maxlength="600">'+esc(entry.goal)+'</textarea></div><div class="field"><label for="meeting-preparation">準備すること・資料</label><textarea id="meeting-preparation" rows="3" maxlength="1500">'+esc(entry.preparation)+'</textarea></div><p class="note">入力は端末に自動保存します。個人を特定する情報は記録しないでください。</p></section>'
+ +'<section class="card meeting-agenda"><h2>研修会の進行案</h2><p class="note">時間の目安を選ぶと、4つの進行の時間配分だけを変更します。記入した内容はそのままです。</p><div class="practice-filters meeting-preset-row">'+[30,45,60].map(v=>'<button type="button" data-meeting-preset="'+v+'">'+v+'分</button>').join("")+'</div><div class="meeting-total">合計 <b id="meeting-total" role="status">'+meetingTotal(entry)+'</b> 分</div>'+stepFields+'</section>'
+ +'<section class="card meeting-worksheet"><h2>協議用ワークシート</h2><p class="note">3つの問いを設定できます。印刷時は、参加する先生が自分で記入できる空欄を用意します。</p>'+questionFields+'<div class="controls meeting-print-actions"><button class="btn primary" data-act="printMeetingAgenda">進行案を印刷・PDF保存</button><button class="btn ghost" data-act="printMeetingWorksheet">協議シートを印刷・PDF保存</button></div><p class="note">どちらの印刷物にも、担当者の実施後の振り返りは含めません。</p></section>'
+ +'<section class="card meeting-review"><h2>研修会後の振り返り</h2><p class="note">担当者の自己研修メモです。配布資料から分離し、端末内に保存します。</p>'+[["learning","分かったこと・共有した学び"],["decision","協議で決めたこと"],["next","次回までの一手・確認時期"]].map(([id,label])=>'<div class="field"><label for="meeting-review-'+id+'">'+label+'</label><textarea id="meeting-review-'+id+'" rows="3" maxlength="3000">'+esc(entry.review[id])+'</textarea></div>').join("")+'<button type="button" class="btn '+(entry.held?"ghost":"primary")+'" data-meeting-held="'+(!entry.held)+'">'+(entry.held?"準備中に戻す（記録保持）":"研修会を実施済みにする")+'</button><p class="note">実施済みの表示は担当者の記録です。参加者の出欠・評価・個人の達成状況は収集しません。</p></section>'+renderMeetingPrint(entry,key);
+}
+function persistMeetingTraining(){
+ if(state.tab!=="training-meeting")return;
+ const entry=currentTrainingMeeting();if(!entry)return;
+ const field=id=>document.getElementById(id);
+ const read=(id,old,max)=>{const el=field(id);return el?str(el.value,max):old;};
+ entry.title=read("meeting-title",entry.title,120);entry.goal=read("meeting-goal",entry.goal,600);entry.preparation=read("meeting-preparation",entry.preparation,1500);
+ const date=field("meeting-date");if(date&&(date.value===""||validDate(date.value)))entry.date=date.value;
+ entry.steps.forEach((step,i)=>{
+  const min=field("meeting-min-"+i);
+  if(min){const value=meetingMinutes(Number(min.value));if(value!==null)step.minutes=value;}
+  step.text=read("meeting-step-"+i,step.text,800);
+ });
+ entry.questions=entry.questions.map((q,i)=>read("meeting-question-"+i,q,600));
+ for(const k of ["learning","decision","next"])entry.review[k]=read("meeting-review-"+k,entry.review[k],3000);
+ const total=field("meeting-total");if(total)total.textContent=String(meetingTotal(entry));
+}
+function bindMeetingTraining(){
+ if(state.tab!=="training-meeting")return;
+ app.querySelectorAll("[data-meeting-minute]").forEach(el=>el.addEventListener("change",()=>{
+  const entry=currentTrainingMeeting(),i=Number(el.dataset.meetingMinute);if(entry?.steps[i])el.value=entry.steps[i].minutes;
+ }));
+ app.querySelectorAll("[data-meeting-preset]").forEach(btn=>btn.onclick=()=>{
+  persistInputs();const entry=currentTrainingMeeting();if(!entry||!applyMeetingPreset(entry,Number(btn.dataset.meetingPreset)))return;
+  save();render();app.querySelector('[data-meeting-preset="'+btn.dataset.meetingPreset+'"]')?.focus({preventScroll:true});
+ });
+ const held=app.querySelector("[data-meeting-held]");
+ if(held)held.onclick=()=>{persistInputs();const entry=currentTrainingMeeting();if(!entry)return;entry.held=held.dataset.meetingHeld==="true";save();render();toast(entry.held?"研修会を実施済みにしました":"準備中に戻しました。記録は残っています");};
+}
+function printMeetingDocument(mode){
+ persistInputs();const entry=currentTrainingMeeting();if(!entry||!["agenda","worksheet"].includes(mode))return;
+ if(!confirm("配布する内容に個人を特定する情報がないことを確認しましたか？ 実施後の振り返りは印刷しません。"))return;
+ render();const output=document.getElementById("meeting-print-output");if(!output)return;
+ output.hidden=false;document.body.classList.add(mode==="agenda"?"printing-meeting-agenda":"printing-meeting-worksheet");
+ const clear=()=>{output.hidden=true;document.body.classList.remove("printing-meeting-agenda","printing-meeting-worksheet");window.removeEventListener("afterprint",clear);};
+ window.addEventListener("afterprint",clear,{once:true});
+ try{window.print();}catch{clear();toast("印刷を開始できませんでした");}
+}
+
+
+/* Research lessons and year-end reflection: local, voluntary records, never personnel assessment. */
+const RESEARCH_MAX_LESSONS=144,RESEARCH_MAX_REPORTS=12;
+const RESEARCH_PROMPTS=[
+ "目標に向かう学びが、どのような行動や発言、表現に表れていたか。",
+ "教師の手立てと子どもの学びの変化を、どのような事実から捉えられるか。",
+ "次の授業で試したい工夫と、その効果を確かめる方法は何か。"
+];
+const RESEARCH_OBSERVATION_FIELDS=[["facts","観察した事実"],["interpretation","事実から考えたこと"],["next","次に試したい手立て"]];
+const RESEARCH_DISCUSSION_FIELDS=[["strength","共有した成果・よかった手立て"],["issue","課題・検討した論点"],["decision","協議で合意した改善案"],["next","次の実践・確認する時期"]];
+const RESEARCH_YEAR_FIELDS=[["findings","今年度の研究成果"],["challenges","残った課題"],["next","次年度の重点・引き継ぎ"]];
+function emptyResearchFields(fields){return Object.fromEntries(fields.map(([key])=>[key,""]));}
+function normalizeResearchFields(raw,fields){
+ return Object.fromEntries(fields.map(([key])=>[key,str(raw?.[key],3000)]));
+}
+function defaultResearchTraining(){return {version:1,nextId:1,selectedYear:null,selectedMonth:"04",selected:"",lessons:[],yearNotes:{}};}
+function normalizeResearchLesson(raw){
+ if(!isObj(raw)||!customId(raw.id,"r")||!meetingValidKey(raw.month)||!Array.isArray(raw.prompts)||raw.prompts.length!==3)throw Error("research lesson");
+ return {id:raw.id,month:raw.month,title:str(raw.title,120),subject:str(raw.subject,100),date:validDate(raw.date)?raw.date:"",
+  goal:str(raw.goal,600),focus:str(raw.focus,600),prompts:raw.prompts.map(q=>str(q,600)),held:raw.held===true,
+  observation:normalizeResearchFields(raw.observation,RESEARCH_OBSERVATION_FIELDS),discussion:normalizeResearchFields(raw.discussion,RESEARCH_DISCUSSION_FIELDS)};
+}
+function normalizeResearchTraining(value){
+ const out=defaultResearchTraining();if(value==null)return out;
+ if(!isObj(value)||value.version!==1||!Array.isArray(value.lessons)||value.lessons.length>RESEARCH_MAX_LESSONS||!isObj(value.yearNotes)||Object.keys(value.yearNotes).length>RESEARCH_MAX_REPORTS)throw Error("research training format");
+ const ids=new Set();
+ for(const raw of value.lessons){const lesson=normalizeResearchLesson(raw);if(ids.has(lesson.id))throw Error("duplicate research ID");ids.add(lesson.id);out.lessons.push(lesson);}
+ out.nextId=Math.max(1,...out.lessons.map(x=>Number(x.id.slice(1))+1),nat(value.nextId,100000000));
+ for(const [key,note] of Object.entries(value.yearNotes)){const year=Number(key);if(!annualValidYear(year)||String(year)!==key||!isObj(note))throw Error("research year note");out.yearNotes[key]=normalizeResearchFields(note,RESEARCH_YEAR_FIELDS);}
+ if(annualValidYear(value.selectedYear))out.selectedYear=value.selectedYear;
+ if(ANNUAL_MONTHS.includes(value.selectedMonth))out.selectedMonth=value.selectedMonth;
+ if(ids.has(value.selected)&&out.lessons.some(x=>x.id===value.selected&&x.month===meetingKey(researchYear(out),out.selectedMonth)))out.selected=value.selected;
+ return out;
+}
+function researchYear(training,date=todayStr()){
+ return annualValidYear(training.selectedYear)?training.selectedYear:annualCurrentYear(defaultAnnualTraining(),date);
+}
+function researchMonthLessons(training,year=researchYear(training),month=training.selectedMonth){
+ const key=meetingKey(year,month);return training.lessons.filter(x=>x.month===key);
+}
+function researchCurrent(training=state.researchTraining){
+ const list=researchMonthLessons(training);return list.find(x=>x.id===training.selected)||list[0]||null;
+}
+function researchSelectMonth(training,year,month){
+ if(!annualValidYear(year)||!ANNUAL_MONTHS.includes(month))return false;
+ training.selectedYear=year;training.selectedMonth=month;
+ training.selected=researchMonthLessons(training,year,month)[0]?.id||"";return true;
+}
+function addResearchLesson(training,year,month,row=defaultAnnualMonth()){
+ if(!annualValidYear(year)||!ANNUAL_MONTHS.includes(month)||training.lessons.length>=RESEARCH_MAX_LESSONS||!Number.isInteger(training.nextId)||training.nextId<1||training.nextId>99999999)return false;
+ const id="r"+training.nextId,course=annualCourse(row.course);
+ if(training.lessons.some(x=>x.id===id))return false;
+ const entry=normalizeResearchLesson({id,month:meetingKey(year,month),title:row.theme||course?.template.title||"研究授業",subject:"",date:"",goal:row.objective||course?.template.goal||"",focus:"",
+  prompts:[...RESEARCH_PROMPTS],held:false,observation:emptyResearchFields(RESEARCH_OBSERVATION_FIELDS),discussion:emptyResearchFields(RESEARCH_DISCUSSION_FIELDS)});
+ training.lessons.push(entry);training.nextId++;training.selectedYear=year;training.selectedMonth=month;training.selected=id;return true;
+}
+function researchHasRecord(record){return Object.values(record||{}).some(v=>typeof v==="string"&&v.trim());}
+function researchPublicDefinition(entry){
+ return {month:entry.month,title:entry.title,subject:entry.subject,date:entry.date,goal:entry.goal,focus:entry.focus,prompts:[...entry.prompts]};
+}
+function researchAnnualSummary(s,year){
+ const plan=s.annualTraining.plans[year]||defaultAnnualPlan(year);
+ const months=ANNUAL_MONTHS.map(month=>{
+  const key=meetingKey(year,month),meeting=s.meetingTraining.entries[key],lessons=s.researchTraining.lessons.filter(x=>x.month===key);
+  return {month,planned:annualMonthBlank(plan.months[month])?0:1,meeting:meeting?1:0,meetingHeld:meeting?.held?1:0,lessons:lessons.length,held:lessons.filter(x=>x.held).length,
+   observations:lessons.filter(x=>researchHasRecord(x.observation)).length,discussions:lessons.filter(x=>researchHasRecord(x.discussion)).length};
+ });
+ const totals=months.reduce((acc,m)=>{for(const key of ["planned","meeting","meetingHeld","lessons","held","observations","discussions"])acc[key]=(acc[key]||0)+m[key];return acc;},{});
+ return {year,months,totals};
+}
+function researchSaveYearNote(training,year,note){
+ if(!annualValidYear(year)||!isObj(note))return false;
+ const fields=normalizeResearchFields(note,RESEARCH_YEAR_FIELDS);
+ if(!Object.hasOwn(training.yearNotes,year)){
+  if(!researchHasRecord(fields))return true;
+  if(Object.keys(training.yearNotes).length>=RESEARCH_MAX_REPORTS)return false;
+ }
+ training.yearNotes[year]=fields;return true;
+}
+function researchYearOptions(s){
+ const y=researchYear(s.researchTraining),current=annualCurrentYear(defaultAnnualTraining());
+ return [...new Set([current,current+1,y,...Object.keys(s.annualTraining.plans).map(Number),...s.researchTraining.lessons.map(x=>meetingFiscalYear(x.month)),...Object.keys(s.researchTraining.yearNotes).map(Number)].filter(annualValidYear))].sort((a,b)=>a-b);
+}
+function researchYearButtons(s){
+ const y=researchYear(s.researchTraining);
+ return '<div class="practice-filters research-years">'+researchYearOptions(s).map(n=>'<button type="button" data-research-year="'+n+'" class="'+(n===y?'on':'')+'" aria-pressed="'+(n===y)+'">'+n+'年度</button>').join("")+'</div>';
+}
+function openResearchHub(){
+ persistInputs();const p=annualCurrentPlan(state.annualTraining);
+ researchSelectMonth(state.researchTraining,p.year,annualSelectedMonth);state.tab="research-lessons";save();render();window.scrollTo(0,0);
+ document.getElementById("main-view")?.focus({preventScroll:true});
+}
+function backFromResearch(){
+ persistInputs();const x=state.researchTraining;
+ state.annualTraining.selectedYear=researchYear(x);annualSelectedMonth=x.selectedMonth;state.tab="annual-training";save();render();
+ document.getElementById("annual-month-heading")?.focus({preventScroll:true});
+}
+function researchTextFields(prefix,fields,value,rows=3){
+ return fields.map(([key,label])=>'<div class="field"><label for="'+prefix+'-'+key+'">'+esc(label)+'</label><textarea id="'+prefix+'-'+key+'" rows="'+rows+'" maxlength="3000">'+esc(value[key]||"")+'</textarea></div>').join("");
+}
+function renderResearchObservationSheet(entry){
+ const p=researchPublicDefinition(entry);
+ return '<section id="research-observation-print" class="research-print" hidden><h1>研究授業 参観シート</h1><p class="research-print-meta">'+esc(p.month)+'｜実施日：'+esc(p.date||"未定")+'</p><h2>'+esc(p.title||"研究授業")+'</h2><p><b>教科・単元等：</b>'+esc(p.subject||"未設定")+'</p><p><b>本時のねらい：</b>'+esc(p.goal||"未設定")+'</p><p><b>参観の視点：</b>'+esc(p.focus||"未設定")+'</p>'+p.prompts.map((q,i)=>'<section class="research-writing-block"><h3>視点 '+(i+1)+'　'+esc(q||"自由記述")+'</h3><div class="meeting-writing-lines" aria-hidden="true"><i></i><i></i><i></i></div></section>').join("")+'<p class="note">観察した事実をもとに考えます。児童生徒・教職員などを特定する情報は書かないでください。まなびたね｜先生っち</p></section>';
+}
+function renderResearchDiscussionSheet(entry){
+ return '<section id="research-discussion-print" class="research-print" hidden><h1>研究協議記録（担当者用）</h1><p class="research-print-meta">'+esc(entry.month)+'｜実施日：'+esc(entry.date||"未定")+'</p><h2>'+esc(entry.title||"研究授業")+'</h2>'+RESEARCH_DISCUSSION_FIELDS.map(([key,label])=>'<section class="research-summary-block"><h3>'+esc(label)+'</h3><p>'+esc(entry.discussion[key]||"未記入")+'</p></section>').join("")+'<p class="note">記入済みの協議記録を含みます。配布前に内容・共有範囲を確認してください。正式な個人評価の資料ではありません。</p></section>';
+}
+function renderResearchLessons(){
+ const x=state.researchTraining,year=researchYear(x),month=x.selectedMonth,list=researchMonthLessons(x),entry=researchCurrent(x),full=x.lessons.length>=RESEARCH_MAX_LESSONS;
+ const monthButtons=ANNUAL_MONTHS.map(k=>{const n=researchMonthLessons(x,year,k).length;return '<button type="button" class="annual-month-choice research-month-choice'+(k===month?' selected':'')+'" data-research-month="'+k+'" aria-pressed="'+(k===month)+'"><b>'+Number(k)+'月</b><span>'+n+' 件</span></button>';}).join("");
+ const cards=list.map(a=>'<button type="button" class="custom-course'+(a.id===entry?.id?' selected':'')+'" data-research-lesson="'+a.id+'" aria-pressed="'+(a.id===entry?.id)+'"><b>'+esc(a.title||"研究授業")+'</b><small>'+esc(a.date||"日付未定")+' · '+(a.held?'実施済み':'準備中')+'</small></button>').join("");
+ const header='<section class="card research-intro"><button class="btn ghost" data-act="backFromResearch">← 年間研修計画へ戻る</button><h1>研究授業・研究協議</h1><p>月ごとに複数の研究授業を記録。授業の観察事実と改善案を分けて整理します。個人の能力評価や出欠管理ではありません。</p><h2>年度を選ぶ</h2>'+researchYearButtons(state)+'<button class="btn ghost research-full-button" data-tab="research-summary">年度末の研究成果まとめを見る →</button><div class="annual-month-grid research-month-grid">'+monthButtons+'</div></section><section class="card research-list"><h2>'+esc(annualMonthLabel(year,month))+'の研究授業</h2><div class="custom-course-grid">'+cards+'</div>'+(!list.length?'<p class="note">この月には研究授業が登録されていません。</p>':'')+'<button class="btn primary" data-act="createResearchLesson"'+(full?' disabled':'')+'>＋ 研究授業を追加する</button>'+(full?'<p class="note">最大144件の登録に達しました。既存の記録は引き続き閲覧できます。</p>':'')+'</section>';
+ if(!entry)return header;
+ return header+'<section class="card research-definition"><h2 id="research-detail-heading" tabindex="-1">研究授業の準備</h2><p class="note">年度・月の集計基準は登録した計画月です。実施日が変わっても自動で移動しません。</p><div class="field"><label for="research-title">授業・研究テーマ</label><input id="research-title" maxlength="120" value="'+esc(entry.title)+'"></div><div class="field"><label for="research-subject">教科・単元等（個人名は不要）</label><input id="research-subject" maxlength="100" value="'+esc(entry.subject)+'"></div><div class="field"><label for="research-date">実施予定日・実施日（任意）</label><input type="date" id="research-date" value="'+esc(entry.date)+'"></div><div class="field"><label for="research-goal">本時のねらい</label><textarea id="research-goal" rows="3" maxlength="600">'+esc(entry.goal)+'</textarea></div><div class="field"><label for="research-focus">参観の視点・確かめたいこと</label><textarea id="research-focus" rows="3" maxlength="600">'+esc(entry.focus)+'</textarea></div>'+entry.prompts.map((q,i)=>'<div class="field"><label for="research-prompt-'+i+'">参観シートの問い '+(i+1)+'</label><textarea id="research-prompt-'+i+'" maxlength="600" rows="2">'+esc(q)+'</textarea></div>').join("")+'<button class="btn primary" data-act="printResearchObservation">参観シートを印刷・PDF保存</button><p class="note">配布用参観シートには下記の参観・協議記録を含めません。</p></section>'
+ +'<section class="card research-observation"><h2>参観の記録（担当者用）</h2><p class="note">観察した事実と解釈を分けて記入します。児童・教職員などを特定する情報は書かないでください。</p>'+researchTextFields("research-obs",RESEARCH_OBSERVATION_FIELDS,entry.observation)+'</section>'
+ +'<section class="card research-discussion"><h2>研究協議の記録</h2>'+researchTextFields("research-disc",RESEARCH_DISCUSSION_FIELDS,entry.discussion)+'<button class="btn ghost research-full-button" data-act="printResearchDiscussion">協議記録（記入内容を含む）を印刷</button><button class="btn '+(entry.held?'ghost':'primary')+' research-full-button" data-research-held="'+(!entry.held)+'">'+(entry.held?'準備中に戻す（記録保持）':'研究授業を実施済みにする')+'</button><p class="meeting-status">'+(entry.held?'✓ 実施済み':'準備中')+'</p><p class="note">記録は端末に自動保存します。個人の評価には使用しないでください。</p></section>'+renderResearchObservationSheet(entry)+renderResearchDiscussionSheet(entry);
+}
+function renderResearchSummaryPrint(summary){
+ const rows=summary.months.map(m=>'<tr><th scope="row">'+Number(m.month)+'月</th><td>'+(m.planned?'設定済み':'未設定')+'</td><td>'+m.meetingHeld+' / '+m.meeting+'</td><td>'+m.held+' / '+m.lessons+'</td><td>'+m.observations+'</td><td>'+m.discussions+'</td></tr>').join("");
+ return '<article class="card research-summary-print" id="research-summary-print"><h2>'+summary.year+'年度 研究成果まとめ</h2><p class="note">4月〜翌3月｜この端末で登録した研修・研究授業の記録。学校全体の実績を自動集計するものではありません。</p><div class="portfolio-metrics">'+[["設定した月",summary.totals.planned+" / 12"],["研修会実施",summary.totals.meetingHeld+" / "+summary.totals.meeting],["研究授業実施",summary.totals.held+" / "+summary.totals.lessons],["参観記録あり",summary.totals.observations+" 件"],["協議記録あり",summary.totals.discussions+" 件"]].map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join("")+'</div><div class="training-table-wrap"><table class="research-summary-table"><thead><tr><th>月</th><th>年間計画</th><th>研修会<br>実施/登録</th><th>研究授業<br>実施/登録</th><th>参観記録<br>あり</th><th>協議記録<br>あり</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="note">件数は実施・記録の有無のみ。研究成果や教員の能力を数値で評価するものではありません。</p><section id="research-year-print-notes" hidden></section></article>';
+}
+function renderResearchSummary(){
+ const x=state.researchTraining,year=researchYear(x),summary=researchAnnualSummary(state,year),notes=x.yearNotes[year]||emptyResearchFields(RESEARCH_YEAR_FIELDS),full=!Object.hasOwn(x.yearNotes,year)&&Object.keys(x.yearNotes).length>=RESEARCH_MAX_REPORTS;
+ return '<section class="card research-summary-controls"><button class="btn ghost" data-tab="research-lessons">← 研究授業・研究協議へ</button><h1>年度末の研究成果まとめ</h1>'+researchYearButtons(state)+'<p class="note">年間計画・研修会・研究授業の件数を自動集計し、成果と課題は自分で整理します。</p><button class="btn primary" data-act="printResearchSummary">年度末のまとめを印刷・PDF保存</button><label class="privacy-opt"><input type="checkbox" id="research-year-include">自分で記入した年度末のまとめも印刷する（任意）</label><p class="note">初期状態では数値のみ。参観・協議・個人の実践の自由記述は自動転記しません。</p></section>'+renderResearchSummaryPrint(summary)+'<section class="card research-year-notes"><h2>研究成果を自分の言葉でまとめる</h2>'+(full?'<p class="note">年度末メモは最大12年度分です。保存済みの年度を選んでください。</p>':researchTextFields("research-year",RESEARCH_YEAR_FIELDS,notes,4)+'<p class="note">端末に自動保存します。個人を特定する情報は入力しないでください。</p>')+'</section>';
+}
+function persistResearchTraining(){
+ const x=state.researchTraining;
+ const read=(id,old,max)=>{const el=document.getElementById(id);return el?str(el.value,max):old;};
+ const readFields=(prefix,fields,value)=>Object.fromEntries(fields.map(([k])=>[k,read(prefix+"-"+k,value[k],3000)]));
+ if(state.tab==="research-lessons"){
+  const e=researchCurrent(x);if(!e)return;
+  e.title=read("research-title",e.title,120);e.subject=read("research-subject",e.subject,100);e.goal=read("research-goal",e.goal,600);e.focus=read("research-focus",e.focus,600);
+  const date=document.getElementById("research-date");if(date&&(date.value===""||validDate(date.value)))e.date=date.value;
+  e.prompts=e.prompts.map((q,i)=>read("research-prompt-"+i,q,600));
+  e.observation=readFields("research-obs",RESEARCH_OBSERVATION_FIELDS,e.observation);e.discussion=readFields("research-disc",RESEARCH_DISCUSSION_FIELDS,e.discussion);
+ }else if(state.tab==="research-summary"&&document.getElementById("research-year-findings")){
+  const y=researchYear(x),old=x.yearNotes[y]||emptyResearchFields(RESEARCH_YEAR_FIELDS);
+  researchSaveYearNote(x,y,readFields("research-year",RESEARCH_YEAR_FIELDS,old));
+ }
+}
+function bindResearchTraining(){
+ if(!["research-lessons","research-summary"].includes(state.tab))return;
+ const x=state.researchTraining;
+ app.querySelectorAll("[data-research-year]").forEach(btn=>btn.onclick=()=>{persistInputs();if(researchSelectMonth(x,Number(btn.dataset.researchYear),x.selectedMonth)){save();render();app.querySelector('[data-research-year="'+btn.dataset.researchYear+'"]')?.focus({preventScroll:true});}});
+ app.querySelectorAll("[data-research-month]").forEach(btn=>btn.onclick=()=>{persistInputs();if(researchSelectMonth(x,researchYear(x),btn.dataset.researchMonth)){save();render();app.querySelector('[data-research-month="'+btn.dataset.researchMonth+'"]')?.focus({preventScroll:true});}});
+ app.querySelectorAll("[data-research-lesson]").forEach(btn=>btn.onclick=()=>{persistInputs();if(!researchMonthLessons(x).some(a=>a.id===btn.dataset.researchLesson))return;x.selected=btn.dataset.researchLesson;save();render();document.getElementById("research-detail-heading")?.focus({preventScroll:true});});
+ const held=app.querySelector("[data-research-held]");if(held)held.onclick=()=>{persistInputs();const e=researchCurrent(x);if(!e)return;e.held=held.dataset.researchHeld==="true";save();render();toast(e.held?"研究授業を実施済みにしました":"準備中に戻しました。記録はそのままです");};
+}
+function createResearchLesson(){
+ persistInputs();const x=state.researchTraining,y=researchYear(x),m=x.selectedMonth;
+ const plan=state.annualTraining.plans[y]||defaultAnnualPlan(y);
+ if(!addResearchLesson(x,y,m,plan.months[m])){toast("研究授業を追加できませんでした");return;}
+ save();render();document.getElementById("research-detail-heading")?.focus({preventScroll:true});toast("研究授業を追加しました");
+}
+function printResearchDocument(mode){
+ persistInputs();const entry=researchCurrent(state.researchTraining);
+ if(!entry||!["observation","discussion"].includes(mode))return;
+ const question=mode==="discussion"?"担当者の記入済み協議記録を印刷します。共有範囲を確認し、個人を特定する情報がないことを確認しましたか？":"参観者用の空欄シートを印刷します。定義文に個人を特定する情報がないことを確認しましたか？";
+ if(!confirm(question))return;
+ render();const target=document.getElementById(mode==="observation"?"research-observation-print":"research-discussion-print");if(!target)return;
+ target.hidden=false;document.body.classList.add("printing-research-"+mode);
+ const clear=()=>{target.hidden=true;document.body.classList.remove("printing-research-"+mode);window.removeEventListener("afterprint",clear);};
+ window.addEventListener("afterprint",clear,{once:true});try{window.print();}catch{clear();toast("印刷を開始できませんでした");}
+}
+function printResearchSummary(){
+ persistInputs();const include=document.getElementById("research-year-include")?.checked===true;
+ if(include&&!confirm("年度末の自由記述を含めます。個人を特定する情報がなく、共有範囲が適切であることを確認しましたか？"))return;
+ render();const target=document.getElementById("research-year-print-notes");if(!target)return;
+ const x=state.researchTraining,notes=x.yearNotes[researchYear(x)]||{};
+ target.innerHTML=include?RESEARCH_YEAR_FIELDS.map(([k,label])=>'<section class="research-summary-block"><h3>'+esc(label)+'</h3><p>'+esc(notes[k]||"未記入")+'</p></section>').join(""):"";
+ target.hidden=!include;document.body.classList.add("printing-research-summary");
+ const clear=()=>{target.hidden=true;target.innerHTML="";document.body.classList.remove("printing-research-summary");window.removeEventListener("afterprint",clear);};
+ window.addEventListener("afterprint",clear,{once:true});try{window.print();}catch{clear();toast("印刷を開始できませんでした");}
+}
+
+
+/* Workspace is a navigation preference, not a role, account, or access restriction. */
+const WORKSPACE_MODES=["personal","research"];
+const WORKSPACE_RESEARCH_TABS=["annual-training","training-meeting","research-lessons","research-summary","training-library"];
+const WORKSPACE_TARGETS=[
+ ["annual-training","🗓️","年間計画"],
+ ["training-meeting","🗣️","研修会準備"],
+ ["research-lessons","📋","研究授業"],
+ ["research-summary","📊","成果まとめ"],
+ ["training-library","📚","研修教材"]
+];
+function defaultWorkspace(){return {mode:"personal",year:null,month:""};}
+function normalizeWorkspace(value){
+ const out=defaultWorkspace();
+ if(!isObj(value))return out;
+ if(WORKSPACE_MODES.includes(value.mode))out.mode=value.mode;
+ if(annualValidYear(value.year)&&ANNUAL_MONTHS.includes(value.month)){out.year=value.year;out.month=value.month;}
+ return out;
+}
+function workspaceHomeContext(s,date=todayStr()){
+ const w=normalizeWorkspace(s.workspace),year=practiceYear(date),month=date.slice(5,7);
+ return w.year!==null?{year:w.year,month:w.month}:{year:annualValidYear(year)?year:2026,month:ANNUAL_MONTHS.includes(month)?month:"04"};
+}
+function workspacePageContext(s,date=todayStr(),annualMonth="04"){
+ if(s.tab==="annual-training")return {year:annualCurrentYear(s.annualTraining,date),month:ANNUAL_MONTHS.includes(annualMonth)?annualMonth:"04"};
+ if(s.tab==="training-meeting"&&meetingValidKey(s.meetingTraining.selected)){
+  const key=s.meetingTraining.selected;return {year:meetingFiscalYear(key),month:key.slice(5)};
+ }
+ if(["research-lessons","research-summary"].includes(s.tab))return {year:researchYear(s.researchTraining,date),month:ANNUAL_MONTHS.includes(s.researchTraining.selectedMonth)?s.researchTraining.selectedMonth:"04"};
+ return workspaceHomeContext(s,date);
+}
+function rememberWorkspaceContext(){
+ if(!["annual-training","training-meeting","research-lessons","research-summary"].includes(state.tab))return;
+ const c=workspacePageContext(state,todayStr(),annualSelectedMonth);
+ state.workspace={...normalizeWorkspace(state.workspace),year:c.year,month:c.month};
+}
+function setWorkspaceMode(s,mode){
+ if(!WORKSPACE_MODES.includes(mode))return false;
+ s.workspace={...normalizeWorkspace(s.workspace),mode};s.tab="home";return true;
+}
+function renderWorkspaceSwitch(){
+ const mode=normalizeWorkspace(state.workspace).mode;
+ return '<div class="workspace-switch" role="group" aria-label="ホームの表示を切り替える">'+[["personal","🌱","個人研修"],["research","🏫","研究主任"]].map(([id,icon,label])=>'<button type="button" data-workspace-mode="'+id+'" aria-pressed="'+(mode===id)+'" class="'+(mode===id?'selected':'')+'"><span aria-hidden="true">'+icon+'</span><b>'+label+'モード</b></button>').join("")+'</div>';
+}
+function renderResearchWorkspaceNav(){
+ return '<nav class="tabs workspace-research-nav" aria-label="研究主任の業務ナビゲーション">'+WORKSPACE_TARGETS.map(([id,icon,label])=>'<button type="button" class="tab'+(state.tab===id?' on':'')+'" data-workspace-target="'+id+'" aria-current="'+(state.tab===id?'page':'false')+'"><div class="t-ico" aria-hidden="true">'+icon+'</div><div class="t-lab">'+label+'</div></button>').join("")+'</nav>';
+}
+function researchWorkspaceData(s,date=todayStr()){
+ const context=workspaceHomeContext(s,date),year=context.year,month=context.month;
+ const key=meetingKey(year,month),plan=s.annualTraining.plans[year]||defaultAnnualPlan(year),summary=researchAnnualSummary(s,year),row=plan.months[month],meeting=s.meetingTraining.entries[key]||null,lessons=s.researchTraining.lessons.filter(x=>x.month===key);
+ return {context,key,plan,summary,row,meeting,lessons,course:annualCourse(row.course),hasPlan:!annualPlanBlank(plan)};
+}
+function workspacePreview(label,value,detail){
+ return '<span class="workspace-preview"><small>'+esc(label)+'</small><b>'+esc(value)+'</b><span>'+esc(detail)+'</span></span>';
+}
+function workspaceAction(target,title,desc,preview,primary=false){
+ return '<button type="button" class="action-card '+(primary?'action-primary':'action-secondary')+'" data-workspace-target="'+target+'">'+(primary?'<span class="action-title">'+esc(title)+' <span aria-hidden="true">→</span></span><span class="action-desc">'+esc(desc)+'</span><span class="action-preview" aria-hidden="true">'+preview+'</span>':'<span class="action-preview" aria-hidden="true">'+preview+'</span><span class="action-title">'+esc(title)+' <span aria-hidden="true">›</span></span><span class="action-desc">'+esc(desc)+'</span>')+'</button>';
+}
+function renderResearchHome(){
+ const d=researchWorkspaceData(state),{year,month}=d.context,tot=d.summary.totals,held=d.lessons.filter(x=>x.held).length;
+ const yearChoices=researchYearOptions(state);if(!yearChoices.includes(year))yearChoices.push(year);yearChoices.sort((a,b)=>a-b);
+ const main=workspaceAction("annual-training",d.hasPlan?"年間研修計画を確認・編集する":"年間研修計画を作る",year+"年度 · 4月から翌年3月",workspacePreview("年間の計画",tot.planned+" / 12 か月",d.row.theme||d.course?.template.title||"対象月の研修テーマを決めよう"),true);
+ const settings='<details class="card workspace-context-picker"><summary>対象年度・月を変更する</summary><p class="note">選んだ年度と月を、研修会・研究授業の入口にも引き継ぎます。</p><div class="practice-filters workspace-year-buttons">'+yearChoices.map(y=>'<button type="button" data-workspace-year="'+y+'" aria-pressed="'+(year===y)+'" class="'+(year===y?'on':'')+'">'+y+'年度</button>').join("")+'</div><form id="workspace-year-form"><div class="field"><label for="workspace-year-input">別の年度（2000〜2100）</label><input type="number" min="2000" max="2100" step="1" id="workspace-year-input" required value="'+year+'"></div><button class="btn ghost" type="submit">年度を変更する</button></form><div class="workspace-month-grid">'+ANNUAL_MONTHS.map(k=>'<button type="button" data-workspace-month="'+k+'" class="'+(month===k?'selected':'')+'" aria-pressed="'+(month===k)+'">'+Number(k)+'月</button>').join("")+'</div></details>';
+ return '<section class="home-lead research-home-lead"><div><p class="home-kicker">研究主任・研修担当者の仕事を整理</p><h1>校内研修を進めよう</h1><p class="home-copy">'+esc(annualMonthLabel(year,month))+' を対象に表示</p></div><div class="workspace-lead-mark" aria-hidden="true">研</div></section>'+main+settings
+ +'<section class="home-links" aria-label="研修の仕事から選ぶ"><h2>仕事から選ぶ</h2><div class="quick-grid research-quick-grid">'
+ +workspaceAction("training-meeting","この月の研修会を準備する",d.meeting?(d.meeting.held?"実施済み · 内容を確認":"進行案・協議シート"):"新しい進行案を作る",workspacePreview("研修会",d.meeting?meetingTotal(d.meeting)+"分":"30 / 45 / 60分",d.meeting?.title||"時間配分と協議の問い"))
+ +workspaceAction("research-lessons","研究授業・協議を記録する",held+" / "+d.lessons.length+" 件実施",workspacePreview("研究授業",d.lessons.length+" 件登録",d.lessons.length?d.lessons[0].title:"参観シート・研究協議"))
+ +workspaceAction("research-summary","年度末の成果をまとめる",year+"年度の集計・振り返り",workspacePreview("年度内の実施記録",tot.meetingHeld+" 研修会 / "+tot.held+" 授業","数値集計と成果・課題の整理"))
+ +workspaceAction("training-library","研修教材を探す・配布する","目的・担当・キーワードで選ぶ",workspacePreview("研修ライブラリー",TRAINING_TEMPLATE_PRESETS.length+" コース",TRAINING_TEMPLATE_PRESETS.reduce((n,p)=>n+p.template.themes.length,0)+" 実践テーマ"))
+ +'</div></section><section class="card workspace-privacy"><h2>個人の記録と研修運営は別々に</h2><p>モードを切り替えても経験値・育成・個人研修・年度計画は消えません。研修主任モードは画面の整理で、個人の評価・監視・進捗収集を行う機能ではありません。</p></section>';
+}
+function changeWorkspaceContext(year,month){
+ if(!annualValidYear(year)||!ANNUAL_MONTHS.includes(month))return;
+ persistInputs();state.workspace={...normalizeWorkspace(state.workspace),year,month};save();render();
+ const panel=app.querySelector(".workspace-context-picker");if(panel)panel.open=true;
+}
+function goWorkspaceTarget(target){
+ if(!WORKSPACE_RESEARCH_TABS.includes(target))return;
+ persistInputs();const c=workspacePageContext(state,todayStr(),annualSelectedMonth),key=meetingKey(c.year,c.month);
+ if(target==="training-meeting"){
+  const plan=state.annualTraining.plans[c.year]||defaultAnnualPlan(c.year);
+  if(!ensureTrainingMeeting(state.meetingTraining,key,plan.months[c.month])){toast("保存できる研修会数の上限です");return;}
+ }else if(["research-lessons","research-summary"].includes(target)){
+  const x=state.researchTraining;
+  if(researchYear(x)!==c.year||x.selectedMonth!==c.month)researchSelectMonth(x,c.year,c.month);
+  else if(!annualValidYear(x.selectedYear))x.selectedYear=c.year;
+ }else if(target==="annual-training"){state.annualTraining.selectedYear=c.year;annualSelectedMonth=c.month;}
+ state.workspace={...normalizeWorkspace(state.workspace),year:c.year,month:c.month};
+ state.tab=target;_flash=null;save();render();window.scrollTo(0,0);document.getElementById("main-view")?.focus({preventScroll:true});
+}
+function bindWorkspace(){
+ app.querySelectorAll("[data-workspace-mode]").forEach(btn=>btn.onclick=()=>{
+  persistInputs();if(!setWorkspaceMode(state,btn.dataset.workspaceMode))return;_flash=null;save();render();window.scrollTo(0,0);document.getElementById("main-view")?.focus({preventScroll:true});
+ });
+ app.querySelectorAll("[data-workspace-target]").forEach(btn=>btn.onclick=()=>goWorkspaceTarget(btn.dataset.workspaceTarget));
+ app.querySelectorAll("[data-workspace-year]").forEach(btn=>btn.onclick=()=>{changeWorkspaceContext(Number(btn.dataset.workspaceYear),workspaceHomeContext(state).month);app.querySelector('[data-workspace-year="'+btn.dataset.workspaceYear+'"]')?.focus({preventScroll:true});});
+ app.querySelectorAll("[data-workspace-month]").forEach(btn=>btn.onclick=()=>{changeWorkspaceContext(workspaceHomeContext(state).year,btn.dataset.workspaceMonth);app.querySelector('[data-workspace-month="'+btn.dataset.workspaceMonth+'"]')?.focus({preventScroll:true});});
+ const form=document.getElementById("workspace-year-form");if(form)form.onsubmit=e=>{e.preventDefault();changeWorkspaceContext(Number(document.getElementById("workspace-year-input").value),workspaceHomeContext(state).month);};
+}
+
 function defaultState(){
   return {
     setup:false,
@@ -842,7 +2748,7 @@ function defaultState(){
     weekNotes:{},    // {"2026-W23": "来週の重点テキスト"}
     monthChecks:{},  // {"2026-04": {itemId:true,...}}
     monthNotes:{},   // {"2026-04": {review:"今月の所感", outlook:"翌月の見通し"}}
-    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, evolution:"base", collectionGoal:"", portfolioNotes:{}, restDays:{}, restPolicy:{weekends:false,since:""}, version:2
+    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, evolution:"base", collectionGoal:"", portfolioNotes:{}, restDays:{}, restPolicy:{weekends:false,since:""}, program30:defaultProgram30(), customTraining:defaultCustomTraining(), annualTraining:defaultAnnualTraining(), meetingTraining:defaultMeetingTraining(), researchTraining:defaultResearchTraining(), workspace:defaultWorkspace(), version:2
   };
 }
 const isObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
@@ -865,12 +2771,18 @@ function normalizeState(v){
  const d=defaultState(),p=v.player;
  if(!validDate(p.startDate)||!Number.isSafeInteger(p.totalXp)||p.totalXp<0||p.totalXp>1e9)throw Error("player");
  d.setup=v.setup;d.profile=normalizeProfile(v.profile);d.evolution=typeof v.evolution==='string'&&(v.evolution==='base'||Object.hasOwn(EVOLUTIONS,v.evolution))?v.evolution:'base';
+ d.program30=normalizeProgram30(v.program30);
+ d.customTraining=normalizeCustomTraining(v.customTraining);
+ d.annualTraining=normalizeAnnualTraining(v.annualTraining);
+ d.meetingTraining=normalizeMeetingTraining(v.meetingTraining);
+ d.researchTraining=normalizeResearchTraining(v.researchTraining);
+ d.workspace=normalizeWorkspace(v.workspace);
  d.collectionGoal=typeof v.collectionGoal==='string'&&ORDER.includes(v.collectionGoal)?v.collectionGoal:'';
  d.player={...d.player,name:str(p.name,12)||"たまちゃん",teacher:str(p.teacher,20),schoolType:["小","中","高","特"].includes(p.schoolType)?p.schoolType:"小",startDate:p.startDate,lastDone:validDate(p.lastDone)?p.lastDone:"",totalXp:p.totalXp};
  for(const k of ["streak","bestStreak","daysDone","perfectDays","reflections"])d.player[k]=nat(p[k]);
  syncXp(d.player);
  for(const c of ORDER)d.stats[c]=nat(v.stats?.[c]);
- d.tab=["home","today","records","growth","monthly","practice","portfolio"].includes(v.tab)?v.tab:"home";
+ d.tab=["home","today","records","growth","monthly","practice","portfolio","program","program-report","custom-program","training-library","annual-training","training-meeting","research-lessons","research-summary"].includes(v.tab)?v.tab:"home";
  if(v.today!=null)d.today=normalizeDay(v.today);
  if(v.tomorrow!=null)d.tomorrow=normalizeMissions(v.tomorrow);
  function entries(value){if(value==null)return [];if(!isObj(value))throw Error("record map");return Object.entries(value);}
@@ -894,11 +2806,39 @@ function normalizeState(v){
 }
 function load(){
  const raw=store.get(KEY);if(!raw){state=defaultState();return;}
- try{state=normalizeState(JSON.parse(raw));}catch(e){recoveryRaw=raw;state=defaultState();}
+ try{state=normalizeState(JSON.parse(raw));if(state.tab==="annual-training"&&state.workspace.year===annualCurrentYear(state.annualTraining)&&ANNUAL_MONTHS.includes(state.workspace.month))annualSelectedMonth=state.workspace.month;}catch(e){recoveryRaw=raw;state=defaultState();}
 }
 function storageStatus(){
- const el=document.getElementById("storage-status");
- if(el){el.textContent=storageFailed?"⚠ 端末に保存できません。設定からバックアップを保存してください。":"この端末に保存・個人を特定する情報は記入しないでください。";el.classList.toggle("warn",storageFailed);}
+ const el=document.getElementById("storage-status"),warning=document.getElementById("storage-warning"),message=document.getElementById("storage-warning-text");
+ const text=storageConflict?"別のタブで端末の記録が更新されました。上書きを防ぐため、このタブからの保存を停止しています。編集中の記録をJSONに保存してから再読み込みしてください。":storageFailed?"端末に保存できません。入力内容はこのタブに一時保持されています。閉じる前に保存用JSONを書き出してください。":"この端末に保存・個人を特定する情報は記入しないでください。";
+ if(el){el.textContent=storageFailed?"⚠ "+text:text;el.classList.toggle("warn",storageFailed);}
+ if(warning)warning.hidden=!storageFailed;
+ if(message)message.textContent=text;
+}
+function bindStorageProtection(){
+ const exportBtn=document.getElementById("storage-export-draft"),reloadBtn=document.getElementById("storage-reload");
+ if(exportBtn)exportBtn.onclick=()=>{
+  if(state?.setup){persistInputs();downloadBackup(JSON.stringify(state,null,2),"teacherchi-unsaved-"+todayStr()+".json");}
+  else if(recoveryRaw)downloadBackup(recoveryRaw,"teacherchi-recovery.json");
+  else toast("このタブにはまだ開始済みの実践記録がありません");
+ };
+ if(reloadBtn)reloadBtn.onclick=()=>{
+  if(confirm("このタブで保存できなかった変更は再読み込みで失われます。必要なJSONを書き出しましたか？"))location.reload();
+ };
+ if(typeof window!=="undefined")window.addEventListener("storage",e=>{
+  if(e.key!==KEY&&e.key!==null)return;
+  if(e.storageArea&&e.storageArea!==localStorage)return;
+  try{if(!storageBaselineKnown||localStorage.getItem(KEY)!==storageBaseline){storageConflict=true;storageFailed=true;storageStatus();}}catch{storageFailed=true;storageStatus();}
+ });
+}
+function restoreViewContext(){
+ viewMonthKey=null;portfolioYear=null;portfolioIncludeNotes=false;_flash=null;
+ recordQuery="";recordYear="all";recordMonth="all";recordCategory="all";recordLimit=20;
+ zukanCategory="all";zukanStatus="all";zukanQuery="";
+ libraryGroup="all";libraryRole="all";libraryQuery="";libraryLimit=6;
+ practiceFilter="all";practiceScope="all";practiceMore=false;practiceSearch="";
+ setupTmp={name:"たまちゃん",school:"小",profile:{...DEFAULT_PROFILE}};
+ annualSelectedMonth=state.workspace.year===annualCurrentYear(state.annualTraining)&&ANNUAL_MONTHS.includes(state.workspace.month)?state.workspace.month:"04";
 }
 function save(){const ok=store.set(KEY,JSON.stringify(state));storageStatus();return ok;}
 function downloadBackup(raw,name){
@@ -1148,13 +3088,21 @@ function render(){
   rollover();
   let html = renderHeader();
   html += '<main id="main-view" class="view" tabindex="-1">';
-  if(state.tab==="home") html += renderHome();
+  if(state.tab==="home") html += normalizeWorkspace(state.workspace).mode==="research"?renderResearchHome():renderHome();
   else if(state.tab==="today") html += renderToday();
   else if(state.tab==="records") html += renderRecords();
   else if(state.tab==="growth") html += renderGrowth();
   else if(state.tab==="monthly") html += renderMonthly();
   else if(state.tab==="practice") html += renderPractice();
   else if(state.tab==="portfolio") html += renderPortfolio();
+  else if(state.tab==="program") html += renderProgram30();
+  else if(state.tab==="program-report") html += renderProgramReport(state.program30);
+  else if(state.tab==="custom-program") html += renderCustomTraining();
+  else if(state.tab==="training-library") html += renderTrainingLibrary();
+  else if(state.tab==="annual-training") html += renderAnnualTraining();
+  else if(state.tab==="training-meeting") html += renderTrainingMeeting();
+  else if(state.tab==="research-lessons") html += renderResearchLessons();
+  else if(state.tab==="research-summary") html += renderResearchSummary();
   html += '</main><p id="storage-status" class="storage-status" role="status"></p>';
   app.innerHTML = html;
   storageStatus();
@@ -1166,7 +3114,7 @@ function render(){
 function renderHeader(){
  const p=state.player,mood=currentMood(),req=xpReq(p.level),pct=Math.min(100,Math.round(p.xp/req*100));
  return '<header class="topbar"><button class="brand brand-home" data-tab="home" aria-label="先生っち ホームに戻る"><span class="logo" aria-hidden="true">🥚</span><span><b>先生っち</b><small>まなびたね｜先生の成長手帳</small></span></button><button class="icon-btn" data-act="settings" aria-label="育成設定">⚙️</button></header>'
- +(state.tab==="home"?'':'<div class="mini-player"><span aria-hidden="true">🥚</span><div><b>'+esc(p.name)+'</b><small>'+evolutionName(state)+' · Lv.'+p.level+'</small></div><b class="mini-xp">'+p.totalXp+' XP</b></div><nav class="tabs" aria-label="メインナビゲーション">'+tabBtn("today","📋","今日の実践")+tabBtn("monthly","🗓️","月の実践")+tabBtn("practice","🤝","安心づくり")+tabBtn("records","📝","記録")+tabBtn("growth","🌱","成長")+'</nav>');
+ +renderWorkspaceSwitch()+(state.tab==="home"?'':WORKSPACE_RESEARCH_TABS.includes(state.tab)?renderResearchWorkspaceNav():'<div class="mini-player"><span aria-hidden="true">🥚</span><div><b>'+esc(p.name)+'</b><small>'+evolutionName(state)+' · Lv.'+p.level+'</small></div><b class="mini-xp">'+p.totalXp+' XP</b></div><nav class="tabs" aria-label="メインナビゲーション">'+tabBtn("today","📋","今日の実践")+tabBtn("monthly","🗓️","月の実践")+tabBtn("practice","🤝","安心づくり")+tabBtn("records","📝","記録")+tabBtn("growth","🌱","成長")+'</nav>');
 }
 function renderHome(){
  const p=state.player,td=state.today,done=td.missions.filter(m=>m.done).length,total=td.missions.length,req=xpReq(p.level),pct=Math.min(100,Math.round(p.xp/req*100));
@@ -1199,6 +3147,7 @@ function renderQuickActions(){
  const m=monthData(curMonthKey()),checks=state.monthChecks[curMonthKey()]||{},a=practiceEntries(todayStr()),md=m.items.filter(x=>checks[x.id]).length,ad=a.filter(x=>state.practiceChecks[x.key]).length;
  const bars=ORDER.map(c=>'<i style="height:'+Math.max(5,Math.round((state.stats[c]||0)/Math.max(1,...ORDER.map(x=>state.stats[x]||0))*29))+'px"></i>').join("");
  return '<h2>目的から選ぶ</h2><div class="quick-grid">'
+ +actionCard("program","30日実践プログラムに取り組む","6分野を順番に学ぶ自己研修",renderProgramHomePreview())
  +actionCard("monthly","今月の学級経営を確認する",m.label+"の実践 "+md+" / "+m.items.length+" 項目",'<span class="mini-calendar"><b>'+m.label+'</b><span>'+["月","火","水","木","金","土","日"].map(x=>'<i>'+x+'</i>').join("")+'</span></span><span class="preview-meter"><i style="width:'+Math.round(md/m.items.length*100)+'%"></i></span>')
  +actionCard("practice","安心できる学級をつくる","心理的安全性 "+ad+" / "+a.length+" 対象項目",'<span class="mini-checklist"><span>☑ 学級の仕組み</span><span>□ 日々のかかわり</span><span>□ 定期的な見直し</span></span>')
  +actionCard("records","実践の記録を振り返る",state.player.daysDone+" 日記録 · 週次の改善",'<span class="mini-kpt"><i>K</i><i>P</i><i>T</i><span>次の一手</span></span>')
@@ -1279,16 +3228,16 @@ function renderReflect(){
   return '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--ember)">C</span><h2>今日のふりかえり</h2><span class="sub">Check / 評価</span></div>'
   +   '<div class="log-kpt" style="margin-top:0">'+recap+'</div>'
-  +   '<div class="field"><label>✅ よくできたこと（Keep）</label><textarea id="k_k" rows="2" placeholder="うまくいったこと・続けたいこと">'+esc(k.k)+'</textarea></div>'
-  +   '<div class="field"><label>🤔 むずかしかったこと（Problem）</label><textarea id="k_p" rows="2" placeholder="困ったこと・もやもや">'+esc(k.p)+'</textarea></div>'
-  +   '<div class="field"><label>🚀 明日ためすこと（Try）</label><textarea id="k_t" rows="2" placeholder="次への小さな一手">'+esc(k.t)+'</textarea></div>'
+  +   '<div class="field"><label for="k_k">✅ よくできたこと（Keep）</label><textarea id="k_k" rows="2" placeholder="うまくいったこと・続けたいこと">'+esc(k.k)+'</textarea></div>'
+  +   '<div class="field"><label for="k_p">🤔 むずかしかったこと（Problem）</label><textarea id="k_p" rows="2" placeholder="困ったこと・もやもや">'+esc(k.p)+'</textarea></div>'
+  +   '<div class="field"><label for="k_t">🚀 明日ためすこと（Try）</label><textarea id="k_t" rows="2" placeholder="次への小さな一手">'+esc(k.t)+'</textarea></div>'
   +   '<div class="field"><label>今日の満足度</label><div class="rating">'+rating+'</div></div>'
   + '</div>'
   + '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--rose)">💦</span><h2>次に生かす気づき</h2><span class="sub">失敗はXPになる・任意</span></div>'
   +   '<p style="font-size:12px;color:var(--ink-soft);margin:0 0 10px">失敗や後悔を書いて「次の一手」まで書けたら、ボーナス経験値＋5xp。失敗を学びに変えよう。</p>'
-  +   '<div class="field"><label>💦 やってしまったこと・うまくいかなかったこと</label><textarea id="k_yaraka" rows="2" placeholder="例：叱った後にフォローを忘れた">'+esc(td.yaraka||"")+'</textarea></div>'
-  +   '<div class="field"><label>→ 次にどうするか（これを書くとXPボーナス！）</label><textarea id="k_yaraka_next" rows="2" placeholder="例：翌朝、その子に声をかける">'+esc(td.yarakaNext||"")+'</textarea></div>'
+  +   '<div class="field"><label for="k_yaraka">💦 やってしまったこと・うまくいかなかったこと</label><textarea id="k_yaraka" rows="2" placeholder="例：叱った後にフォローを忘れた">'+esc(td.yaraka||"")+'</textarea></div>'
+  +   '<div class="field"><label for="k_yaraka_next">→ 次にどうするか（これを書くとXPボーナス！）</label><textarea id="k_yaraka_next" rows="2" placeholder="例：翌朝、その子に声をかける">'+esc(td.yarakaNext||"")+'</textarea></div>'
   + '</div>'
   + '<div class="privacy-note">🔒 AI相談は初期設定では自由記述・名前を含めません。外部AIには児童・保護者・同僚を特定する情報や要配慮情報を送らないでください。</div>'
   + '<label class="privacy-opt"><input type="checkbox" id="ai_include_notes"> 匿名化済みの振り返りも含める（任意）</label>'
@@ -1703,22 +3652,23 @@ function renderSetup(){
   app.innerHTML = '<div class="setup">'
   + '<div class="hero"><div class="egg" style="width:150px;margin:0 auto;filter:drop-shadow(0 8px 6px rgba(80,60,20,.18))">'+egg+'</div></div>'
   + '<h1 class="maru">先生っち<br>小さな実践から成長しよう</h1>'
-  + '<p class="lead">毎日1〜3つの小さな実践を記録して、先生っちと一緒に成長しよう。</p>'
+  + '<p class="lead">毎日1〜3つの小さな実践を記録する成長手帳と、校内研修を計画・整理する研究主任の手帳。</p>'
   + '<div class="card" style="margin-top:14px">'
-  +   '<div class="field"><label>育てるコの名前</label><input id="su_name" value="'+esc(setupTmp.name)+'" maxlength="12" placeholder="たまちゃん"></div>'
+  +   '<div class="field"><label for="su_name">育てるコの名前</label><input id="su_name" value="'+esc(setupTmp.name)+'" maxlength="12" placeholder="たまちゃん"></div>'
   +   '<details class="setup-options"><summary>校種・担当・育成コースを設定する（任意）</summary>'
   +   '<div class="field"><label>校種</label>'
   +     '<div class="choice-grid" id="su_school">'
-  +       ['小','中','高','特'].map(s=>'<button class="choice'+(setupTmp.school===s?' on':'')+'" data-school="'+s+'">'+({小:'小学校',中:'中学校',高:'高校',特:'特別支援'})[s]+'</button>').join('')
+  +       ['小','中','高','特'].map(s=>'<button class="choice'+(setupTmp.school===s?' on':'')+'" data-school="'+s+'" aria-pressed="'+(setupTmp.school===s)+'">'+({小:'小学校',中:'中学校',高:'高校',特:'特別支援'})[s]+'</button>').join('')
   +     '</div></div>'
   +   profileFields(setupTmp.profile,setupTmp.school,false)
   +   '</details>'
-  +   '<button class="btn primary go" style="margin-top:16px" data-act="start">今日の実践をはじめる →</button>'
+  +   '<div class="setup-starts"><button class="btn primary go" data-act="start"><span>個人研修をはじめる →</span><small>今日の実践・振り返り・成長記録</small></button><button class="btn ghost setup-research" data-act="start-research"><span>研究主任モードではじめる →</span><small>年間計画・研修会・研究授業</small></button></div><p class="note">どちらから始めても、後からいつでも切り替えられます。</p>'
   +   '<button class="btn ghost setup-restore" id="setup_import">バックアップから再開する</button><input type="file" id="setup_file" accept="application/json" hidden>'
   + '</div>'
   + (recoveryRaw?'<div class="privacy-note">以前のデータを読み取れませんでした。新規開始の前に保管してください。<button class="btn ghost" id="recovery_export">元のデータを保存</button></div>':'')
   + '<p class="note">記録はこのブラウザ内に保存されます。<br>個人を特定する情報は記録しないでください。</p>'
   + '</div>';
+  storageStatus();
   // bind setup
   bindProfile(app,setupTmp.profile,()=>{});
   app.querySelectorAll("[data-school]").forEach(b=> b.onclick=()=>{ setupTmp.school=b.dataset.school;app.querySelectorAll("[data-school]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on));}); });
@@ -1726,18 +3676,23 @@ function renderSetup(){
   const re=document.getElementById("recovery_export");if(re)re.onclick=()=>downloadBackup(recoveryRaw,"teacherchi-recovery.json");
   document.getElementById("setup_import").onclick=()=>document.getElementById("setup_file").click();
   document.getElementById("setup_file").onchange=async e=>{
-    const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){toast("10MB以下のJSONを選んでください");return;}
-    try{const next=normalizeState(JSON.parse(await f.text()));if(!next.setup)throw Error("not initialized");if(recoveryRaw&&!confirm("元のデータは保管しましたか？復元しますか？"))return;if(!store.set(KEY,JSON.stringify(next)))throw Error("storage");recoveryRaw=null;state=next;render();toast("記録を復元しました");}catch{toast("復元できませんでした。元のファイルを保管してください。");}
+    const input=e.target,f=input.files[0];input.value="";if(!f)return;if(f.size>10*1024*1024){toast("10MB以下のJSONを選んでください");return;}
+    const before=state;
+    try{const next=normalizeState(JSON.parse((await f.text()).replace(/^\uFEFF/,"")));if(!input.isConnected||state!==before||state.setup)return;if(!next.setup)throw Error("not initialized");if(recoveryRaw&&!confirm("元のデータは保管しましたか？復元しますか？"))return;if(!store.set(KEY,JSON.stringify(next))){storageStatus();toast("保存できないため復元を中止しました");return;}recoveryRaw=null;state=next;restoreViewContext();render();toast("記録を復元しました");}catch{toast("復元できませんでした。元のファイルを保管してください。");}
   };
-  const sb=app.querySelector('[data-act="start"]'); if(sb) sb.onclick=()=>{
+  const startWorkspace=mode=>{
     if(recoveryRaw&&!confirm("元のデータを上書きして新しく始めますか？先にバックアップを保存してください。"))return;
-    recoveryRaw=null;
+    const hadRecovery=!!recoveryRaw;
     state.player.name = (setupTmp.name||"たまちゃん").trim() || "たまちゃん";
     state.player.schoolType = setupTmp.school;
     state.profile=normalizeProfile(setupTmp.profile);
     state.player.startDate = todayStr();
-    state.setup=true; state.tab="home"; save(); render();
+    state.setup=true; setWorkspaceMode(state,mode);
+    const ok=save();if(!ok&&(hadRecovery||storageConflict)){state.setup=false;render();toast("保存できないため新規開始を中止しました");return;}
+    if(ok)recoveryRaw=null;render();document.getElementById("main-view")?.focus({preventScroll:true});
   };
+  app.querySelector('[data-act="start"]').onclick=()=>startWorkspace("personal");
+  app.querySelector('[data-act="start-research"]').onclick=()=>startWorkspace("research");
 }
 
 /* ============================================================
@@ -1752,12 +3707,23 @@ function bind(){
   app.querySelectorAll('[data-quest-id]').forEach(btn=>btn.onclick=()=>openCollectionPicker(btn.dataset.questId));
   bindZukan();
   bindRecordSearch();
+  bindProgram30();
+  bindCustomTraining();
+  bindTrainingTemplates();
+  bindTrainingLibrary();
+  bindAnnualTraining();
+  bindMeetingTraining();
+  bindResearchTraining();
+  bindWorkspace();
   app.querySelectorAll("[data-pace]").forEach(b=>b.onclick=()=>setTodayPace(b.dataset.pace));
   app.querySelectorAll("[data-focus-mission]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.focusMission),m=state.today.missions[i];if(!m)return;persistInputs();state.today.focusId=m.id;save();render();});
   app.querySelectorAll("[data-evolution]").forEach(b=>b.onclick=()=>{const key=b.dataset.evolution;if(key!=="base"&&(!Object.hasOwn(EVOLUTIONS,key)||evolutionProgress(state)[key]<EVOLUTION_GOAL))return;state.evolution=key;save();render();toast("先生っちのすがたを変更しました");});
   const map={
     settings:()=>{persistInputs();openSettings();}, reroll:rerollToday, goReflect:goReflect, backActive:()=>{ persistInputs(); state.today.phase="active"; save(); render(); },
-    printPortfolio, exportPortfolio,
+    printAnnualPlan, exportAnnualPlan, fillAnnualDraft, saveAnnualMonth, annualCourseCopy,
+    openResearchHub, openResearchHubOverview:openResearchHub, backFromResearch, createResearchLesson, printResearchObservation:()=>printResearchDocument('observation'), printResearchDiscussion:()=>printResearchDocument('discussion'), printResearchSummary,
+    openTrainingMeeting, backFromTrainingMeeting, printMeetingAgenda:()=>printMeetingDocument('agenda'), printMeetingWorksheet:()=>printMeetingDocument('worksheet'),
+    printPortfolio, exportPortfolio, printProgramReport:()=>printProgramDocument('report'), printProgramCard:()=>printProgramDocument('card'), exportProgramReport,
     commit:commitDay, setupTmr:()=>{ state.tomorrow=generateMissions(shift(state.today.date,1)); save(); render(); },
     rerollTmr:()=>{ state.tomorrow=generateMissions(shift(state.today.date,1)); save(); render(); },
     rerollDone:()=>{}, 
@@ -1801,6 +3767,12 @@ function bind(){
 function persistInputs(){
   if(!state?.setup)return;
   persistPortfolioNotes();
+  persistProgram30();
+  persistCustomTraining();
+  persistAnnualTraining();
+  persistMeetingTraining();
+  persistResearchTraining();
+  rememberWorkspaceContext();
   if(state.today){saveActiveInputs();saveKpt();}
   app.querySelectorAll("textarea[id^='wn_']").forEach(el=>{state.weekNotes[el.id.slice(3)]=el.value;});
   app.querySelectorAll("textarea[id^='mrev_']").forEach(el=>{const key=el.id.slice(5),out=document.getElementById("mout_"+key);state.monthNotes[key]={review:el.value,outlook:out?.value||""};});
@@ -1946,7 +3918,7 @@ function openPicker(idx, mode){
   const cur = (mode==="t"? state.tomorrow : state.today.missions)[idx];
   renderPicker(idx, mode, cur.id);
 }
-function renderPicker(idx, mode, curId){
+function renderPicker(idx, mode, curId,focusFilter=false){
   const arr = (mode==="t"? state.tomorrow : state.today.missions);
   const usedIds = arr.map(m=>m.id);
   const date=mode==="t"?shift(state.today.date,1):state.today.date;
@@ -1976,7 +3948,7 @@ function renderPicker(idx, mode, curId){
     + '</div></div>';
   document.getElementById("scrim").onclick=e=>{ if(e.target.id==="scrim") closeModal(); };
   document.getElementById("pclose").onclick=closeModal;
-  modalRoot.querySelectorAll("[data-f]").forEach(b=> b.onclick=()=>{ pickerFilter=b.dataset.f; renderPicker(idx,mode,curId); });
+  modalRoot.querySelectorAll("[data-f]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.f===pickerFilter));b.onclick=()=>{pickerFilter=b.dataset.f;renderPicker(idx,mode,curId,true);};});
   modalRoot.querySelectorAll("[data-pick]").forEach(b=> b.onclick=()=>{
     const id=b.dataset.pick;
     if(usedIds.includes(id)&&id!==curId)return;
@@ -1984,11 +3956,60 @@ function renderPicker(idx, mode, curId){
     if(mode!=="t"&&arr[idx].done&&!confirm("達成済みのミッションを変更しますか？"))return;
     if(mode==="t") state.tomorrow[idx]={id,done:false,note:""};
     else { if(state.today.phase==="active") saveActiveInputs(); state.today.missions[idx]={id,done:false,note:""}; }
-    save(); closeModal(); render();
+    save(); closeModal(); render();document.getElementById("main-view")?.focus({preventScroll:true});
   });
+  activateModal(focusFilter?'[data-f="'+pickerFilter+'"]':"#pclose");
 }
-function closeModal(){ modalRoot.innerHTML=""; }
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modalRoot.innerHTML)closeModal();});
+let modalReturnFocus=null;
+function setModalBackgroundInert(on){
+ for(const node of [app,document.getElementById("storage-warning"),document.getElementById("pwa-panel"),document.querySelector(".teacher-guide-link")])if(node)node.inert=on;
+ document.body.classList.toggle("modal-open",on);
+}
+function modalFocusable(sheet){
+ // Native summary elements are focusable even on browsers reporting tabIndex=-1.
+ // Descendants of a closed details (other than its first summary) must never be tab stops.
+ return [...sheet.querySelectorAll('button:not([disabled]),input:not([disabled]):not([type="hidden"]),textarea:not([disabled]),select:not([disabled]),summary,a[href],[tabindex]:not([tabindex="-1"])')].filter(el=>{
+  if(el.matches(":disabled")||el.closest("[hidden],[inert]")||!el.getClientRects().length||getComputedStyle(el).visibility!=="visible")return false;
+  if(el.tagName==="SUMMARY"){
+   const details=el.parentElement;
+   if(details?.tagName!=="DETAILS"||[...details.children].find(n=>n.tagName==="SUMMARY")!==el)return false;
+   if(el.hasAttribute("tabindex")&&el.tabIndex<0)return false;
+  }else if(el.tabIndex<0)return false;
+  for(let ancestor=el.parentElement;ancestor&&ancestor!==sheet;ancestor=ancestor.parentElement){
+   if(ancestor.tagName==="DETAILS"&&!ancestor.open){
+    const summary=[...ancestor.children].find(n=>n.tagName==="SUMMARY");
+    if(!summary?.contains(el))return false;
+   }
+  }
+  return true;
+ });
+}
+function activateModal(focusSelector="#pclose"){
+ const sheet=modalRoot.querySelector(".sheet");if(!sheet)return;
+ if(!modalReturnFocus&&document.activeElement&&!modalRoot.contains(document.activeElement))modalReturnFocus=document.activeElement;
+ sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("tabindex","-1");
+ const heading=sheet.querySelector("h3");if(heading&&!sheet.hasAttribute("aria-labelledby")){if(!heading.id)heading.id="active-dialog-heading";sheet.setAttribute("aria-labelledby",heading.id);}
+ setModalBackgroundInert(true);
+ (sheet.querySelector(focusSelector)||modalFocusable(sheet)[0]||sheet).focus({preventScroll:true});
+}
+function closeModal(){
+ if(!modalRoot?.innerHTML)return;
+ modalRoot.innerHTML="";setModalBackgroundInert(false);
+ const previous=modalReturnFocus;modalReturnFocus=null;
+ if(previous?.isConnected)previous.focus({preventScroll:true});
+}
+document.addEventListener("keydown",e=>{
+ const sheet=modalRoot?.querySelector(".sheet");if(!sheet)return;
+ if(e.key==="Escape"){e.preventDefault();closeModal();return;}
+ if(e.key!=="Tab")return;
+ const items=modalFocusable(sheet);
+ if(!items.length){e.preventDefault();sheet.focus();return;}
+ const active=document.activeElement,index=items.indexOf(active);
+ const direction=e.shiftKey?-1:1;
+ const nextIndex=index<0?(e.shiftKey?items.length-1:0):(index+direction+items.length)%items.length;
+ // Explicitly cycle the visible controls, including the summary of closed details.
+ e.preventDefault();items[nextIndex].focus();
+});
 
 /* ---------- settings modal ---------- */
 function openSettings(){
@@ -1996,8 +4017,8 @@ function openSettings(){
   modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet" id="sheet">'
     + '<button class="sheet-close" id="pclose">とじる</button>'
     + '<h3 class="maru">設定</h3>'
-    + '<div class="field"><label>育てるコの名前</label><input id="set_name" value="'+esc(p.name)+'" maxlength="12"></div>'
-    + '<div class="field"><label>あなたの名前（任意・記録用）</label><input id="set_teacher" value="'+esc(p.teacher||"")+'" maxlength="20" placeholder="未設定でもOK"></div>'
+    + '<div class="field"><label for="set_name">育てるコの名前</label><input id="set_name" value="'+esc(p.name)+'" maxlength="12"></div>'
+    + '<div class="field"><label for="set_teacher">あなたの名前（任意・記録用）</label><input id="set_teacher" value="'+esc(p.teacher||"")+'" maxlength="20" placeholder="未設定でもOK"></div>'
     + profileFields(profile,school,true)
     + '<div class="field"><label class="privacy-opt"><input type="checkbox" id="set_weekend_rest" '+(state.restPolicy.weekends?"checked":"")+'> 土日を自動で休息日にする</label><p class="note">設定の翌日から適用。土日以外の祝日・勤務日は自動判定しません。休息日はいつでも解除できます。</p></div>'
     + '<p class="note">現在のミッションと記録は残ります。新しい設定は次回の生成に反映されます。</p>'
@@ -2013,30 +4034,33 @@ function openSettings(){
   document.getElementById("scrim").onclick=e=>{ if(e.target.id==="scrim") closeModal(); };
   document.getElementById("pclose").onclick=closeModal;
   bindProfile(modalRoot,profile,value=>{school=value;});
+  activateModal();
   document.getElementById("set_save").onclick=()=>{
     state.player.name=(document.getElementById("set_name").value||"たまちゃん").trim()||"たまちゃん";
     state.player.teacher=document.getElementById("set_teacher").value.trim();
     state.player.schoolType=school;state.profile=normalizeProfile(profile);
     const weekends=document.getElementById("set_weekend_rest").checked;
     if(weekends!==state.restPolicy.weekends)state.restPolicy={weekends,since:weekends?shift(todayStr(),1):""};
-    save(); closeModal(); render(); toast("保存しました");
+    const ok=save(); closeModal(); render(); toast(ok?"保存しました":"設定は一時保持中です。保存用JSONを書き出してください");
   };
   document.getElementById("set_export").onclick=()=>{persistInputs();downloadBackup(JSON.stringify(state,null,2),"teacherchi-backup-"+todayStr()+".json");};
   document.getElementById("set_import").onclick=()=>document.getElementById("set_file").click();
   document.getElementById("set_file").onchange=async e=>{
-    const f=e.target.files[0];if(!f)return;
+    const input=e.target,f=input.files[0];input.value="";if(!f)return;
     if(f.size>10*1024*1024){toast("ファイルが大きすぎます（10MBまで）");return;}
-    try{const next=normalizeState(JSON.parse(await f.text()));
+    const before=state;
+    try{const next=normalizeState(JSON.parse((await f.text()).replace(/^\uFEFF/,"")));
+      if(!input.isConnected||state!==before)return;
+      if(!next.setup)throw Error("not initialized");
       if(!confirm("現在の記録を上書きします。先にバックアップを保存しましたか？"))return;
-      const before=state;
-      if(!store.set(KEY,JSON.stringify(next))){store.set(KEY,JSON.stringify(before));storageStatus();toast("端末に保存できないため読み込みを中止しました");return;}
-      state=next;viewMonthKey=null;portfolioYear=null;portfolioIncludeNotes=false;_flash=null;closeModal();render();toast("読み込みました");
+      if(!store.set(KEY,JSON.stringify(next))){storageStatus();toast("端末に保存できないため読み込みを中止しました");return;}
+      recoveryRaw=null;state=next;restoreViewContext();closeModal();render();toast("読み込みました");
     }catch(err){toast("対応するバックアップ形式ではありません。元の記録は変更していません。");}
   };
   document.getElementById("set_reset").onclick=()=>{
     if(confirm("本当に全データを削除して最初からやり直しますか？この操作は元に戻せません。")){
       if(!store.del(KEY)){storageStatus();toast("削除できませんでした");return;}
-      state=defaultState();viewMonthKey=null;portfolioYear=null;portfolioIncludeNotes=false;_flash=null;closeModal();render();
+      state=defaultState();recoveryRaw=null;restoreViewContext();closeModal();render();
     }
   };
 }
@@ -2044,7 +4068,7 @@ function openSettings(){
 /* ---------- toast ---------- */
 let toastTimer=null;
 function toast(msg){
-  const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show");
+  const el=document.getElementById("toast"); el.textContent=storageFailed&&!/保存でき|中止|失敗|書き出|保持|ありません|読み込めません/.test(msg)?msg+"（端末未保存）":msg; el.classList.add("show");
   clearTimeout(toastTimer); toastTimer=setTimeout(()=> el.classList.remove("show"),2200);
 }
 
@@ -2171,10 +4195,13 @@ function printPortfolio(){
  const notes=state.portfolioNotes[portfolioYear]||{};
  target.innerHTML=portfolioIncludeNotes?'<h3>年間の自己研修メモ</h3>'+[["goal","今年度の目標"],["learning","実践から学んだこと"],["next","次年度への一手"]].map(([k,v])=>'<h4>'+v+'</h4><p>'+esc(notes[k]||"（未記入）")+'</p>').join(""):"";
  target.hidden=!portfolioIncludeNotes;document.body.classList.add("printing-portfolio");
- try{window.print();}finally{document.body.classList.remove("printing-portfolio");target.hidden=true;target.innerHTML="";}
+ const clear=()=>{document.body.classList.remove("printing-portfolio");target.hidden=true;target.innerHTML="";portfolioIncludeNotes=false;const checkbox=document.getElementById("pf_include");if(checkbox)checkbox.checked=false;window.removeEventListener("afterprint",clear);};
+ window.addEventListener("afterprint",clear,{once:true});
+ try{window.print();}catch{clear();toast("印刷を開始できませんでした");}
 }
 
 /* ---------- init ---------- */
+bindStorageProtection();
 load();
 render();
 </script>
