@@ -73,6 +73,24 @@ const server=http.createServer((req,res)=>{
    // No unlocked appearance before actual distinct missions; base is selectable.
    assert.equal(await page.locator('[data-evolution]').count(),7);
    assert.equal(await page.locator('[data-evolution]:disabled').count(),6);
+   assert.equal(await page.locator(".stage-tile").count(),6);
+   await page.locator('[data-collection-goal="jugyo"]').click();
+   await page.locator(".quest-panel").waitFor();
+   await page.reload();
+   assert.equal(await page.locator('[data-collection-goal="jugyo"]').getAttribute("aria-pressed"),"true");
+   const candidate=page.locator("[data-quest-id]").first();
+   await candidate.click();
+   await page.locator('[data-quest-swap]').first().click();
+   assert.equal(await page.locator("#intention").inputValue(),"QA sample");
+   assert.equal(await page.locator("[data-toggle]").first().getAttribute("aria-pressed"),"true");
+   await page.locator('.tabs [data-tab="growth"]').click();
+   await page.locator('#zukan-query').fill('___no_match___');
+   await page.locator('[data-zukan-search]').click();
+   assert.match(await page.locator('.zukan-search').innerText(),/0 件表示/);
+   await page.locator('[data-zukan-reset]').click();
+   assert.ok(await page.locator('.zukan-fold').count()>0);
+   await overflow();
+   await page.screenshot({path:path.join(out,"after-collection-"+width+".png"),fullPage:true});
    await page.locator('[data-tab="portfolio"]').click();
    await page.locator('#portfolio-report').waitFor();
    assert.equal(await page.locator('.portfolio-table tbody tr').count(),12);

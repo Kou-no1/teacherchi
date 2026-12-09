@@ -410,6 +410,11 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
 /* Flexible pace and protected rest days */
 .pace-card h2{font-size:16px;margin:0 0 4px}.pace-card p{font-size:12px;color:var(--ink-soft);margin:0 0 10px}.pace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pace-choice{display:flex;flex-direction:column;gap:4px;text-align:left;align-items:flex-start;min-height:76px;border:1px solid var(--cta-border);border-radius:12px;background:#fff;padding:8px;min-width:0;overflow-wrap:anywhere}.pace-choice b{font-size:14px;line-height:1.3}.pace-choice small,.pace-marker{font-size:11px;color:var(--ink-soft)}.pace-marker{margin-top:auto}.pace-choice.selected{background:#e7f1eb;border:2px solid var(--cta-primary);padding:7px}.pace-choice.selected .pace-marker{font-weight:700;color:#285d4b}.focus-picker{margin:8px 0}.focus-picker summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--cta-ink);font-weight:700;font-size:13px}.focus-picker button{display:block;width:100%;text-align:left;margin:4px 0}.focus-picker button[aria-pressed=true]{background:#e7f1eb;border-color:#285d4b}.rest-hero{text-align:center}.rest-pet{display:grid;place-items:center;height:105px}.rest-pet svg{max-width:100px;max-height:100px}.rest-hero h1{font-size:21px;color:var(--cta-ink)}.rest-hero p{font-size:14px;color:var(--ink-soft)}.rest-hero .btn{width:100%;margin-top:8px}.cal-cell.rest-cell{display:grid;place-items:center;background:#f2ecd9;border:1px solid #9c8053;color:#584c37;font-size:8px;font-weight:700;font-style:normal;line-height:1}.legend{flex-wrap:wrap}
 @media(max-width:375px){.pace-choice{padding:7px}.pace-choice.selected{padding:6px}.pace-choice b{font-size:13px}.pace-choice small{font-size:10px}.portfolio-table{font-size:10px}}
+
+/* Collection: actual legacy sprite previews, explicit status and optional goals. */
+.evo-tile{min-width:0;border-radius:16px;display:flex;flex-direction:column;gap:7px;background:#fff}.evo-tile .evo-choice{width:100%;height:100%;align-items:center;text-align:center;min-height:200px}.evo-tile.quest-selected{outline:2px solid var(--cta-primary);outline-offset:2px}.evo-portrait{height:88px;width:100%;display:grid;place-items:center;background:#f7f5ed;border-radius:11px;margin-bottom:3px}.evo-portrait svg{width:70px;height:70px}.evo-portrait .pet-display{padding:2px}.evo-portrait .pet-emblem{width:24px;height:24px;font-size:12px;right:-5px}.goal-button{width:100%;min-height:48px;font-size:12px;line-height:1.4}.goal-button[aria-pressed=true]{background:#e5f2e9;color:var(--cta-primary);border-color:var(--cta-primary)}.quest-empty,.quest-panel{margin-top:16px;background:#f2f6f1;border:1px solid #b0c6b7;border-radius:14px;padding:12px}.quest-empty p{margin:5px 0 0}.quest-heading{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.quest-heading>div{flex:1;min-width:0}.quest-heading h3{font-size:17px;margin:4px 0}.quest-heading small,.quest-level,.quest-unavailable{font-size:11px;color:var(--ink-soft)}.quest-heading .btn{flex:none;min-width:48px}.quest-mission{display:flex;flex-direction:column;gap:7px;margin:8px 0 0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px}.quest-mission b{font-size:13px;display:block;line-height:1.55}.quest-mission .btn{width:100%}.home-quest{margin-top:4px;font-weight:700;color:var(--cta-primary)!important}
+.stage-roadmap h2,.zukan-search h2{font-size:18px;margin:0 0 6px}.stage-roadmap p{font-size:13px;color:var(--ink-soft)}.stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stage-tile{display:flex;align-items:center;flex-direction:column;gap:3px;text-align:center;background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:7px 3px;min-width:0}.stage-tile.current{border:2px solid var(--cta-primary);padding:6px 2px;background:#eaf3ec}.stage-art svg{width:54px;height:54px;display:block}.stage-tile small,.stage-state{font-size:10px;color:var(--ink-soft)}.stage-tile b{font-size:12px;line-height:1.4}.stage-state{font-weight:700}.zukan-fold{border:1px solid var(--line);border-radius:12px;padding:0 8px 8px;background:#fff}.zukan-fold summary{cursor:pointer;min-height:48px;line-height:48px;font-weight:700;font-size:13px}.zukan-fold summary span{font-weight:500;font-size:11px;color:var(--ink-soft);margin-left:6px}.zukan-fold:not([open]){padding-bottom:0}.zukan-meta{display:block;color:var(--ink-soft);margin-top:4px;font-size:11px}.zuki{min-width:0}.zuki .zt{overflow-wrap:anywhere}.zukan-search .controls{gap:8px;margin-bottom:8px}.zukan-search .field input{width:100%}.zukan-search .practice-filters{flex-wrap:wrap}
+@media(min-width:768px){.stage-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.quest-mission{flex-direction:row;align-items:center}.quest-mission>div{flex:1}.quest-mission .btn{width:auto;flex:none}.evo-tile .evo-choice{min-height:218px}.evo-portrait{height:102px}.evo-portrait svg{width:85px;height:85px}}
 </style>
 </head>
 <body>
@@ -653,17 +658,79 @@ function activeEvolution(s){
 function evolutionName(s){
  const key=activeEvolution(s);return key==="base"?STAGES[stageIndex(s.player.level)].name:EVOLUTIONS[key].name;
 }
-function petDisplay(s,mood,cell){
- const key=activeEvolution(s),e=EVOLUTIONS[key];
- return '<span class="pet-display'+(e?' pet-special':'')+'"'+(e?' style="--evo-tone:'+e.tone+'"':'')+'>'+creatureSVG(s.player.level,mood,cell)+(e?'<span class="pet-emblem" aria-hidden="true">'+e.symbol+'</span>':'')+'</span>';
+function formPreview(key,level,mood,cell){
+ const e=Object.hasOwn(EVOLUTIONS,key)?EVOLUTIONS[key]:null;
+ return '<span class="pet-display'+(e?' pet-special':'')+'"'+(e?' style="--evo-tone:'+e.tone+'"':'')+'>'+creatureSVG(level,mood,cell)+(e?'<span class="pet-emblem" aria-hidden="true">'+e.symbol+'</span>':'')+'</span>';
+}
+function petDisplay(s,mood,cell){return formPreview(activeEvolution(s),s.player.level,mood,cell);}
+function clearedMissionIds(s){
+ const ids=new Set();
+ for(const h of Object.values(s.history||{}))for(const m of h.missions||[])if(m.done&&getMission(m.id))ids.add(m.id);
+ return ids;
+}
+function collectionSuggestions(s,cat,date=s.today?.date||todayStr()){
+ if(!ORDER.includes(cat))return [];
+ const cleared=clearedMissionIds(s),selected=new Set((s.today?.missions||[]).map(x=>x.id));
+ return [...MISSIONS,...activeSeasonal(date)].filter(m=>m.cat===cat&&!cleared.has(m.id)&&(!m.role||m.role===s.profile?.role))
+ .sort((a,b)=>Number(selected.has(b.id))-Number(selected.has(a.id))||a.lv-b.lv||a.id.localeCompare(b.id)).slice(0,3);
+}
+function canEditCollectionDay(s){
+ const td=s.today;
+ return !!td&&td.phase==="active"&&!Object.hasOwn(s.history||{},td.date)&&!isRestDay(s,td.date);
+}
+function collectionSlots(s,id){
+ if(!canEditCollectionDay(s)||!getMission(id)||s.today.missions.some(m=>m.id===id)||!collectionSuggestions(s,s.collectionGoal).some(m=>m.id===id))return [];
+ return s.today.missions.flatMap((m,i)=>!m.done&&!m.note?[i]:[]);
+}
+function replaceCollectionMission(s,id,index){
+ if(!Number.isInteger(index)||!collectionSlots(s,id).includes(index))return false;
+ const td=s.today,previous=td.missions[index];
+ td.missions[index]={id,done:false,note:""};
+ if(td.pace==="light"&&td.focusId===previous.id)td.focusId=id;
+ return true;
+}
+function renderStageRoadmap(){
+ const p=state.player,stage=stageIndex(p.level),next=STAGES[stage+1];
+ return '<section class="card stage-roadmap"><h2>レベルのあゆみ</h2><p>'+ (next?'次の基本進化：'+esc(next.name)+'（Lv.'+next.min+'）・あと'+Math.max(0,xpFloor(next.min)-p.totalXp)+' XP':'すべての基本進化に到達しました')+'</p><div class="stage-grid">'+STAGES.map((item,i)=>{
+ const status=i===stage?"今の段階":i<stage?"到達済み":"これから";
+ return '<div class="stage-tile'+(i===stage?' current':'')+'"><span class="stage-art" aria-hidden="true">'+creatureSVG(Math.max(1,item.min),"idle",3)+'</span><small>Lv.'+Math.max(1,item.min)+'</small><b>'+esc(item.name)+'</b><span class="stage-state">'+status+'</span></div>';
+ }).join("")+'</div><p class="note">分岐のすがたを選んでも基本レベルは変わりません。休息も大切な時間です。</p></section>';
+}
+function renderCollectionQuest(counts){
+ const goal=state.collectionGoal;
+ if(!ORDER.includes(goal))return '<div class="quest-empty"><b>育てたいすがたを選んでみよう</b><p>未解放のすがたから、今の自分が取り組みたい分野を目標にできます。選ばなくても育成は続けられます。</p></div>';
+ const e=EVOLUTIONS[goal],done=counts[goal],left=Math.max(0,EVOLUTION_GOAL-done);
+ const suggestions=left?collectionSuggestions(state,goal):[];
+ const canEdit=canEditCollectionDay(state);
+ return '<section class="quest-panel" aria-label="選んだ育成目標"><div class="quest-heading"><div><small>自分で選んだ育成目標</small><h3>'+e.name+'</h3><b>'+(left?'あと '+left+' 種類の実践で解放':'目標達成！すがたを選べます')+'</b></div><button class="btn ghost" data-collection-goal="">目標を外す</button></div>'
+ +(left?'<p>未達成の実践から提案しています。記録の確定後に解放数へ反映されます。今日の実践は自動で変更しません。</p>'+suggestions.map(m=>{
+  const selected=state.today?.missions.find(x=>x.id===m.id),slots=collectionSlots(state,m.id);
+  return '<div class="quest-mission"><div><span class="quest-level">難易度 '+m.lv+' / 3'+(m.role?' · '+esc(ROLES[m.role].label):'')+'</span><b>'+esc(m.t)+'</b></div>'
+  +(selected?'<button class="btn ghost" data-tab="today">今日の実践を確認</button>':slots.length?'<button class="btn ghost" data-quest-id="'+m.id+'">今日の実践に選ぶ</button>':'<small class="quest-unavailable">'+(canEdit?'入れ替え可能な未達成の枠がありません':'休息・振り返り・確定済みの日は変更しません')+'</small>')+'</div>';
+ }).join("")+(!suggestions.length?'<p>現在の担当・季節に合う未達成の候補がありません。</p>':''):'<p>これまでの実践が、新しいすがたにつながりました。別の目標を選ぶことも、今のまま使い続けることもできます。</p>')
+ +'</section>';
 }
 function renderEvolution(){
  const counts=evolutionProgress(state),active=activeEvolution(state),unlocked=ORDER.filter(c=>counts[c]>=EVOLUTION_GOAL);
- const base='<button type="button" class="evo-choice'+(active==="base"?' selected':'')+'" data-evolution="base" aria-pressed="'+(active==="base")+'"><span class="evo-symbol">🥚</span><b>基本のすがた</b><small>'+(active==="base"?"選択中":"すがたを選ぶ")+'</small></button>';
- return '<section class="card evolution-section"><h2>先生っちの分岐進化</h2><p>日々の実践で、6分野の異なるミッションを各3種類達成すると、分野のすがたが解放されます。取得済みのすがたはいつでも変更できます。</p><div class="evo-collection-count">'+unlocked.length+' / 6 種類を解放</div><div class="evo-grid">'+base+ORDER.map(c=>{
-  const e=EVOLUTIONS[c],open=counts[c]>=EVOLUTION_GOAL,on=active===c;
-  return '<button type="button" class="evo-choice'+(on?' selected':'')+(open?'':' locked')+'" data-evolution="'+c+'" aria-pressed="'+on+'"'+(open?'':' disabled')+' style="--evo-tone:'+e.tone+'"><span class="evo-symbol">'+e.symbol+'</span><b>'+e.name+'</b><small>'+CATS[c].label+' · '+Math.min(EVOLUTION_GOAL,counts[c])+' / '+EVOLUTION_GOAL+' 種類</small><span class="evo-track"><i style="width:'+Math.min(100,counts[c]/EVOLUTION_GOAL*100)+'%"></i></span><small>'+e.desc+'</small><span class="evo-state">'+(on?'✓ 選択中':open?'すがたを選ぶ':'未解放')+'</span></button>';
- }).join("")+'</div><p class="note">育成は自分の実践を楽しむためのものです。経験値や解放数は教員の能力を評価する指標ではありません。月別チェックや同じミッションの繰り返しでは解放数は増えません。</p></section>';
+ const base='<div class="evo-tile"><button type="button" class="evo-choice'+(active==="base"?' selected':'')+'" data-evolution="base" aria-pressed="'+(active==="base")+'"><span class="evo-portrait" aria-hidden="true">'+formPreview("base",state.player.level,"idle",4)+'</span><b>基本のすがた</b><small>'+(active==="base"?"✓ 選択中":"すがたを選ぶ")+'</small></button></div>';
+ return '<section class="card evolution-section" id="evolution-collection"><h2>先生っちのすがた図鑑</h2><p>異なる日次ミッションを分野ごとに3種類達成すると、新しいすがたを解放できます。解放済みのすがたはいつでも変更できます。</p><div class="evo-collection-count">'+unlocked.length+' / 6 種類を解放</div><div class="evo-grid">'+base+ORDER.map(c=>{
+  const e=EVOLUTIONS[c],open=counts[c]>=EVOLUTION_GOAL,on=active===c,goal=state.collectionGoal===c;
+  return '<div class="evo-tile'+(goal?' quest-selected':'')+'"><button type="button" class="evo-choice'+(on?' selected':'')+(open?'':' locked')+'" data-evolution="'+c+'" aria-pressed="'+on+'"'+(open?'':' disabled')+' style="--evo-tone:'+e.tone+'"><span class="evo-portrait" aria-hidden="true">'+formPreview(c,Math.max(5,state.player.level),"idle",4)+'</span><b>'+e.name+'</b><small>'+CATS[c].label+' · '+Math.min(EVOLUTION_GOAL,counts[c])+' / '+EVOLUTION_GOAL+' 種類</small><span class="evo-track"><i style="width:'+Math.min(100,counts[c]/EVOLUTION_GOAL*100)+'%"></i></span><small>'+e.desc+'</small><span class="evo-state">'+(on?'✓ 選択中':open?'すがたを選ぶ':'未解放 · あと '+Math.max(0,EVOLUTION_GOAL-counts[c])+' 種類')+'</span></button>'
+  +(!open?'<button type="button" class="btn ghost goal-button" data-collection-goal="'+c+'" aria-pressed="'+goal+'">'+(goal?'✓ 育成目標に設定中':'このすがたを目標にする')+'</button>':'')+'</div>';
+ }).join("")+'</div>'+renderCollectionQuest(counts)+'<p class="note">育成は自分の実践を楽しむためのものです。能力評価ではありません。休息や目標の変更で既存の解放数は減りません。月別チェックや同じ実践の繰り返しは新しい種類に含めません。</p></section>';
+}
+function openCollectionPicker(id){
+ if(state.today?.date!==todayStr()){render();toast("日付が変わりました。今日の実践を確認してください");return;}
+ persistInputs();
+ const slots=collectionSlots(state,id),m=getMission(id);
+ if(!slots.length||!m){toast("今は入れ替えできる実践がありません");return;}
+ modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="quest-dialog-title"><button class="sheet-close" id="pclose">とじる</button><h3 id="quest-dialog-title">入れ替える実践を選ぶ</h3><p class="desc">新しい実践：'+esc(m.t)+'</p><p class="note">達成済みの実践や記録は変更しません。選んだ1件だけを入れ替えます。</p>'+slots.map(i=>'<button type="button" class="pick" data-quest-swap="'+i+'"><span class="ptext">'+esc(getMission(state.today.missions[i].id).t)+'</span><span> → 入れ替え</span></button>').join("")+'</div></div>';
+ const close=document.getElementById("pclose");close.onclick=closeModal;close.focus();
+ document.getElementById("scrim").onclick=e=>{if(e.target.id==="scrim")closeModal();};
+ modalRoot.querySelectorAll("[data-quest-swap]").forEach(btn=>btn.onclick=()=>{
+  if(state.today?.date!==todayStr()||!replaceCollectionMission(state,id,Number(btn.dataset.questSwap))){closeModal();render();toast("入れ替えできませんでした");return;}
+  state.tab="today";save();closeModal();render();window.scrollTo(0,0);document.getElementById("main-view")?.focus({preventScroll:true});toast("選んだ実践を今日のミッションに設定しました");
+ });
 }
 
 /* ---------------------- leveling ---------------------- */
@@ -761,7 +828,7 @@ function defaultState(){
     weekNotes:{},    // {"2026-W23": "来週の重点テキスト"}
     monthChecks:{},  // {"2026-04": {itemId:true,...}}
     monthNotes:{},   // {"2026-04": {review:"今月の所感", outlook:"翌月の見通し"}}
-    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, evolution:"base", portfolioNotes:{}, restDays:{}, restPolicy:{weekends:false,since:""}, version:2
+    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, evolution:"base", collectionGoal:"", portfolioNotes:{}, restDays:{}, restPolicy:{weekends:false,since:""}, version:2
   };
 }
 const isObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
@@ -784,6 +851,7 @@ function normalizeState(v){
  const d=defaultState(),p=v.player;
  if(!validDate(p.startDate)||!Number.isSafeInteger(p.totalXp)||p.totalXp<0||p.totalXp>1e9)throw Error("player");
  d.setup=v.setup;d.profile=normalizeProfile(v.profile);d.evolution=typeof v.evolution==='string'&&(v.evolution==='base'||Object.hasOwn(EVOLUTIONS,v.evolution))?v.evolution:'base';
+ d.collectionGoal=typeof v.collectionGoal==='string'&&ORDER.includes(v.collectionGoal)?v.collectionGoal:'';
  d.player={...d.player,name:str(p.name,12)||"たまちゃん",teacher:str(p.teacher,20),schoolType:["小","中","高","特"].includes(p.schoolType)?p.schoolType:"小",startDate:p.startDate,lastDone:validDate(p.lastDone)?p.lastDone:"",totalXp:p.totalXp};
  for(const k of ["streak","bestStreak","daysDone","perfectDays","reflections"])d.player[k]=nat(p[k]);
  syncXp(d.player);
@@ -1091,11 +1159,11 @@ function renderHome(){
  const rest=isRestDay(state,td.date);
  const action=rest?"今日の休息を確認する":td.phase==="done"?"明日の実践を準備する":td.phase==="reflect"?"振り返りの続きを書く":"今日の実践をチェックする";
  const status=rest?"今日は休息日":td.phase==="done"?"今日の記録は完了":td.phase==="reflect"?"振り返りの途中":"今日 "+done+" / "+total+" 件達成";
- const preview=rest?'<span class="preview-line">休息中も、今までの成長はそのまま。</span>':td.missions.map(m=>'<span class="preview-line"><span class="preview-check'+(m.done?' on':'')+'">'+(m.done?'✓':'□')+'</span><span>'+esc(getMission(m.id).t)+'</span></span>').join("");
+ const preview=rest?'<span class="preview-line">休息中も、今までの成長はそのまま。</span>':visibleMissionIndices(td).map(i=>td.missions[i]).map(m=>'<span class="preview-line"><span class="preview-check'+(m.done?' on':'')+'">'+(m.done?'✓':'□')+'</span><span>'+esc(getMission(m.id).t)+'</span></span>').join("");
  return '<section class="home-lead"><div><p class="home-kicker">'+esc(fmtJP(td.date))+'｜小さな実践を、確かな成長へ</p><h1>今日の一歩を記録しよう</h1><p class="home-copy">先生自身のための、毎日使える成長手帳。</p></div><div class="home-pet" aria-hidden="true">'+petDisplay(state,currentMood(),4)+'</div></section>'
  +'<button class="action-card action-primary" data-tab="today"><span class="action-title">'+action+' <span aria-hidden="true">→</span></span><span class="action-desc">'+status+' · '+(rest?"休息の確認・必要なときに再開":td.phase==="done"?"明日に向けたミッションを選ぶ":td.phase==="reflect"?"よかったこと・次の一手を残す":"できた実践を選び、振り返りへ進む")+'</span><span class="action-preview mission-preview" aria-hidden="true">'+preview+'</span></button>'
  +'<section class="home-links" aria-label="目的から選ぶ">'+renderQuickActions()+'</section>'
- +'<section class="card pet-status"><div><b>'+esc(p.name)+' · Lv.'+p.level+'</b><small>'+evolutionName(state)+'｜累計 '+p.totalXp+' XP</small><div class="day-track"><i style="width:'+pct+'%"></i></div><small>次のレベルまで '+(req-p.xp)+' XP</small></div><span class="pet-days">'+p.daysDone+'<small>記録日数</small></span></section>';
+ +'<section class="card pet-status"><div><b>'+esc(p.name)+' · Lv.'+p.level+'</b><small>'+evolutionName(state)+'｜累計 '+p.totalXp+' XP</small>'+ (ORDER.includes(state.collectionGoal)?'<small class="home-quest">育成目標：'+EVOLUTIONS[state.collectionGoal].name+' · '+Math.min(EVOLUTION_GOAL,evolutionProgress(state)[state.collectionGoal])+' / '+EVOLUTION_GOAL+' 種類</small>':'')+'<div class="day-track"><i style="width:'+pct+'%"></i></div><small>次のレベルまで '+(req-p.xp)+' XP</small></div><span class="pet-days">'+p.daysDone+'<small>記録日数</small></span></section>';
 }
 function tabBtn(id,ico,lab){
   return '<button class="tab'+(state.tab===id?" on":"")+'" data-tab="'+id+'"><div class="t-ico">'+ico+'</div><div class="t-lab">'+lab+'</div></button>';
@@ -1500,6 +1568,7 @@ function renderGrowth(){
   +   '<div style="font-size:12.5px;color:var(--ink-soft)">'+evolutionName(state)+'　/　Lv.'+p.level+'　/　累計 '+p.totalXp+'xp</div>'
   + '</div>'
   + renderEvolution()
+  + renderStageRoadmap()
   + '<button class="btn primary" data-tab="portfolio">年間の成長レポートを見る →</button>'
   + '<div class="card" style="margin-top:14px">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--indigo)">📊</span><h2>6つの力のバランス</h2></div>'
@@ -1513,51 +1582,35 @@ function renderGrowth(){
   + '</div>'
   + renderZukan();
 }
+let zukanCategory="all",zukanStatus="all",zukanQuery="";
+function zukanEntries(s,category="all",status="all",query=""){
+ const ids=clearedMissionIds(s),q=String(query||"").trim().toLocaleLowerCase();
+ return [...MISSIONS,...SEASONAL].filter(m=>(category==="all"||category==="seasonal"&&m.season||category!=="seasonal"&&m.cat===category)&&(status==="all"||status==="done"&&ids.has(m.id)||status==="todo"&&!ids.has(m.id))&&(!q||(m.t+" "+(m.why||"")+" "+CATS[m.cat].label+" "+(m.season||"")).toLocaleLowerCase().includes(q)));
+}
 function renderZukan(){
-  // 全ミッション＋季節ミッションをクリア済みかどうかで表示
-  const allHistory = Object.values(state.history);
-  const clearedIds = new Set();
-  allHistory.forEach(h=>{ (h.missions||[]).forEach(m=>{ if(m.done) clearedIds.add(m.id); }); });
-  const total = MISSIONS.length + SEASONAL.length;
-  const cleared = [...clearedIds].length;
-  const pct = total>0? Math.round(cleared/total*100):0;
-  let cats = ORDER.map(c=>{
-    const ms = MByCat[c];
-    const cs = ms.filter(m=>clearedIds.has(m.id)).length;
-    const cp = ms.length>0? Math.round(cs/ms.length*100):0;
-    const items = ms.map(m=>{
-      const done=clearedIds.has(m.id);
-      const stars="★".repeat(m.lv)+"☆".repeat(3-m.lv);
-      return '<div class="zuki'+(done?' cleared':'')+'"><span class="zi">'+(done?'✅':'🔲')+'</span><span class="zt">'+esc(m.t)+'</span><span class="zs" style="color:'+CATS[c].color+'">'+stars+'</span></div>';
-    }).join('');
-    const cc=CATS[c];
-    return '<div class="zukan-cat">'
-      + '<div class="zukan-cat-head"><div class="ci" style="background:'+cc.color+';width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;color:#fff;flex:none">'+cc.icon+'</div>'
-      + '<span class="lbl">'+cc.label+'</span><span class="pct mono">'+cs+'/'+ms.length+'</span></div>'
-      + '<div class="zukan-items">'+items+'</div>'
-      + '</div>';
-  }).join('');
-  // 季節ミッション
-  const sItems = SEASONAL.map(m=>{
-    const done=clearedIds.has(m.id); const cc=CATS[m.cat]; const stars="★".repeat(m.lv)+"☆".repeat(3-m.lv);
-    return '<div class="zuki'+(done?' cleared':'')+'"><span class="zi">'+(done?'✅':'🔲')+'</span>'
-      + '<span class="zt"><span style="font-size:10px;color:#9a6010;background:#FFF0CC;border-radius:8px;padding:1px 6px;margin-right:5px">'+esc(m.season)+'</span>'+esc(m.t)+'</span>'
-      + '<span class="zs" style="color:'+cc.color+'">'+stars+'</span></div>';
-  }).join('');
-  const sc=SEASONAL.filter(m=>clearedIds.has(m.id)).length;
-  return '<div class="card">'
-    + '<div class="eyebrow"><span class="pdca-chip" style="background:var(--sprout)">📖</span><h2>ミッション図鑑</h2><span class="sub">'+cleared+' / '+total+'</span></div>'
-    + '<div class="zukan-summary">'
-    +   '<div><div class="zukan-pct">'+pct+'%</div><div class="zukan-sub">達成率</div></div>'
-    +   '<div class="zukan-progress"><div class="zukan-pbar"><i style="width:'+pct+'%"></i></div><div class="zukan-txt">'+cleared+' / '+total+' ミッション経験ずみ</div></div>'
-    + '</div>'
-    + cats
-    + '<div class="zukan-cat">'
-    + '<div class="zukan-cat-head"><div class="ci" style="background:#E09A30;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;color:#fff;flex:none">🍂</div>'
-    + '<span class="lbl">季節・行事</span><span class="pct mono">'+sc+'/'+SEASONAL.length+'</span></div>'
-    + '<div class="zukan-items">'+sItems+'</div>'
-    + '</div>'
-    + '</div>';
+ const ids=clearedMissionIds(state),total=MISSIONS.length+SEASONAL.length,cleared=ids.size,pct=total?Math.round(cleared/total*100):0;
+ const matches=zukanEntries(state,zukanCategory,zukanStatus,zukanQuery),groups=[...ORDER,"seasonal"];
+ const options=(key,opts,current)=>'<div class="practice-filters">'+opts.map(([id,label])=>'<button type="button" data-zukan-'+key+'="'+id+'" aria-pressed="'+(id===current)+'" class="'+(id===current?'on':'')+'">'+label+'</button>').join("")+'</div>';
+ const cards=groups.map(c=>{
+  const all=c==="seasonal"?SEASONAL:MISSIONS.filter(m=>m.cat===c),list=matches.filter(m=>c==="seasonal"?!!m.season:!m.season&&m.cat===c);
+  if(!list.length)return "";
+  const n=all.filter(m=>ids.has(m.id)).length,label=c==="seasonal"?"季節・行事":CATS[c].label;
+  return '<details class="zukan-cat zukan-fold"'+(zukanCategory!=="all"||zukanStatus!=="all"||zukanQuery?' open':'')+'><summary>'+label+' <span>'+n+' / '+all.length+' 経験</span></summary><div class="zukan-items">'+list.map(m=>{
+   const done=ids.has(m.id);
+   return '<div class="zuki'+(done?' cleared':'')+'"><span class="zi" aria-hidden="true">'+(done?'✓':'□')+'</span><span class="zt">'+esc(m.t)+'<small class="zukan-meta">'+(done?'達成済み':'未達成')+' · 難易度 '+m.lv+' / 3'+(m.role?' · '+esc(ROLES[m.role].label):'')+(m.season?' · '+esc(m.season):'')+'</small></span></div>';
+  }).join("")+'</div></details>';
+ }).join("");
+ return '<section class="card zukan-search"><h2>ミッション図鑑</h2><div class="zukan-summary"><div><div class="zukan-pct">'+pct+'%</div><div class="zukan-sub">経験率</div></div><div class="zukan-progress"><div class="zukan-pbar"><i style="width:'+pct+'%"></i></div><div class="zukan-txt">'+cleared+' / '+total+' 種類を経験</div></div></div><div class="field"><label for="zukan-query">実践の言葉から探す</label><input id="zukan-query" value="'+esc(zukanQuery)+'" maxlength="80" placeholder="例：発問、学級、連携"></div><div class="controls"><button type="button" class="btn ghost" data-zukan-search>検索する</button><button type="button" class="btn ghost" data-zukan-reset>絞り込みを解除</button></div>'+options("category",[["all","全分野"],...ORDER.map(c=>[c,CATS[c].label]),["seasonal","季節・行事"]],zukanCategory)+options("status",[["all","すべて"],["done","達成済み"],["todo","未達成"]],zukanStatus)+'<p class="note">'+matches.length+' 件表示</p>'+(cards||'<p class="empty">条件に合うミッションはありません。</p>')+'</section>';
+}
+function bindZukan(){
+ const query=document.getElementById("zukan-query");
+ if(!query)return;
+ const apply=()=>{zukanQuery=query.value.trim();render();};
+ app.querySelector('[data-zukan-search]').onclick=apply;
+ query.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();apply();}};
+ app.querySelector('[data-zukan-reset]').onclick=()=>{zukanCategory="all";zukanStatus="all";zukanQuery="";render();};
+ app.querySelectorAll('[data-zukan-category]').forEach(b=>b.onclick=()=>{zukanQuery=query.value.trim();zukanCategory=b.dataset.zukanCategory;render();});
+ app.querySelectorAll('[data-zukan-status]').forEach(b=>b.onclick=()=>{zukanQuery=query.value.trim();zukanStatus=b.dataset.zukanStatus;render();});
 }
 
 function radarSVG(norm){ // norm: array of 0..1 for 6 axes
@@ -1644,6 +1697,9 @@ function bind(){
   app.querySelectorAll("input:not([type=checkbox]),textarea").forEach(el=>el.addEventListener("input",persistInputs));
   bindPractice();
   bindPortfolio();
+  app.querySelectorAll('[data-collection-goal]').forEach(btn=>btn.onclick=()=>{const key=btn.dataset.collectionGoal;if(key!==''&&!ORDER.includes(key))return;persistInputs();state.collectionGoal=key;save();render();const panel=app.querySelector('.quest-panel');if(panel)panel.scrollIntoView({block:'nearest',behavior:'instant'});});
+  app.querySelectorAll('[data-quest-id]').forEach(btn=>btn.onclick=()=>openCollectionPicker(btn.dataset.questId));
+  bindZukan();
   app.querySelectorAll("[data-pace]").forEach(b=>b.onclick=()=>setTodayPace(b.dataset.pace));
   app.querySelectorAll("[data-focus-mission]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.focusMission),m=state.today.missions[i];if(!m)return;persistInputs();state.today.focusId=m.id;save();render();});
   app.querySelectorAll("[data-evolution]").forEach(b=>b.onclick=()=>{const key=b.dataset.evolution;if(key!=="base"&&(!Object.hasOwn(EVOLUTIONS,key)||evolutionProgress(state)[key]<EVOLUTION_GOAL))return;state.evolution=key;save();render();toast("先生っちのすがたを変更しました");});
