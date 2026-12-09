@@ -425,6 +425,9 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
 .home-pet .pet-display.has-character-art .character-portrait{width:72px;height:72px}
 @media(min-width:768px){.evo-portrait .pet-display.has-character-art .character-portrait{width:96px;height:96px}}
 .teacher-guide-link{max-width:960px;margin:10px auto 20px;padding:0 12px;text-align:center}.teacher-guide-link a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 14px;color:#285d4b;text-decoration:underline;text-underline-offset:3px;font-size:13px}.teacher-guide-link a:focus-visible{outline:3px solid var(--cta-focus);outline-offset:3px;border-radius:8px}@media print{.teacher-guide-link{display:none!important}}
+
+/* Full-history lookup and weekly planning. All filtering is on device. */
+.record-search .field input{width:100%}.record-search .controls{display:flex;gap:8px;flex-wrap:wrap}.record-search .controls .btn.primary{width:auto;flex:1 1 116px}.record-filter-panel{border:1px solid var(--line);border-radius:12px;padding:0 10px 10px;margin:12px 0}.record-filter-panel:not([open]){padding-bottom:0}.record-filter-panel summary{min-height:48px;display:flex;align-items:center;font-size:14px;font-weight:700;cursor:pointer}.record-filter-panel label{font-size:12px;font-weight:700;display:block;margin-top:10px}.record-filters{display:flex;flex-wrap:wrap;gap:8px}.record-filters button{min-height:48px;min-width:48px;overflow-wrap:anywhere;max-width:100%}.record-result{font-size:12px;color:var(--ink-soft);margin:12px 0}.record-entry{margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.record-entry .log-head{display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between}.record-entry h3{font-size:14px;margin:0}.record-note{min-width:0;white-space:pre-wrap}.record-note b{display:block;font-size:11px;margin-bottom:4px;color:var(--ink-soft)}.record-note>span{display:block}.record-intention{font-size:12px;line-height:1.65;margin:6px 0}.record-missions summary{min-height:48px;padding:14px 0;font-size:12px;font-weight:700;cursor:pointer}.record-missions p{font-size:12px;line-height:1.6;margin:6px 0}.record-cat{font-size:11px;font-weight:700;color:var(--cta-primary)}.record-more{width:100%;margin-top:10px}.weekly-focus{border-color:#9fbcae;background:#f2f7f3}.weekly-focus h2{font-size:16px;margin:0 0 5px}.weekly-focus p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6;margin:6px 0}.weekly-focus small{display:block;color:var(--ink-soft);font-size:11px}.weekly-focus .btn{margin-top:10px;width:100%}
 </style>
 </head>
 <body>
@@ -1248,6 +1251,7 @@ function renderActive(){
   return ret
   + '<div class="card day-overview"><div class="day-label">'+esc(fmtJP(td.date))+' の小さな一歩</div><div class="day-count"><b>'+done+'</b> / '+tot+' 達成</div><div class="day-track"><i style="width:'+Math.round(done/tot*100)+'%"></i></div><p>全部できなくても大丈夫。できることから始めよう。</p></div>'
   + renderPaceControls(td)
+  + renderWeeklyFocus()
   + '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--indigo)">P</span><h2>今日のミッション</h2><span class="sub">Plan / 計画</span></div>'
   +   '<p class="profile-summary">'+esc(profileLabel(state.profile))+' <button class="text-link" data-act="settings">育成設定を変更</button></p>'
@@ -1332,6 +1336,65 @@ function renderDone(){
 }
 
 /* ---------- RECORDS ---------- */
+let recordQuery="",recordYear="all",recordMonth="all",recordCategory="all",recordLimit=20;
+function recordSearchKey(value){return String(value??"").normalize("NFKC").toLocaleLowerCase().trim();}
+function recordYears(s){return [...new Set(Object.keys(s.history||{}).filter(validDate).map(practiceYear))].sort((a,b)=>b-a);}
+function recordEntries(s,filters={}){
+ const {query="",year="all",month="all",category="all"}=filters;
+ const words=recordSearchKey(query).split(/\s+/).filter(Boolean);
+ return Object.entries(s.history||{}).filter(([date,h])=>{
+  if(!validDate(date)||(year!=="all"&&practiceYear(date)!==Number(year))||(month!=="all"&&Number(date.slice(5,7))!==Number(month)))return false;
+  const done=(h.missions||[]).filter(m=>m.done).map(m=>getMission(m.id)).filter(Boolean);
+  if(category!=="all"&&!done.some(m=>m.cat===category))return false;
+  const hay=recordSearchKey([date,h.intention,h.kpt?.k,h.kpt?.p,h.kpt?.t,...done.flatMap(m=>[m.t,CATS[m.cat]?.label])].filter(Boolean).join(" "));
+  return words.every(word=>hay.includes(word));
+ }).sort(([a],[b])=>b.localeCompare(a));
+}
+function renderRecordSearch(){
+ const entries=recordEntries(state,{query:recordQuery,year:recordYear,month:recordMonth,category:recordCategory}),all=Object.keys(state.history||{}).length;
+ const filter=(name,opts,current)=>'<div class="practice-filters record-filters">'+opts.map(([key,label])=>'<button type="button" data-record-'+name+'="'+key+'" aria-pressed="'+(String(current)===String(key))+'" class="'+(String(current)===String(key)?'on':'')+'">'+label+'</button>').join("")+'</div>';
+ const years=recordYears(state),months=[4,5,6,7,8,9,10,11,12,1,2,3];
+ const items=entries.slice(0,recordLimit).map(([date,h])=>{
+  const k=h.kpt||{},done=(h.missions||[]).filter(m=>m.done).map(m=>getMission(m.id)).filter(Boolean);
+  const notes=[["K","よかったこと",k.k],["P","難しかったこと",k.p],["T","次の一手",k.t]].filter(x=>x[2]);
+  return '<article class="log-item record-entry" data-record-date="'+date+'"><div class="log-head"><h3 class="log-date">'+esc(date.replaceAll("-","/"))+'</h3><span class="log-meta">'+(h.doneCount||0)+' / '+(h.total||0)+' 達成 · +'+(h.xp||0)+' XP</span></div>'
+  +(h.intention?'<p class="record-intention"><b>目標：</b>'+esc(h.intention)+'</p>':'')
+  +(done.length?'<details class="record-missions"><summary>達成した実践 '+done.length+' 件</summary>'+done.map(m=>'<p><span class="record-cat">'+esc(CATS[m.cat].label)+'</span> '+esc(m.t)+'</p>').join("")+'</details>':'')
+  +(notes.length?'<div class="log-kpt">'+notes.map(([key,label,value])=>'<div class="log-k"><span class="tag" aria-label="'+label+'">'+key+'</span><span class="record-note"><b>'+label+'</b><span>'+esc(value)+'</span></span></div>').join("")+'</div>':'')
+  +(h.rating?'<p class="record-intention">自己振り返り '+h.rating+' / 5</p>':'')+'</article>';
+ }).join("");
+ return '<section class="card record-search" id="record-search-section"><div class="eyebrow"><span class="pdca-chip" style="background:var(--ember)">📝</span><h2>ふりかえりログを探す</h2></div><p class="note">確定した全期間の実践記録を端末内で検索できます。途中の記録は別の欄に残っています。</p><div class="field"><label for="record-search">実践・目標・振り返りの言葉</label><input id="record-search" maxlength="100" value="'+esc(recordQuery)+'" placeholder="例：発問、声かけ、2026-12"></div><div class="controls"><button class="btn primary" data-record-search>検索する</button><button class="btn ghost" data-record-reset>絞り込みを解除</button></div>'
+ +'<details class="record-filter-panel"'+(recordYear!=="all"||recordMonth!=="all"||recordCategory!=="all"?' open':'')+'><summary>年度・月・分野で絞り込む</summary><label>年度（4月〜翌3月）</label>'+filter("year",[["all","全年度"],...years.map(y=>[y,y+"年度"])],recordYear)+'<label>月</label>'+filter("month",[["all","全月"],...months.map(m=>[m,m+"月"])],recordMonth)+'<label>達成した実践の分野</label>'+filter("category",[["all","全分野"],...ORDER.map(c=>[c,CATS[c].label])],recordCategory)+'</details>'
+ +'<p class="record-result" role="status">'+entries.length+' 件中 '+Math.min(entries.length,recordLimit)+' 件表示（全 '+all+' 件）</p><div class="record-results">'+(items||'<p class="empty">'+(all?'条件に合う記録がありません。絞り込みを変更してください。':'まだ確定した記録がありません。今日の実践から始めましょう。')+'</p>')+'</div>'
+ +(entries.length>recordLimit?'<button class="btn ghost record-more" data-record-more>さらに20件を見る</button>':'')+'</section>';
+}
+function bindRecordSearch(){
+ const q=document.getElementById("record-search");
+ if(!q)return;
+ const refresh=selector=>{recordQuery=q.value.trim();recordLimit=20;render();const target=selector?app.querySelector(selector):document.getElementById("record-search");target?.focus({preventScroll:true});};
+ const go=()=>refresh("[data-record-search]");
+ app.querySelector("[data-record-search]").onclick=go;
+ q.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go();}};
+ app.querySelector("[data-record-reset]").onclick=()=>{recordYear="all";recordMonth="all";recordCategory="all";q.value="";refresh("[data-record-reset]");};
+ for(const key of ["year","month","category"]){
+  app.querySelectorAll("[data-record-"+key+"]").forEach(btn=>btn.onclick=()=>{
+   const v=btn.getAttribute("data-record-"+key);
+   if(key==="year")recordYear=v;else if(key==="month")recordMonth=v;else recordCategory=v;
+   refresh("[data-record-"+key+'="'+v+'"]');
+   const d=app.querySelector(".record-filter-panel");if(d)d.open=true;
+  });
+ }
+ const more=app.querySelector("[data-record-more]");if(more)more.onclick=()=>{recordLimit+=20;render();const button=app.querySelector("[data-record-more]");if(button)button.focus({preventScroll:true});};
+}
+function weeklyFocus(s,date=todayStr()){
+ const prev=isoWeek(shift(date,-7));
+ return typeof s.weekNotes?.[prev]==="string"?s.weekNotes[prev].trim():"";
+}
+function renderWeeklyFocus(){
+ const note=weeklyFocus(state,state.today.date);
+ return note?'<section class="card weekly-focus"><h2>今週の重点</h2><p>'+esc(note)+'</p><small>前の週次レビューで自分が決めた「次の一手」</small><button type="button" class="btn ghost" data-tab="records">週次レビューを確認する</button></section>':'';
+}
+
 function renderRecords(){
   const p=state.player;
   // heatmap last 12 weeks
@@ -1353,30 +1416,6 @@ function renderRecords(){
     cols+='<div class="cal-col">'+cells+'</div>';
   }
   const es=effStreak();
-  // reflection log (latest first)
-  const days=Object.keys(state.history).sort().reverse();
-  let log='';
-  if(days.length===0){ log='<div class="empty">まだ記録がありません。<br>今日のミッションをクリアして、最初の1日を刻もう。</div>'; }
-  else {
-    log = days.slice(0,40).map(key=>{ const h=state.history[key]; const k=h.kpt||{k:"",p:"",t:""};
-      const hasK = k.k||k.p||k.t;
-      let kpt='';
-      if(hasK){
-        kpt='<div class="log-kpt">'
-          + (k.k? '<div class="log-k"><span class="tag" style="background:var(--sprout)">K</span><span>'+esc(k.k)+'</span></div>':'')
-          + (k.p? '<div class="log-k"><span class="tag" style="background:var(--ember)">P</span><span>'+esc(k.p)+'</span></div>':'')
-          + (k.t? '<div class="log-k"><span class="tag" style="background:var(--indigo-2)">T</span><span>'+esc(k.t)+'</span></div>':'')
-          + '</div>';
-      }
-      const stars = h.rating? '⭐'.repeat(h.rating):'';
-      return '<div class="log-item"><div class="log-head"><span class="log-date">'+fmtJP(key)+'</span>'
-        + '<span class="log-meta"><span>'+(h.doneCount||0)+'/'+(h.total||0)+' クリア</span><span class="mono">+'+(h.xp||0)+'xp</span></span></div>'
-        + (h.intention? '<div style="font-size:12px;color:var(--ink-soft);margin-top:6px">🎯 '+esc(h.intention)+'</div>':'')
-        + kpt
-        + (stars? '<div style="font-size:12px;margin-top:6px">'+stars+'</div>':'')
-        + '</div>';
-    }).join('');
-  }
   return '<section class="card portfolio-entry"><h2>年間ポートフォリオ</h2><p>4月から3月の実践・6分野の経験・月別の記録を一つのレポートに整理できます。</p><button class="btn primary" data-tab="portfolio">年間の成長レポートを見る →</button></section><div class="streakrow">'
   +   '<div class="stat-box"><div class="n">'+es+'</div><div class="l">実践の連続（日）</div></div>'
   +   '<div class="stat-box"><div class="n">'+p.bestStreak+'</div><div class="l">最高連続（休息日を除く）</div></div>'
@@ -1389,10 +1428,7 @@ function renderRecords(){
   + '</div>'
   + renderWeeklyReview()
   + renderDrafts()
-  + '<div class="card">'
-  +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--ember)">📝</span><h2>ふりかえりログ</h2><span class="sub">新しい順</span></div>'
-  +   log
-  + '</div>'
+  + renderRecordSearch()
   + renderYarakaLog();
 }
 
@@ -1495,7 +1531,7 @@ function weekStart(wk){ // "2026-W23" → "2026-06-01" (Monday)
 function renderWeeklyReview(){
   // gather data for last 12 weeks in weekly buckets
   const allDays=Object.keys(state.history).sort();
-  if(!allDays.length) return '';
+  const currentWeek=isoWeek(todayStr());
   const weekMap={}; // wk -> {days:[], xp:0, cats:{}}
   allDays.forEach(d=>{
     const h=state.history[d]; const wk=isoWeek(d);
@@ -1503,6 +1539,10 @@ function renderWeeklyReview(){
     weekMap[wk].days.push(d); weekMap[wk].xp+=h.xp||0;
     (h.missions||[]).forEach(m=>{ if(m.done){ const cat=(getMission(m.id)||{}).cat; if(cat) weekMap[wk].cats[cat]=(weekMap[wk].cats[cat]||0)+1; }});
   });
+  for(const wk of [currentWeek,...Object.keys(state.weekNotes||{})]){
+    if(!/^\d{4}-W(?:[1-9]|[1-4]\d|5[0-3])$/.test(wk)||weekStart(wk)>todayStr())continue;
+    if(!Object.hasOwn(weekMap,wk))weekMap[wk]={days:[],xp:0,cats:{}};
+  }
   const weeks=Object.keys(weekMap).sort((a,b)=>weekStart(b).localeCompare(weekStart(a))).slice(0,12);
   if(!weeks.length) return '';
   const maxXp=Math.max(1,...weeks.map(w=>weekMap[w].xp));
@@ -1512,7 +1552,7 @@ function renderWeeklyReview(){
     const label=fmtJP(ws)+'〜'+fmtJP(we);
     const cats=Object.keys(wb.cats).map(c=>'<span class="wcat" style="background:'+CATS[c].color+'">'+CATS[c].icon+'</span>').join('');
     const note=(state.weekNotes[wk]||"").trim();
-    const isOpen=wk===isoWeek(todayStr());
+    const isOpen=wk===currentWeek;
     return '<div class="week-row">'
       + '<div class="week-head">'
       + '<span class="week-num">'+label+'</span>'
@@ -1522,8 +1562,8 @@ function renderWeeklyReview(){
       + '<div class="week-cats">'+cats+'</div>'
       + (isOpen?
           '<div class="week-note-area" style="margin-top:8px">'
-          + '<div class="week-note-label">来週の重点（Act）</div>'
-          + '<textarea id="wn_'+wk+'" rows="2" placeholder="来週、1つだけ変えるとしたら？">'+esc(note)+'</textarea>'
+          + '<label class="week-note-label" for="wn_'+wk+'">来週の重点（Act）</label>'
+          + '<textarea id="wn_'+wk+'" rows="2" maxlength="10000" placeholder="来週、1つだけ変えるとしたら？">'+esc(note)+'</textarea>'
           + '<button class="week-save-btn" data-wk="'+wk+'">保存</button>'
           + '</div>'
         : (note? '<div style="font-size:12px;color:var(--ink-soft);margin-top:6px;border-left:3px solid var(--indigo-2);padding-left:8px">'+esc(note)+'</div>' : '')
@@ -1532,7 +1572,7 @@ function renderWeeklyReview(){
   }).join('');
   return '<div class="card">'
     + '<div class="eyebrow"><span class="pdca-chip" style="background:var(--indigo-2)">📆</span><h2>週次レビュー</h2><span class="sub">Actを記録</span></div>'
-    + '<p style="font-size:12px;color:var(--ink-soft);margin:0 0 10px">今週の欄に「来週の重点」を1つ書けます（Aのサイクル）。</p>'
+    + '<p style="font-size:12px;color:var(--ink-soft);margin:0 0 10px">記録がない週も「来週の重点」を書けます。次の週に、今日の実践画面へ表示します。</p>'
     + '<div class="week-grid">'+rows+'</div>'
     + '</div>';
 }
@@ -1711,6 +1751,7 @@ function bind(){
   app.querySelectorAll('[data-collection-goal]').forEach(btn=>btn.onclick=()=>{const key=btn.dataset.collectionGoal;if(key!==''&&!ORDER.includes(key))return;persistInputs();state.collectionGoal=key;save();render();const panel=app.querySelector('.quest-panel');if(panel)panel.scrollIntoView({block:'nearest',behavior:'instant'});});
   app.querySelectorAll('[data-quest-id]').forEach(btn=>btn.onclick=()=>openCollectionPicker(btn.dataset.questId));
   bindZukan();
+  bindRecordSearch();
   app.querySelectorAll("[data-pace]").forEach(b=>b.onclick=()=>setTodayPace(b.dataset.pace));
   app.querySelectorAll("[data-focus-mission]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.focusMission),m=state.today.missions[i];if(!m)return;persistInputs();state.today.focusId=m.id;save();render();});
   app.querySelectorAll("[data-evolution]").forEach(b=>b.onclick=()=>{const key=b.dataset.evolution;if(key!=="base"&&(!Object.hasOwn(EVOLUTIONS,key)||evolutionProgress(state)[key]<EVOLUTION_GOAL))return;state.evolution=key;save();render();toast("先生っちのすがたを変更しました");});

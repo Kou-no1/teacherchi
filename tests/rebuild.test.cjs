@@ -77,3 +77,16 @@ test("collection slot replacement preserves checked missions, notes, rest and co
 test("mission encyclopedia search and completion filters retain all mission counts",()=>{
  assert.equal(run("(()=>{const s=defaultState();s.history['2026-12-01']={missions:[{id:'j1',done:true}]};const all=zukanEntries(s);return all.length===MISSIONS.length+SEASONAL.length&&zukanEntries(s,'all','done').length===1&&zukanEntries(s,'all','todo').length===all.length-1&&zukanEntries(s,'seasonal').every(m=>m.season)&&zukanEntries(s,'all','all','___no_match___').length===0})()"),true);
 });
+
+test("all-history record search is sorted and does not truncate or change data",()=>{
+ assert.equal(run("(()=>{const s=defaultState();for(let i=0;i<45;i++){const d=shift('2025-04-01',i);s.history[d]={missions:[{id:'j1',done:true}],intention:i===0?'発問を工夫  ＡＢＣ':'別の記録',kpt:{k:'記録'}};}const before=JSON.stringify(s);const all=recordEntries(s),hit=recordEntries(s,{query:'発問 abc'});return all.length===45&&all[0][0]==='2025-05-15'&&hit.length===1&&hit[0][0]==='2025-04-01'&&before===JSON.stringify(s)})()"),true);
+});
+test("record filters use April fiscal years and completed mission categories",()=>{
+ assert.equal(run("(()=>{const s=defaultState();s.history['2025-03-31']={missions:[{id:'j1',done:true}]};s.history['2025-04-01']={missions:[{id:'j1',done:false}]};s.history['2026-03-31']={missions:[{id:'j1',done:true}]};s.history['2026-04-01']={missions:[{id:'j1',done:true}]};return recordYears(s).join(',')==='2026,2025,2024'&&recordEntries(s,{year:'2025'}).length===2&&recordEntries(s,{year:'2025',month:'3',category:'jugyo'}).length===1&&recordEntries(s,{year:'2025',month:'4',category:'jugyo'}).length===0})()"),true);
+});
+test("weekly focus appears from the previous week, not a current or older plan",()=>{
+ assert.equal(run("(()=>{const s=defaultState();const d='2026-12-09';s.weekNotes[isoWeek(shift(d,-14))]='old';s.weekNotes[isoWeek(shift(d,-7))]=' next ';s.weekNotes[isoWeek(d)]='future';return weeklyFocus(s,d)==='next'&&weeklyFocus(defaultState(),d)===''})()"),true);
+});
+test("weekly planning is accessible before any daily record is completed",()=>{
+ assert.equal(run("(()=>{state=defaultState();return renderWeeklyReview().includes('来週の重点')&&renderWeeklyReview().includes('wn_'+isoWeek(todayStr()))})()"),true);
+});
