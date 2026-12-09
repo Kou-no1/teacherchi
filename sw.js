@@ -1,10 +1,10 @@
 "use strict";
 // Versioned, scope-isolated public assets only. No personal data or third-party responses.
-const VERSION="2.7.0";
+const VERSION="2.7.1";
 const PREFIX="teacherchi-shell:"+self.registration.scope+":";
 const CACHE=PREFIX+VERSION;
 const SCOPE=new URL(self.registration.scope);
-const ASSETS=["./index.html","./manifest.webmanifest","./pwa.js","./character-art.js","./assets/characters/manifest.json","./icons/icon-192.png","./icons/icon-512.png"];
+const ASSETS=["./index.html","./guide.html","./manifest.webmanifest","./pwa.js","./character-art.js","./assets/characters/manifest.json","./icons/icon-192.png","./icons/icon-512.png"];
 const ART_IDS=["jugyo","seito","gakkyu","ningen","team","anzen"];
 const ART_URLS=new Set(ART_IDS.map(id=>new URL("./assets/characters/"+id+".webp",SCOPE).href));
 const URLs=new Set(ASSETS.map(p=>new URL(p,SCOPE).href));

@@ -5,7 +5,7 @@ fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,"http://localhost");
  const pathname=url.pathname.startsWith("/teacherchi/")?url.pathname.slice("/teacherchi".length):url.pathname;
- const routes={"/": ["index.html","text/html; charset=utf-8"],"/index.html":["index.html","text/html; charset=utf-8"],"/pwa.js":["pwa.js","text/javascript"],"/character-art.js":["character-art.js","text/javascript"],"/assets/characters/manifest.json":["assets/characters/manifest.json","application/json"],"/sw.js":["sw.js","text/javascript"],"/manifest.webmanifest":["manifest.webmanifest","application/manifest+json"],"/icons/icon-192.png":["icons/icon-192.png","image/png"],"/icons/icon-512.png":["icons/icon-512.png","image/png"]};
+ const routes={"/": ["index.html","text/html; charset=utf-8"],"/index.html":["index.html","text/html; charset=utf-8"],"/guide.html":["guide.html","text/html; charset=utf-8"],"/pwa.js":["pwa.js","text/javascript"],"/character-art.js":["character-art.js","text/javascript"],"/assets/characters/manifest.json":["assets/characters/manifest.json","application/json"],"/sw.js":["sw.js","text/javascript"],"/manifest.webmanifest":["manifest.webmanifest","application/manifest+json"],"/icons/icon-192.png":["icons/icon-192.png","image/png"],"/icons/icon-512.png":["icons/icon-512.png","image/png"]};
  if(pathname==="/before"){res.setHeader("Content-Type","text/html; charset=utf-8");res.end(fs.readFileSync(path.join(out,"before.html")));return;}
  if(/^\/assets\/characters\/(jugyo|seito|gakkyu|ningen|team|anzen)\.webp$/.test(pathname)){const file=path.join(root,pathname.slice(1));if(!fs.existsSync(file)){res.statusCode=404;res.end();return;}res.setHeader("Content-Type","image/webp");res.end(fs.readFileSync(file));return;}
  const match=routes[pathname];if(!match){res.statusCode=404;res.end();return;}
@@ -27,6 +27,13 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator(".setup-options").getAttribute("open"),null);
    await page.screenshot({path:path.join(out,"after-setup-"+width+".png"),fullPage:true});
    await page.locator('[data-act="start"]').click();
+   await page.locator(".action-primary").waitFor();
+   await page.locator('.teacher-guide-link a').click();
+   await page.locator('h1').filter({hasText:'小さな実践を、確かな成長へ'}).waitFor();
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"guide overflow "+width);
+   assert.equal(await page.locator('[data-guide-primary]').count(),1);
+   await page.screenshot({path:path.join(out,"after-guide-"+width+".png"),fullPage:true});
+   await page.locator('[data-guide-primary]').click();
    await page.locator(".action-primary").waitFor();
    const box=await page.locator(".action-primary").boundingBox();
    assert.ok(box.height>=48&&box.width>=48&&box.y<350,"primary position "+width);
@@ -137,11 +144,15 @@ const server=http.createServer((req,res)=>{
   assert.equal(await offlinePage.locator('#k_k').inputValue(),"Offline reflection");
   const keys=await offlinePage.evaluate(async()=>{const names=await caches.keys();const name=names.find(n=>n.startsWith("teacherchi-shell:"));const cache=await caches.open(name);return (await cache.keys()).map(r=>new URL(r.url).pathname).sort();});
   const manifest=JSON.parse(fs.readFileSync(path.join(root,"assets/characters/manifest.json"),"utf8"));
-  const expected=["/icons/icon-192.png","/icons/icon-512.png","/index.html","/manifest.webmanifest","/pwa.js","/character-art.js","/assets/characters/manifest.json"];
+  const expected=["/icons/icon-192.png","/icons/icon-512.png","/index.html","/guide.html","/manifest.webmanifest","/pwa.js","/character-art.js","/assets/characters/manifest.json"];
   if(manifest.enabled)for(const f of manifest.forms)expected.push("/assets/characters/"+f.file);
   assert.deepEqual(keys,expected.map(p=>"/teacherchi"+p).sort());
   assert.equal(await offlinePage.evaluate(async()=>{try{await fetch("/unrelated-app/");return false;}catch{return true;}}),true,"unrelated paths must not be cached");
   await offlinePage.screenshot({path:path.join(out,"after-offline-390.png"),fullPage:true});
+  await offlinePage.locator('.teacher-guide-link a').click();
+  await offlinePage.locator('h1').filter({hasText:'小さな実践を、確かな成長へ'}).waitFor();
+  await offlinePage.locator('[data-guide-primary]').click();
+  assert.equal(await offlinePage.locator('#k_k').inputValue(),"Offline reflection");
   await offlineContext.close();
   console.log("PWA offline reload, data persistence and scoped cache passed");
   // Test enabled art and load failure using a small local fixture, not the production artwork.
