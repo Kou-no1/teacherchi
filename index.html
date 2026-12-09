@@ -451,6 +451,10 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
 /* Teacher training templates: preview before exporting/importing, no records in the file. */
 .training-template-panel{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.training-template-panel h2{font-size:17px;margin:0 0 6px}.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.template-choice{min-height:112px;min-width:0;background:white;border:1px solid var(--cta-border);border-radius:12px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}.template-choice small{font-size:11px;color:var(--ink-soft)}.template-choice b{font-size:14px;line-height:1.4}.template-choice span{font-size:12px;line-height:1.5}.template-choice-link{margin-top:auto;color:var(--cta-primary);font-weight:700}.template-choice:disabled{opacity:.5;cursor:not-allowed}.template-import-button{width:100%;margin:8px 0;min-height:48px}.template-preview-title{font-size:18px;font-weight:800;overflow-wrap:anywhere}.template-dialog .custom-goal,.template-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}.template-dialog .template-preview-list{margin:10px 0}.template-dialog .template-preview-list summary{height:auto;min-height:48px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}.template-confirm{display:flex;gap:8px;min-height:48px;align-items:center;margin:10px 0}.template-confirm input{flex:none;width:20px;height:20px}.template-dialog #template-apply{width:100%}.template-dialog #template-apply:disabled{opacity:.5;cursor:not-allowed}.template-edit{margin-top:14px}
 @media(max-width:520px){.template-grid{grid-template-columns:1fr}}
+
+/* A separate library keeps personal course editing manageable as the catalog grows. */
+.library-intro h1{font-size:22px;line-height:1.4;margin:12px 0 6px}.library-intro p{font-size:13px;line-height:1.65;color:var(--ink-soft)}.library-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.library-stats>div{padding:12px;border-radius:12px;border:1px solid #b0c6b7;background:#eef5ef}.library-stats b{display:block;font-size:26px;color:var(--cta-primary)}.library-stats small{display:block;font-size:12px;color:var(--ink-soft)}.library-capacity{padding:10px;border:1px solid #b7a77d;border-radius:10px;background:#faf5e7}.library-results h2{font-size:18px}.library-results h3,.template-panel-heading{font-size:14px;margin:12px 0 6px}.library-results .controls{display:flex;gap:8px;flex-wrap:wrap}.library-results .controls .btn.primary{width:auto;flex:1 1 116px}.library-results input{width:100%}.library-role-panel{border:1px solid var(--line);border-radius:10px;padding:0 10px 10px;margin-top:10px}.library-role-panel:not([open]){padding-bottom:0}.library-role-panel summary{min-height:48px;display:flex;align-items:center;font-size:13px;font-weight:700;cursor:pointer}.library-filters{display:flex;flex-wrap:wrap;gap:8px}.library-filters button{min-height:48px;min-width:48px;max-width:100%;overflow-wrap:anywhere}.template-choice .library-roles{color:var(--ink-soft);font-size:11px;line-height:1.45}.library-results .template-grid{gap:8px}.library-results .template-choice{min-height:154px}.template-dialog #template-save-copy{min-height:48px;width:100%;margin-top:8px}
+@media(min-width:768px){.library-results .template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1397,6 +1401,534 @@ const TRAINING_TEMPLATE_PRESETS=[
  }
 ];
 
+
+/* v2.12 public, original training library. Catalog metadata never enters template files. */
+const TRAINING_LIBRARY_GROUPS={foundation:"基礎・自己研修",lesson:"授業づくり",support:"学級・支援・人権",organization:"校内連携・運営",safety:"ICT・安全"};
+const TRAINING_LIBRARY_META={"class-safety":{"group":"support","roles":["class","support","coordinator"]},"lesson-study":{"group":"lesson","roles":["class","specialist","coordinator"]},"school-research":{"group":"organization","roles":["coordinator","leader","class","specialist"]}};
+TRAINING_TEMPLATE_PRESETS.forEach(p=>Object.assign(p,TRAINING_LIBRARY_META[p.id]||{}));
+TRAINING_TEMPLATE_PRESETS.push(...[
+ {
+  "id": "early-career",
+  "group": "foundation",
+  "roles": [
+   "class",
+   "general",
+   "specialist"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "初任・若手の実践スタート",
+   "goal": "日々の授業と学級経営を無理なく始め、相談しながら改善する。",
+   "themes": [
+    {
+     "cat": "jugyo",
+     "title": "授業の流れを短く整理する",
+     "action": "本時の目標、活動、終末の確認を3行で書いてから授業する。",
+     "reflection": "活動と目標がつながったか。"
+    },
+    {
+     "cat": "gakkyu",
+     "title": "朝と帰りの流れを見える化",
+     "action": "一つの場面の手順を簡潔に示し、子ども自身が確認できるようにする。",
+     "reflection": "追加指示が必要だった点は何か。"
+    },
+    {
+     "cat": "seito",
+     "title": "小さなよさを見取る",
+     "action": "普段目立ちにくい参加や工夫にも着目し、具体的な言葉で認める。",
+     "reflection": "誰でも参加できる条件は何か。"
+    },
+    {
+     "cat": "team",
+     "title": "困ったときの相談経路",
+     "action": "校内の担当者を確認し、一人で抱えない相談の方法を整理する。",
+     "reflection": "迷う場面で誰に相談できるか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "日常の安全点検",
+     "action": "移動・活動・教材の扱いを点検し、危険は学校の手順で対応する。",
+     "reflection": "次も継続したい確認は何か。"
+    },
+    {
+     "cat": "ningen",
+     "title": "一週間の実践を整える",
+     "action": "できたこと一つと次に試すこと一つを記録する。",
+     "reflection": "無理なく続けるために減らせる負担は何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "inclusive-support",
+  "group": "support",
+  "roles": [
+   "support",
+   "class",
+   "specialist"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "特別支援・学びへの参加",
+   "goal": "本人の意見と個別の学び方を尊重し、参加しやすい手立てを試す。",
+   "themes": [
+    {
+     "cat": "seito",
+     "title": "本人の選択を確かめる",
+     "action": "本人が選べる方法で希望や困りごとを確かめる。診断や決めつけをしない。",
+     "reflection": "本人にとって選びやすい方法だったか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "指示を分かりやすくする",
+     "action": "活動の手順を短く示し、実物・文字・絵など必要な表し方を選ぶ。",
+     "reflection": "次の行動を自分で確認できたか。"
+    },
+    {
+     "cat": "gakkyu",
+     "title": "環境を整える",
+     "action": "座席や音、掲示、動線などから改善できる条件を一つ考える。",
+     "reflection": "どんな環境なら参加しやすいか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "表現方法を選べるようにする",
+     "action": "共通の学習目標に対し、口頭・記述・操作など必要な選択肢を用意する。",
+     "reflection": "学びを確かめられたか。"
+    },
+    {
+     "cat": "team",
+     "title": "支援をチームで見直す",
+     "action": "本人・保護者の意向と校内の手順を尊重し、関係者と必要な支援を検討する。個人情報は指定方法で扱う。",
+     "reflection": "役割と見直しの時期は共有できたか。"
+    },
+    {
+     "cat": "ningen",
+     "title": "手立ての効果を振り返る",
+     "action": "参加のしやすさや本人の反応を確かめ、続ける手立てを一つ選ぶ。",
+     "reflection": "次回の確認方法は何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "science-safety",
+  "group": "lesson",
+  "roles": [
+   "specialist",
+   "class",
+   "coordinator"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "理科専科・実験と授業改善",
+   "goal": "理科の授業で安全を優先し、予想・観察・根拠をつなぐ。",
+   "themes": [
+    {
+     "cat": "anzen",
+     "title": "実験の安全条件を確かめる",
+     "action": "予定する実験の危険、器具、保護具、換気、緊急時の手順を学校の基準と教材の説明で確認する。危険を解消できなければ実施しない。",
+     "reflection": "実施前に誰と何を確認するか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "予想と根拠をつなぐ",
+     "action": "結果を予想し、その理由を子どもが言葉や図で表す機会をつくる。",
+     "reflection": "考えの根拠が見えたか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "変える条件を整理する",
+     "action": "比較したい条件と同じにする条件を確かめ、観察や測定の方法を整理する。",
+     "reflection": "比較可能な記録になったか。"
+    },
+    {
+     "cat": "seito",
+     "title": "全員が実験に参加できる役割",
+     "action": "観察・記録・安全確認など、活動に応じた役割と交代の方法を考える。",
+     "reflection": "参加機会の偏りはなかったか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "結果と考察を分ける",
+     "action": "観察事実とそこから考えたことを分け、根拠を示して説明する活動をつくる。",
+     "reflection": "結果から言えることと推測を分けられたか。"
+    },
+    {
+     "cat": "team",
+     "title": "実験後の改善と点検",
+     "action": "器具・薬品の片付けと保管を学校の手順で確認し、次の授業への改善点を整理する。",
+     "reflection": "安全と学びを両立する工夫は何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "digital-citizenship",
+  "group": "safety",
+  "roles": [
+   "class",
+   "specialist",
+   "coordinator",
+   "leader"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "ICT活用・情報の扱い",
+   "goal": "ICTを学習の目的に合わせて活用し、安全な情報の扱いを見直す。",
+   "themes": [
+    {
+     "cat": "jugyo",
+     "title": "ICTの目的を確認する",
+     "action": "紙や対話との違いを考え、端末を使うと学びやすくなる場面を一つ選ぶ。",
+     "reflection": "操作ではなく学びの成果を確認できたか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "使い方の見通しを示す",
+     "action": "必要な操作を短く実演し、端末を使わない代替手段も用意する。",
+     "reflection": "操作が学習の妨げにならなかったか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "公開範囲と個人情報の確認",
+     "action": "提出物や共有設定を学校のルールに沿って確認し、不要な個人情報を収集しない。",
+     "reflection": "必要最小限の情報になっているか。"
+    },
+    {
+     "cat": "seito",
+     "title": "ネットの困りごとを相談する",
+     "action": "困ったときの相談相手と、相手を傷つけない伝え方を確認する。",
+     "reflection": "子どもが相談先を説明できるか。"
+    },
+    {
+     "cat": "ningen",
+     "title": "AIの回答を確かめる",
+     "action": "AIの出力を鵜呑みにせず、一次資料と照合する例を考える。個人情報を入力しない。",
+     "reflection": "誤りと不確かさを区別できるか。"
+    },
+    {
+     "cat": "team",
+     "title": "校内で活用例を共有する",
+     "action": "個人情報を含まない教材の工夫と注意点を整理して共有する。",
+     "reflection": "他の先生が安全に再利用できるか。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "human-rights",
+  "group": "support",
+  "roles": [
+   "class",
+   "support",
+   "coordinator"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "人権教育・対話と尊重",
+   "goal": "多様な意見を尊重し、安心して話せる学級の関わり方を見直す。",
+   "themes": [
+    {
+     "cat": "seito",
+     "title": "決めつけを避ける言葉",
+     "action": "本人の意見を確かめ、属性や外見で能力・気持ちを決めつけない声かけを考える。",
+     "reflection": "本人の選択を尊重できたか。"
+    },
+    {
+     "cat": "gakkyu",
+     "title": "話さない自由も大切にする",
+     "action": "対話活動で発言・記述・パスなどの選択肢を用意し、個人的な経験の開示を強制しない。",
+     "reflection": "安心して参加方法を選べたか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "異なる視点から考える",
+     "action": "架空の場面を用いて、複数の登場人物の考えと理由を比較する。",
+     "reflection": "一つの正解や属性の優劣に誘導していないか。"
+    },
+    {
+     "cat": "gakkyu",
+     "title": "からかいを見過ごさない",
+     "action": "傷つける言動があれば安全確保と学校の対応手順を優先し、尊重する行動を具体的に示す。",
+     "reflection": "相談しやすい環境をどう整えるか。"
+    },
+    {
+     "cat": "team",
+     "title": "人権教育の実践を共有",
+     "action": "個人情報を含めず、発問や参加方法などの手立てを同僚と確認する。",
+     "reflection": "学級間で共通に大切にできることは何か。"
+    },
+    {
+     "cat": "ningen",
+     "title": "日常の関わりを振り返る",
+     "action": "自分の言葉や進め方で改善できる点を一つ選び、次の機会に試す。",
+     "reflection": "変化をどのように確かめるか。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "grade-team",
+  "group": "organization",
+  "roles": [
+   "class",
+   "coordinator",
+   "leader"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "学年経営・保護者との連携",
+   "goal": "学年内の見通しをそろえ、必要な情報を適切に伝える。",
+   "themes": [
+    {
+     "cat": "team",
+     "title": "学年の予定をそろえる",
+     "action": "期限と役割、共有が必要な事項を短く整理して確認する。",
+     "reflection": "重複や抜けはないか。"
+    },
+    {
+     "cat": "gakkyu",
+     "title": "共通する生活の約束",
+     "action": "学年で大切にする約束と学級ごとの工夫を区別して整理する。",
+     "reflection": "共通化する理由が明確か。"
+    },
+    {
+     "cat": "seito",
+     "title": "保護者との対話を整える",
+     "action": "事実・相手の希望・今後の対応を分けて聴く。個別記録は校内の指定方法で扱う。",
+     "reflection": "一方的な説明になっていないか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "連絡手段と記録の確認",
+     "action": "学校指定の連絡手段と共有範囲を確認し、個人情報を適切に扱う。",
+     "reflection": "必要な相手にだけ伝わるか。"
+    },
+    {
+     "cat": "team",
+     "title": "役割の偏りを見直す",
+     "action": "業務量と期限を確認し、相談して分担や手順を調整する。",
+     "reflection": "誰かに負担が集中していないか。"
+    },
+    {
+     "cat": "ningen",
+     "title": "学年の改善を一つ決める",
+     "action": "うまくいった仕組みと次に変えることを整理する。",
+     "reflection": "来週に試せる行動は何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mentor",
+  "group": "organization",
+  "roles": [
+   "coordinator",
+   "leader",
+   "class",
+   "specialist"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "中堅・若手への伴走支援",
+   "goal": "若手教員の主体性を尊重して相談と学び合いを支える。",
+   "themes": [
+    {
+     "cat": "team",
+     "title": "相談の目的を確かめる",
+     "action": "相手が必要としている支援を聴き、助言を押し付けない。",
+     "reflection": "本人が決めたいことを確認できたか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "授業を見る観点を共有",
+     "action": "本人と相談して観察する視点を一つ決め、事実に着目する。",
+     "reflection": "観察は評価の押し付けになっていないか。"
+    },
+    {
+     "cat": "team",
+     "title": "よかった点を具体的に伝える",
+     "action": "観察できた工夫を行動と結びつけて伝える。",
+     "reflection": "相手の次の実践につながるか。"
+    },
+    {
+     "cat": "ningen",
+     "title": "小さな改善案を一緒に考える",
+     "action": "本人の目標と負担を確認して、試せる改善を一つ選ぶ。",
+     "reflection": "本人の意思が反映されているか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "相談内容の扱いを確認",
+     "action": "必要な共有範囲と学校の報告手順を守る。守秘と緊急対応の両方を考える。",
+     "reflection": "安心して相談できる条件は何か。"
+    },
+    {
+     "cat": "team",
+     "title": "次の相談機会を確保する",
+     "action": "相手の都合に合わせて振り返る機会を相談する。",
+     "reflection": "無理なく継続できるか。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "school-leadership",
+  "group": "organization",
+  "roles": [
+   "leader",
+   "coordinator"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "管理職・学校改善",
+   "goal": "学校全体の安心・教育活動・業務の改善を小さな行動につなげる。",
+   "themes": [
+    {
+     "cat": "team",
+     "title": "改善する課題を一つ選ぶ",
+     "action": "教職員の意見や学校の状況を確認し、目的と対象範囲を整理する。",
+     "reflection": "現場の困りごととつながっているか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "授業改善を支える条件",
+     "action": "教材・時間・相談の機会など、実践を支える条件を一つ整える。",
+     "reflection": "先生が自分で選べる余地はあるか。"
+    },
+    {
+     "cat": "seito",
+     "title": "相談体制の利用しやすさ",
+     "action": "児童生徒・教職員の相談経路を確認し、必要な改善を関係者と検討する。",
+     "reflection": "困ったときに相談先が分かるか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "緊急時の連携を点検",
+     "action": "学校の危機管理手順と役割を確認し、不明点を関係者と整理する。",
+     "reflection": "実際の対応に迷いがないか。"
+    },
+    {
+     "cat": "team",
+     "title": "業務の優先順位を調整",
+     "action": "目的・期限・負担を確認し、重複する作業や会議の見直しを検討する。",
+     "reflection": "教育活動に必要な時間を確保できるか。"
+    },
+    {
+     "cat": "ningen",
+     "title": "改善の結果を振り返る",
+     "action": "実行した手立てと確認できた事実を整理し、次の見直し時期を決める。",
+     "reflection": "継続・変更・停止の判断根拠は何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "sustainable-work",
+  "group": "foundation",
+  "roles": [
+   "general",
+   "class",
+   "specialist",
+   "support",
+   "coordinator",
+   "leader"
+  ],
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "働き方・持続可能な自己研修",
+   "goal": "休息と業務の見通しを大切にし、無理なく学び続ける。",
+   "themes": [
+    {
+     "cat": "ningen",
+     "title": "今週の優先事項を整理",
+     "action": "必要な仕事の目的と期限を見て、今週取り組むことを一つ決める。",
+     "reflection": "後日でもよいことは何か。"
+    },
+    {
+     "cat": "team",
+     "title": "抱え込みを減らす相談",
+     "action": "必要な協力と期限を明確にして、担当者に相談する。",
+     "reflection": "共有できる役割は何か。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "教材準備を再利用する",
+     "action": "学習目標に合う既存教材を選び、必要な部分だけ調整する。",
+     "reflection": "準備時間と学習価値の両方を確認できたか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "情報の整理と保管",
+     "action": "必要な記録を学校の手順に沿って整理する。自己研修アプリに個人情報を移さない。",
+     "reflection": "迷わず探せる状態になったか。"
+    },
+    {
+     "cat": "ningen",
+     "title": "休息の時間を確保する",
+     "action": "学校の勤務・連絡のルールに沿って、休息を妨げない予定を考える。",
+     "reflection": "無理なく続ける条件は何か。"
+    },
+    {
+     "cat": "ningen",
+     "title": "続けたい習慣を一つ選ぶ",
+     "action": "一週間の負担と実践を振り返り、次週も続けられる一つの習慣を決める。",
+     "reflection": "減らすことと続けることは何か。"
+    }
+   ]
+  }
+ }
+]);
+
+let libraryGroup="all",libraryRole="all",libraryQuery="",libraryLimit=6;
+function libraryEntries({group="all",role="all",query="",preferredRole="general"}={}){
+ const terms=String(query??"").normalize("NFKC").toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+ return TRAINING_TEMPLATE_PRESETS.map((p,index)=>({p,index})).filter(({p})=>{
+  if(group!=="all"&&p.group!==group)return false;
+  if(role!=="all"&&!p.roles?.includes(role))return false;
+  const fields=[p.template.title,p.template.goal,TRAINING_LIBRARY_GROUPS[p.group],...(p.roles||[]).map(r=>ROLES[r]?.label),...p.template.themes.flatMap(m=>[CATS[m.cat]?.label,m.title,m.action,m.reflection])];
+  const hay=fields.join(" ").normalize("NFKC").toLocaleLowerCase();
+  return terms.every(term=>hay.includes(term));
+ }).sort((a,b)=>(preferredRole==="general"?0:Number(b.p.roles?.includes(preferredRole))-Number(a.p.roles?.includes(preferredRole)))||a.index-b.index).map(x=>x.p);
+}
+function libraryCard(p,mode="library"){
+ const recommended=state.profile.role!=="general"&&p.roles?.includes(state.profile.role);
+ return '<button type="button" class="template-choice" '+(mode==="library"?'data-library-preset':'data-template-preset')+'="'+p.id+'"><small>'+esc(TRAINING_LIBRARY_GROUPS[p.group])+' · '+p.template.themes.length+' テーマ'+(recommended?' · 担当に関連':'')+'</small><b>'+esc(p.template.title)+'</b><span>'+esc(p.template.goal)+'</span><span class="library-roles">'+p.roles.map(r=>esc(ROLES[r].label)).join('・')+'</span><span class="template-choice-link">内容を確認する →</span></button>';
+}
+function renderTrainingLibrary(){
+ const full=state.customTraining.courses.length>=CUSTOM_MAX_COURSES;
+ const items=libraryEntries({group:libraryGroup,role:libraryRole,query:libraryQuery,preferredRole:state.profile.role});
+ const filter=(key,options,selected)=>'<div class="practice-filters library-filters">'+options.map(([id,label])=>'<button type="button" data-library-'+key+'="'+id+'" class="'+(selected===id?'on':'')+'" aria-pressed="'+(selected===id)+'">'+esc(label)+'</button>').join("")+'</div>';
+ return '<section class="card library-intro"><button class="btn ghost" data-tab="custom-program">← 自分の研修コースへ</button><h1>先生の研修ライブラリー</h1><p>研修の目的や担当に合わせて、必要な実践コースを選ぶ。すべて無料で内容を確認・配布できます。</p><div class="library-stats"><div><b>'+TRAINING_TEMPLATE_PRESETS.length+'</b><small>コース</small></div><div><b>'+TRAINING_TEMPLATE_PRESETS.reduce((n,p)=>n+p.template.themes.length,0)+'</b><small>実践テーマ</small></div></div><p class="note">研修担当者への個人記録の送信は行いません。正式な研修修了・能力評価を認定するものではありません。</p>'+(full?'<p class="library-capacity">8コース登録済みです。内容の閲覧・配布用JSONの保存は引き続き利用できます。</p>':'')+'</section>'
+ +'<section class="card library-results"><h2>目的から研修を探す</h2><div class="field"><label for="library-query">キーワード</label><input id="library-query" maxlength="100" value="'+esc(libraryQuery)+'" placeholder="例：理科、発問、人権、支援"></div><div class="controls"><button class="btn primary" data-library-search>検索する</button><button class="btn ghost" data-library-reset>絞り込みを解除</button></div><h3>研修の目的</h3>'+filter("group",[["all","すべて"],...Object.entries(TRAINING_LIBRARY_GROUPS)],libraryGroup)+'<details class="library-role-panel"'+(libraryRole!=="all"?' open':'')+'><summary>担当で絞り込む</summary>'+filter("role",[["all","全担当"],...Object.entries(ROLES).map(([k,r])=>[k,r.label])],libraryRole)+'</details><p class="record-result" role="status">'+items.length+' コース中 '+Math.min(items.length,libraryLimit)+' 件表示</p><div class="template-grid">'+items.slice(0,libraryLimit).map(p=>libraryCard(p)).join("")+'</div>'+(!items.length?'<p class="empty">条件に合う研修がありません。別のキーワードや絞り込みを試してください。</p>':'')+(items.length>libraryLimit?'<button class="btn ghost record-more" data-library-more>さらに6コースを見る</button>':'')+'</section>';
+}
+function bindTrainingLibrary(){
+ if(state.tab!=="training-library")return;
+ const q=document.getElementById("library-query");
+ const refresh=(selector)=>{libraryQuery=q.value.trim();libraryLimit=6;render();app.querySelector(selector)?.focus({preventScroll:true});};
+ app.querySelector("[data-library-search]").onclick=()=>refresh("[data-library-search]");
+ q.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();refresh("[data-library-search]");}};
+ app.querySelector("[data-library-reset]").onclick=()=>{q.value="";libraryGroup="all";libraryRole="all";refresh("[data-library-reset]");};
+ for(const key of ["group","role"])app.querySelectorAll("[data-library-"+key+"]").forEach(btn=>btn.onclick=()=>{
+  const v=btn.getAttribute("data-library-"+key);if(key==="group")libraryGroup=v;else libraryRole=v;
+  refresh("[data-library-"+key+'="'+v+'"]');
+ });
+ const more=app.querySelector("[data-library-more]");if(more)more.onclick=()=>{libraryLimit+=6;render();app.querySelector("[data-library-more]")?.focus({preventScroll:true});};
+ app.querySelectorAll("[data-library-preset]").forEach(btn=>btn.onclick=()=>{
+  const p=TRAINING_TEMPLATE_PRESETS.find(x=>x.id===btn.dataset.libraryPreset);if(p){persistInputs();showTemplatePreview(p.template,"library");}
+ });
+}
+
 const TEMPLATE_MAX_BYTES=256*1024;
 function templateString(value,max,required=false){
  if(typeof value!=="string"||value.length>max||required&&!value.trim())throw Error("template field");
@@ -1435,20 +1967,22 @@ function editCustomTheme(course,id,cat,title,action,reflection){
 }
 function renderTemplatePanel(training){
  const full=training.courses.length>=CUSTOM_MAX_COURSES;
- return '<section class="training-template-panel"><h2>研修テンプレート</h2><p>共通の研修テーマを新しいコースとして取り込めます。個人の記録は共有しません。</p><div class="template-grid">'+TRAINING_TEMPLATE_PRESETS.map(p=>'<button type="button" class="template-choice" data-template-preset="'+p.id+'"'+(full?' disabled':'')+'><small>見本コース · '+p.template.themes.length+' テーマ</small><b>'+esc(p.template.title)+'</b><span>'+esc(p.template.goal)+'</span><span class="template-choice-link">内容を確認する →</span></button>').join("")+'</div><button class="btn ghost template-import-button" data-template-import'+(full?' disabled':'')+'>研修テンプレートJSONを読み込む</button><input id="template-file" type="file" accept=".json,application/json" hidden>'+(full?'<p class="note">最大8コースに達しています。保管済みも件数に含みます。</p>':'<p class="note">読み込みは端末内で行い、既存コースを上書きしません。</p>')+'</section>';
+ return '<section class="training-template-panel"><h2>先生の研修ライブラリー</h2><p>'+TRAINING_TEMPLATE_PRESETS.length+' コース・'+TRAINING_TEMPLATE_PRESETS.reduce((n,p)=>n+p.template.themes.length,0)+' テーマから、目的や担当に合わせて選べます。</p><button class="btn primary template-import-button" data-tab="training-library">研修ライブラリーから選ぶ →</button><h3 class="template-panel-heading">すぐ使える3つの見本</h3><div class="template-grid">'+TRAINING_TEMPLATE_PRESETS.slice(0,3).map(p=>libraryCard(p,"preset")).join("")+'</div><button class="btn ghost template-import-button" data-template-import'+(full?' disabled':'')+'>研修テンプレートJSONを読み込む</button><input id="template-file" type="file" accept=".json,application/json" hidden>'+(full?'<p class="note">最大8コースに達しています。保管済みも件数に含みます。ライブラリーでは閲覧・配布用JSON保存を続けられます。</p>':'<p class="note">読み込みは端末内で行い、既存コースを上書きしません。</p>')+'</section>';
 }
 function renderThemeEdit(course,m){
  if(!themeCanEdit(course,m))return '<p class="note">実践・記入したことのあるテーマの内容は固定します。別の内容は新しいテーマとして追加してください。</p>';
  return '<details class="custom-form template-edit"><summary>実践前のテーマ内容を編集する</summary><form id="custom-edit-form"><div class="field"><label>分野</label><div class="practice-filters custom-category">'+ORDER.map(c=>'<label><input type="radio" name="edit-category" value="'+c+'"'+(c===m.cat?' checked':'')+'> '+esc(CATS[c].label)+'</label>').join("")+'</div></div><div class="field"><label for="edit-theme-title">テーマ名</label><input id="edit-theme-title" required maxlength="100" value="'+esc(m.title)+'"></div><div class="field"><label for="edit-theme-action">実践すること</label><textarea id="edit-theme-action" required maxlength="800" rows="3">'+esc(m.action)+'</textarea></div><div class="field"><label for="edit-theme-question">振り返りの問い</label><textarea id="edit-theme-question" maxlength="500" rows="2">'+esc(m.reflection)+'</textarea></div><button class="btn primary" type="submit">テーマ内容を保存する</button></form></details>';
 }
 function showTemplatePreview(value,mode){
- const template=validateTrainingTemplate(value),training=state.customTraining,importing=mode==="import",trigger=document.activeElement;
+ const template=validateTrainingTemplate(value),training=state.customTraining,importing=mode==="import"||mode==="library",trigger=document.activeElement;
  const close=()=>{closeModal();if(trigger?.isConnected)trigger.focus({preventScroll:true});};
  const full=training.courses.length>=CUSTOM_MAX_COURSES;
- modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet template-dialog" role="dialog" aria-modal="true" aria-labelledby="template-heading" tabindex="-1"><button class="sheet-close" id="pclose" type="button">とじる</button><h3 id="template-heading">'+(importing?'取り込む研修コースを確認':'配布する研修内容を確認')+'</h3><p class="template-preview-title">'+esc(template.title)+'</p><p class="custom-goal">'+esc(template.goal)+'</p><p class="note">'+template.themes.length+' テーマ。'+(importing?'新しいコースとして追加します。':'研修内容だけを書き出します。気づき・次の一手・完了状態・日付・氏名は含みません。')+'</p><div class="template-preview-list">'+template.themes.map((m,i)=>'<details class="custom-form"><summary>'+String(i+1).padStart(2,"0")+'｜'+esc(m.title)+'</summary><p class="note">'+esc(CATS[m.cat].label)+'</p><p class="template-text">'+esc(m.action)+'</p>'+(m.reflection?'<p class="template-text"><b>振り返り：</b>'+esc(m.reflection)+'</p>':'')+'</details>').join("")+'</div><p class="note">学校名・児童・保護者・同僚を特定する情報を定義文に含めないでください。</p><label class="privacy-opt template-confirm"><input type="checkbox" id="template-confirm">研修内容に個人を特定する情報がないことを確認しました</label><button class="btn primary" id="template-apply" disabled>'+(importing?'新しいコースとして追加する':'テンプレートJSONを書き出す')+'</button>'+(importing&&full?'<p class="note">コース上限のため追加できません。</p>':'')+'</div></div>';
+ modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet template-dialog" role="dialog" aria-modal="true" aria-labelledby="template-heading" tabindex="-1"><button class="sheet-close" id="pclose" type="button">とじる</button><h3 id="template-heading">'+(importing?'取り込む研修コースを確認':'配布する研修内容を確認')+'</h3><p class="template-preview-title">'+esc(template.title)+'</p><p class="custom-goal">'+esc(template.goal)+'</p><p class="note">'+template.themes.length+' テーマ。'+(importing?'新しいコースとして追加します。':'研修内容だけを書き出します。気づき・次の一手・完了状態・日付・氏名は含みません。')+'</p><div class="template-preview-list">'+template.themes.map((m,i)=>'<details class="custom-form"><summary>'+String(i+1).padStart(2,"0")+'｜'+esc(m.title)+'</summary><p class="note">'+esc(CATS[m.cat].label)+'</p><p class="template-text">'+esc(m.action)+'</p>'+(m.reflection?'<p class="template-text"><b>振り返り：</b>'+esc(m.reflection)+'</p>':'')+'</details>').join("")+'</div><p class="note">学校名・児童・保護者・同僚を特定する情報を定義文に含めないでください。</p><label class="privacy-opt template-confirm"><input type="checkbox" id="template-confirm">研修内容に個人を特定する情報がないことを確認しました</label><button class="btn primary" id="template-apply" disabled>'+(importing?'新しいコースとして追加する':'テンプレートJSONを書き出す')+'</button>'+(importing&&full?'<p class="note">コース上限のため追加できません。</p>':'')+(importing?'<button class="btn ghost template-import-button" id="template-save-copy" disabled>配布用JSONだけ保存する</button>':'')+'</div></div>';
  const sheet=modalRoot.querySelector(".template-dialog"),check=document.getElementById("template-confirm"),apply=document.getElementById("template-apply"),cancel=document.getElementById("pclose");
  cancel.onclick=close;document.getElementById("scrim").onclick=e=>{if(e.target.id==="scrim")close();};
- check.onchange=()=>{apply.disabled=!check.checked||(importing&&full);};
+ const copy=document.getElementById("template-save-copy");
+ check.onchange=()=>{apply.disabled=!check.checked||(importing&&full);if(copy)copy.disabled=!check.checked;};
+ if(copy)copy.onclick=()=>{if(!check.checked)return;downloadBackup(JSON.stringify(template,null,2),"teacherchi-course-template.json");close();toast("研修内容のみを書き出しました");};
  sheet.onkeydown=e=>{
   if(e.key==="Escape"){e.preventDefault();close();return;}
   if(e.key!=="Tab")return;
@@ -1458,12 +1992,12 @@ function showTemplatePreview(value,mode){
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
  };
  apply.onclick=()=>{
-  if(!check.checked||state.customTraining!==training)return;
+  if(!check.checked||state.customTraining!==training||importing&&full)return;
   if(importing){
    const candidate=normalizeCustomTraining(training);
    if(!importTrainingTemplate(candidate,template)){toast("コースを追加できませんでした");return;}
-   state.customTraining=candidate;
-   if(!save()){state.customTraining=training;save();toast("保存できませんでした。元のコースを保持しました");return;}
+   const priorTab=state.tab;state.customTraining=candidate;state.tab="custom-program";
+   if(!save()){state.customTraining=training;state.tab=priorTab;save();toast("保存できませんでした。元のコースを保持しました");return;}
    close();render();document.getElementById("main-view")?.focus({preventScroll:true});toast("新しい研修コースを追加しました");
   }else{downloadBackup(JSON.stringify(template,null,2),"teacherchi-course-template.json");close();toast("研修内容のみを書き出しました");}
  };
@@ -1571,7 +2105,7 @@ function normalizeState(v){
  for(const k of ["streak","bestStreak","daysDone","perfectDays","reflections"])d.player[k]=nat(p[k]);
  syncXp(d.player);
  for(const c of ORDER)d.stats[c]=nat(v.stats?.[c]);
- d.tab=["home","today","records","growth","monthly","practice","portfolio","program","program-report","custom-program"].includes(v.tab)?v.tab:"home";
+ d.tab=["home","today","records","growth","monthly","practice","portfolio","program","program-report","custom-program","training-library"].includes(v.tab)?v.tab:"home";
  if(v.today!=null)d.today=normalizeDay(v.today);
  if(v.tomorrow!=null)d.tomorrow=normalizeMissions(v.tomorrow);
  function entries(value){if(value==null)return [];if(!isObj(value))throw Error("record map");return Object.entries(value);}
@@ -1859,6 +2393,7 @@ function render(){
   else if(state.tab==="program") html += renderProgram30();
   else if(state.tab==="program-report") html += renderProgramReport(state.program30);
   else if(state.tab==="custom-program") html += renderCustomTraining();
+  else if(state.tab==="training-library") html += renderTrainingLibrary();
   html += '</main><p id="storage-status" class="storage-status" role="status"></p>';
   app.innerHTML = html;
   storageStatus();
@@ -2460,6 +2995,7 @@ function bind(){
   bindProgram30();
   bindCustomTraining();
   bindTrainingTemplates();
+  bindTrainingLibrary();
   app.querySelectorAll("[data-pace]").forEach(b=>b.onclick=()=>setTodayPace(b.dataset.pace));
   app.querySelectorAll("[data-focus-mission]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.focusMission),m=state.today.missions[i];if(!m)return;persistInputs();state.today.focusId=m.id;save();render();});
   app.querySelectorAll("[data-evolution]").forEach(b=>b.onclick=()=>{const key=b.dataset.evolution;if(key!=="base"&&(!Object.hasOwn(EVOLUTIONS,key)||evolutionProgress(state)[key]<EVOLUTION_GOAL))return;state.evolution=key;save();render();toast("先生っちのすがたを変更しました");});
