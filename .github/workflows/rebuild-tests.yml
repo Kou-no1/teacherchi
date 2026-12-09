@@ -41,3 +41,23 @@ jobs:
             qa-screenshots/*.png
             qa-screenshots/*.pdf
             qa-screenshots/layout-results.json
+  launch-demo:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/rebuild/teacherchi-v2.18')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y fonts-noto-cjk ffmpeg
+      - run: node tests/capture-launch-demo.cjs
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: teacherchi-introduction-v2.18
+          path: |
+            qa-launch/*.mp4
+            qa-launch/*.png
+            qa-launch/demo-report.json
