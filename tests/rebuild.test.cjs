@@ -25,8 +25,8 @@ test("seasonal missions use target date and cycle excludes already completed mis
  assert.equal(run("activeSeasonal('2026-12-08').some(m=>m.id==='se15')&&!activeSeasonal('2026-12-08').some(m=>m.id==='se01')&&activeSeasonal('2027-04-01').some(m=>m.id==='se01')"),true);
  assert.equal(run("(()=>{state=defaultState();state.history['2026-12-07']={missions:[{id:'ps2',done:true}]};return !missionCycleAvailable(getMission('ps2'),'2026-12-08')&&missionCycleAvailable(getMission('ps2'),'2026-12-14')})()"),true);
 });
-test("home primary CTA changes with progress, has five unique entry cards",()=>{
- assert.equal(run("(()=>{state=defaultState();state.setup=true;state.profile=normalizeProfile({course:'middle',role:'coordinator',load:'2',focus:'team'});state.today={date:todayStr(),phase:'active',missions:generateMissions(),intention:'',kpt:{k:'',p:'',t:''},rating:0,gained:0};const home=renderHome();if(!home.includes('今日の実践をチェックする')||!home.includes('目的から選ぶ')||!home.includes('mission-preview')||!home.includes('mini-kpt')||((home.match(/data-tab=/g)||[]).length!==5))return false;state.today.phase='reflect';if(!renderHome().includes('振り返りの続きを書く'))return false;state.today.phase='done';return renderHome().includes('明日の実践を準備する')})()"),true);
+test("home primary CTA changes with progress, has six unique entry cards",()=>{
+ assert.equal(run("(()=>{state=defaultState();state.setup=true;state.profile=normalizeProfile({course:'middle',role:'coordinator',load:'2',focus:'team'});state.today={date:todayStr(),phase:'active',missions:generateMissions(),intention:'',kpt:{k:'',p:'',t:''},rating:0,gained:0};const home=renderHome();if(!home.includes('今日の実践をチェックする')||!home.includes('目的から選ぶ')||!home.includes('mission-preview')||!home.includes('mini-kpt')||((home.match(/data-tab=/g)||[]).length!==6))return false;state.today.phase='reflect';if(!renderHome().includes('振り返りの続きを書く'))return false;state.today.phase='done';return renderHome().includes('明日の実践を準備する')})()"),true);
 });
 test("navigation preserves prior tab and defaults to home for new or invalid tab",()=>{
  assert.equal(run("(()=>{const d=defaultState();if(d.tab!=='home')return false;d.tab='records';if(normalizeState(d).tab!=='records')return false;d.tab='invalid';return normalizeState(d).tab==='home'})()"),true);
@@ -89,4 +89,17 @@ test("weekly focus appears from the previous week, not a current or older plan",
 });
 test("weekly planning is accessible before any daily record is completed",()=>{
  assert.equal(run("(()=>{state=defaultState();return renderWeeklyReview().includes('来週の重点')&&renderWeeklyReview().includes('wn_'+isoWeek(todayStr()))})()"),true);
+});
+
+test("30-day program has stable unique IDs, six categories and five themes each",()=>{
+ assert.equal(run("PROGRAM30.length===30&&new Set(PROGRAM30.map(x=>x.id)).size===30&&PROGRAM30.every((x,i)=>x.day===i+1&&x.id==='p30-'+String(i+1).padStart(2,'0')&&ORDER.includes(x.cat)&&x.title&&x.action&&x.reflection)&&ORDER.every(c=>PROGRAM30.filter(x=>x.cat===c).length===5)"),true);
+});
+test("program migration defaults and validates saved fields without touching legacy state",()=>{
+ assert.equal(run("(()=>{const s=defaultState();delete s.program30;s.player.totalXp=123;const n=normalizeState(s);if(n.program30.version!==1||Object.keys(n.program30.entries).length||n.player.totalXp!==123)return false;s.program30={version:1,selected:'p30-02',entries:{'p30-02':{note:'draft',next:'next',done:true,completedOn:'2026-12-09'},'unknown':{done:true}}};const a=normalizeState(s);return a.program30.selected==='p30-02'&&a.program30.entries['p30-02'].note==='draft'&&a.program30.entries['p30-02'].done&&Object.keys(a.program30.entries).length===1&&a.player.totalXp===123})()"),true);
+});
+test("program completion is independent, idempotent, reversible and preserves notes",()=>{
+ assert.equal(run("(()=>{const s=defaultState(),p=s.program30;const before=JSON.stringify({player:s.player,stats:s.stats,history:s.history,rest:s.restDays});saveProgramFields(p,'p30-01','a','b');if(programSummary(p).drafts!==1)return false;setProgramCompletion(p,'p30-01',true,'2026-12-09');setProgramCompletion(p,'p30-01',true,'2026-12-10');if(programSummary(p).completed!==1||p.entries['p30-01'].completedOn!=='2026-12-09'||programSummary(p).next.id!=='p30-02')return false;setProgramCompletion(p,'p30-01',false);return programSummary(p).completed===0&&p.entries['p30-01'].note==='a'&&p.entries['p30-01'].next==='b'&&p.entries['p30-01'].completedOn===''&&before===JSON.stringify({player:s.player,stats:s.stats,history:s.history,rest:s.restDays})})()"),true);
+});
+test("all 30 themes finish the program and selection remains freely revisitable",()=>{
+ assert.equal(run("(()=>{const p=defaultProgram30();for(const item of PROGRAM30)setProgramCompletion(p,item.id,true,'2026-12-09');const x=programSummary(p);if(x.completed!==30||x.next!==null||!ORDER.every(c=>x.categories[c]===5))return false;p.selected='p30-01';return selectedProgramDay(p).day===1})()"),true);
 });

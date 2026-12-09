@@ -37,13 +37,34 @@ const server=http.createServer((req,res)=>{
    await page.locator(".action-primary").waitFor();
    const box=await page.locator(".action-primary").boundingBox();
    assert.ok(box.height>=48&&box.width>=48&&box.y<350,"primary position "+width);
-   assert.equal(await page.locator(".action-card").count(),5);
+   assert.equal(await page.locator(".action-card").count(),6);
    for(const target of await page.locator(".action-card").all()){
     const rect=await target.boundingBox();assert.ok(rect.width>=48&&rect.height>=48,"touch target "+width);
    }
    const overflow=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow "+width);
    await overflow();
    await page.screenshot({path:path.join(out,"after-home-"+width+".png"),fullPage:true});
+   await page.locator('.action-card[data-tab="program"]').click();
+   assert.equal(await page.locator('.program-day').count(),30);
+   assert.equal(await page.locator('.program-stage').count(),5);
+   const xpBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem("sensei_egg_v1")).player.totalXp);
+   await page.locator('#program-note').fill("Anonymous program reflection");
+   await page.locator('#program-next').fill("Anonymous next step");
+   await page.reload();
+   assert.equal(await page.locator('#program-note').inputValue(),"Anonymous program reflection");
+   await page.locator('[data-program-complete="true"]').click();
+   assert.match(await page.locator('.program-count').innerText(),/1\s*\/\s*30/);
+   await page.locator('.program-intro [data-program-day="p30-02"]').click();
+   assert.match(await page.locator('#program-title').innerText(),/いつもと違う声を拾う/);
+   await page.locator('.program-day[data-program-day="p30-01"]').click();
+   assert.equal(await page.locator('#program-note').inputValue(),"Anonymous program reflection");
+   await page.locator('[data-program-complete="false"]').click();
+   assert.match(await page.locator('.program-count').innerText(),/0\s*\/\s*30/);
+   assert.equal(await page.locator('#program-next').inputValue(),"Anonymous next step");
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("sensei_egg_v1")).player.totalXp),xpBefore);
+   await overflow();
+   await page.screenshot({path:path.join(out,"after-program-"+width+".png"),fullPage:true});
+   await page.locator(".brand-home").click();
    await page.locator(".action-primary").click();
    await page.locator("[data-toggle]").first().click();
    assert.equal(await page.locator("[data-toggle]").first().getAttribute("aria-pressed"),"true");
@@ -167,6 +188,13 @@ const server=http.createServer((req,res)=>{
   await offlinePage.locator('h1').filter({hasText:'小さな実践を、確かな成長へ'}).waitFor();
   await offlinePage.locator('[data-guide-primary]').click();
   assert.equal(await offlinePage.locator('#k_k').inputValue(),"Offline reflection");
+  await offlinePage.locator(".brand-home").click();
+  await offlinePage.locator('.action-card[data-tab="program"]').click();
+  await offlinePage.locator("#program-note").fill("Offline program note");
+  await offlinePage.locator('[data-program-complete="true"]').click();
+  await offlinePage.reload({waitUntil:"domcontentloaded"});
+  assert.equal(await offlinePage.locator("#program-note").inputValue(),"Offline program note");
+  assert.match(await offlinePage.locator(".program-count").innerText(),/1\s*\/\s*30/);
   await offlineContext.close();
   console.log("PWA offline reload, data persistence and scoped cache passed");
   // Test enabled art and load failure using a small local fixture, not the production artwork.
