@@ -502,9 +502,21 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
 @media(max-width:375px){.workspace-switch button b{font-size:12px}.workspace-month-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:768px){.research-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-research-nav .t-lab{font-size:13px}}
 @media print{.workspace-switch{display:none!important}}
+
+/* Protect unsaved work and keep ordinary browser printing free of private inputs. */
+.storage-warning{max-width:936px;margin:10px auto 0;padding:14px;border:2px solid #98732a;border-radius:12px;background:#fff9e8;color:#503b15;position:relative}.storage-warning[hidden],#print-safety-note{display:none!important}.storage-warning h2{font-size:17px;margin:0 0 6px}.storage-warning p{font-size:13px;line-height:1.65;margin:0 0 10px}.storage-warning-actions{display:flex;gap:8px;flex-wrap:wrap}.storage-warning-actions .btn{flex:1 1 240px;white-space:normal;min-height:48px}.storage-warning-actions .btn.primary{width:auto}
+@media(max-width:980px){.storage-warning{margin:10px 12px 0}}
+@media print{
+ #storage-warning,#modal-root,#toast,#pwa-panel,.teacher-guide-link{display:none!important}
+ body:not(:is(.printing-portfolio,.printing-program-report,.printing-program-card,.printing-annual-plan,.printing-meeting-agenda,.printing-meeting-worksheet,.printing-research-observation,.printing-research-discussion,.printing-research-summary)) #app{display:none!important}
+ body:not(:is(.printing-portfolio,.printing-program-report,.printing-program-card,.printing-annual-plan,.printing-meeting-agenda,.printing-meeting-worksheet,.printing-research-observation,.printing-research-discussion,.printing-research-summary)) #print-safety-note{display:block!important;color:#111;background:#fff;padding:12mm;font-size:12pt;line-height:1.6}
+ #print-safety-note h1{font-size:18pt;margin:0 0 6mm}
+}
 </style>
 </head>
 <body>
+<aside id="storage-warning" class="storage-warning" hidden aria-labelledby="storage-warning-heading"><h2 id="storage-warning-heading">端末への保存に注意が必要です</h2><p id="storage-warning-text" role="status" aria-live="polite"></p><div class="storage-warning-actions"><button type="button" class="btn primary" id="storage-export-draft">このタブの記録を保存用JSONにする</button><button type="button" class="btn ghost" id="storage-reload">再読み込みして端末の記録を確認</button></div></aside>
+<div id="print-safety-note" hidden><h1>先生っち｜印刷する資料を選んでください</h1><p>個人の入力内容を守るため、通常の画面は印刷しません。アプリ内の「印刷・PDF保存」ボタンから、印刷するレポート・計画・ワークシートを選んでください。</p></div>
 <div class="wrap" id="app"></div>
 <footer id="pwa-panel" class="pwa-panel" hidden>
  <p id="pwa-status" class="pwa-status" role="status" aria-live="polite"></p>
@@ -526,13 +538,36 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
    参考資料：埼玉県教育委員会『教師となって第一歩』(令和8年度)
    ============================================================ */
 
-/* ---- safe storage (localStorage with in-memory fallback for previews) ---- */
-const _mem = Object.create(null);
-let storageFailed=false, recoveryRaw=null;
-const store = {
- get(k){if(Object.hasOwn(_mem,k))return _mem[k];try{return localStorage.getItem(k);}catch(e){storageFailed=true;return null;}},
- set(k,v){_mem[k]=v;try{localStorage.setItem(k,v);storageFailed=false;return true;}catch(e){storageFailed=true;return false;}},
- del(k){try{localStorage.removeItem(k);delete _mem[k];storageFailed=false;return true;}catch(e){storageFailed=true;return false;}}
+/* ---- local storage: guard against writing a stale snapshot from another tab. ---- */
+let storageFailed=false,storageConflict=false,recoveryRaw=null,storageBaseline=null,storageBaselineKnown=false;
+function checkStorageBaseline(k){
+ if(storageConflict){storageFailed=true;return false;}
+ try{
+  const actual=localStorage.getItem(k);
+  if(!storageBaselineKnown){
+   // An initial read failure must never authorize replacing an existing record.
+   if(actual!==null){storageConflict=true;storageFailed=true;return false;}
+   storageBaseline=actual;storageBaselineKnown=true;
+  }
+  if(actual!==storageBaseline){storageConflict=true;storageFailed=true;return false;}
+  return true;
+ }catch{storageFailed=true;return false;}
+}
+const store={
+ get(k){
+  try{const raw=localStorage.getItem(k);storageBaseline=raw;storageBaselineKnown=true;storageFailed=false;storageConflict=false;return raw;}
+  catch{storageBaselineKnown=false;storageFailed=true;return null;}
+ },
+ set(k,v){
+  if(!checkStorageBaseline(k))return false;
+  try{if(v!==storageBaseline)localStorage.setItem(k,v);storageBaseline=v;storageFailed=false;return true;}
+  catch{storageFailed=true;return false;}
+ },
+ del(k){
+  if(!checkStorageBaseline(k))return false;
+  try{localStorage.removeItem(k);storageBaseline=null;storageFailed=false;return true;}
+  catch{storageFailed=true;return false;}
+ }
 };
 const KEY = "sensei_egg_v1";
 const COURSES={balanced:{label:"自由育成",desc:"6分野をバランスよく"},early:{label:"初任・若手",desc:"基礎の実践から"},middle:{label:"中堅",desc:"改善と連携"},veteran:{label:"ベテラン",desc:"実践の継承と組織改善"}};
@@ -2777,8 +2812,36 @@ function load(){
  try{state=normalizeState(JSON.parse(raw));if(state.tab==="annual-training"&&state.workspace.year===annualCurrentYear(state.annualTraining)&&ANNUAL_MONTHS.includes(state.workspace.month))annualSelectedMonth=state.workspace.month;}catch(e){recoveryRaw=raw;state=defaultState();}
 }
 function storageStatus(){
- const el=document.getElementById("storage-status");
- if(el){el.textContent=storageFailed?"⚠ 端末に保存できません。設定からバックアップを保存してください。":"この端末に保存・個人を特定する情報は記入しないでください。";el.classList.toggle("warn",storageFailed);}
+ const el=document.getElementById("storage-status"),warning=document.getElementById("storage-warning"),message=document.getElementById("storage-warning-text");
+ const text=storageConflict?"別のタブで端末の記録が更新されました。上書きを防ぐため、このタブからの保存を停止しています。編集中の記録をJSONに保存してから再読み込みしてください。":storageFailed?"端末に保存できません。入力内容はこのタブに一時保持されています。閉じる前に保存用JSONを書き出してください。":"この端末に保存・個人を特定する情報は記入しないでください。";
+ if(el){el.textContent=storageFailed?"⚠ "+text:text;el.classList.toggle("warn",storageFailed);}
+ if(warning)warning.hidden=!storageFailed;
+ if(message)message.textContent=text;
+}
+function bindStorageProtection(){
+ const exportBtn=document.getElementById("storage-export-draft"),reloadBtn=document.getElementById("storage-reload");
+ if(exportBtn)exportBtn.onclick=()=>{
+  if(state?.setup){persistInputs();downloadBackup(JSON.stringify(state,null,2),"teacherchi-unsaved-"+todayStr()+".json");}
+  else if(recoveryRaw)downloadBackup(recoveryRaw,"teacherchi-recovery.json");
+  else toast("このタブにはまだ開始済みの実践記録がありません");
+ };
+ if(reloadBtn)reloadBtn.onclick=()=>{
+  if(confirm("このタブで保存できなかった変更は再読み込みで失われます。必要なJSONを書き出しましたか？"))location.reload();
+ };
+ if(typeof window!=="undefined")window.addEventListener("storage",e=>{
+  if(e.key!==KEY&&e.key!==null)return;
+  if(e.storageArea&&e.storageArea!==localStorage)return;
+  try{if(!storageBaselineKnown||localStorage.getItem(KEY)!==storageBaseline){storageConflict=true;storageFailed=true;storageStatus();}}catch{storageFailed=true;storageStatus();}
+ });
+}
+function restoreViewContext(){
+ viewMonthKey=null;portfolioYear=null;portfolioIncludeNotes=false;_flash=null;
+ recordQuery="";recordYear="all";recordMonth="all";recordCategory="all";recordLimit=20;
+ zukanCategory="all";zukanStatus="all";zukanQuery="";
+ libraryGroup="all";libraryRole="all";libraryQuery="";libraryLimit=6;
+ practiceFilter="all";practiceScope="all";practiceMore=false;practiceSearch="";
+ setupTmp={name:"たまちゃん",school:"小",profile:{...DEFAULT_PROFILE}};
+ annualSelectedMonth=state.workspace.year===annualCurrentYear(state.annualTraining)&&ANNUAL_MONTHS.includes(state.workspace.month)?state.workspace.month:"04";
 }
 function save(){const ok=store.set(KEY,JSON.stringify(state));storageStatus();return ok;}
 function downloadBackup(raw,name){
@@ -3594,7 +3657,7 @@ function renderSetup(){
   + '<h1 class="maru">先生っち<br>小さな実践から成長しよう</h1>'
   + '<p class="lead">毎日1〜3つの小さな実践を記録して、先生っちと一緒に成長しよう。</p>'
   + '<div class="card" style="margin-top:14px">'
-  +   '<div class="field"><label>育てるコの名前</label><input id="su_name" value="'+esc(setupTmp.name)+'" maxlength="12" placeholder="たまちゃん"></div>'
+  +   '<div class="field"><label for="su_name">育てるコの名前</label><input id="su_name" value="'+esc(setupTmp.name)+'" maxlength="12" placeholder="たまちゃん"></div>'
   +   '<details class="setup-options"><summary>校種・担当・育成コースを設定する（任意）</summary>'
   +   '<div class="field"><label>校種</label>'
   +     '<div class="choice-grid" id="su_school">'
@@ -3608,6 +3671,7 @@ function renderSetup(){
   + (recoveryRaw?'<div class="privacy-note">以前のデータを読み取れませんでした。新規開始の前に保管してください。<button class="btn ghost" id="recovery_export">元のデータを保存</button></div>':'')
   + '<p class="note">記録はこのブラウザ内に保存されます。<br>個人を特定する情報は記録しないでください。</p>'
   + '</div>';
+  storageStatus();
   // bind setup
   bindProfile(app,setupTmp.profile,()=>{});
   app.querySelectorAll("[data-school]").forEach(b=> b.onclick=()=>{ setupTmp.school=b.dataset.school;app.querySelectorAll("[data-school]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on));}); });
@@ -3615,17 +3679,20 @@ function renderSetup(){
   const re=document.getElementById("recovery_export");if(re)re.onclick=()=>downloadBackup(recoveryRaw,"teacherchi-recovery.json");
   document.getElementById("setup_import").onclick=()=>document.getElementById("setup_file").click();
   document.getElementById("setup_file").onchange=async e=>{
-    const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){toast("10MB以下のJSONを選んでください");return;}
-    try{const next=normalizeState(JSON.parse(await f.text()));if(!next.setup)throw Error("not initialized");if(recoveryRaw&&!confirm("元のデータは保管しましたか？復元しますか？"))return;if(!store.set(KEY,JSON.stringify(next)))throw Error("storage");recoveryRaw=null;state=next;render();toast("記録を復元しました");}catch{toast("復元できませんでした。元のファイルを保管してください。");}
+    const input=e.target,f=input.files[0];input.value="";if(!f)return;if(f.size>10*1024*1024){toast("10MB以下のJSONを選んでください");return;}
+    const before=state;
+    try{const next=normalizeState(JSON.parse((await f.text()).replace(/^\uFEFF/,"")));if(!input.isConnected||state!==before||state.setup)return;if(!next.setup)throw Error("not initialized");if(recoveryRaw&&!confirm("元のデータは保管しましたか？復元しますか？"))return;if(!store.set(KEY,JSON.stringify(next))){storageStatus();toast("保存できないため復元を中止しました");return;}recoveryRaw=null;state=next;restoreViewContext();render();toast("記録を復元しました");}catch{toast("復元できませんでした。元のファイルを保管してください。");}
   };
   const sb=app.querySelector('[data-act="start"]'); if(sb) sb.onclick=()=>{
     if(recoveryRaw&&!confirm("元のデータを上書きして新しく始めますか？先にバックアップを保存してください。"))return;
-    recoveryRaw=null;
+    const hadRecovery=!!recoveryRaw;
     state.player.name = (setupTmp.name||"たまちゃん").trim() || "たまちゃん";
     state.player.schoolType = setupTmp.school;
     state.profile=normalizeProfile(setupTmp.profile);
     state.player.startDate = todayStr();
-    state.setup=true; state.tab="home"; save(); render();
+    state.setup=true; state.tab="home";
+    const ok=save();if(!ok&&(hadRecovery||storageConflict)){state.setup=false;render();toast("保存できないため新規開始を中止しました");return;}
+    if(ok)recoveryRaw=null;render();
   };
 }
 
@@ -3902,8 +3969,8 @@ function openSettings(){
   modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet" id="sheet">'
     + '<button class="sheet-close" id="pclose">とじる</button>'
     + '<h3 class="maru">設定</h3>'
-    + '<div class="field"><label>育てるコの名前</label><input id="set_name" value="'+esc(p.name)+'" maxlength="12"></div>'
-    + '<div class="field"><label>あなたの名前（任意・記録用）</label><input id="set_teacher" value="'+esc(p.teacher||"")+'" maxlength="20" placeholder="未設定でもOK"></div>'
+    + '<div class="field"><label for="set_name">育てるコの名前</label><input id="set_name" value="'+esc(p.name)+'" maxlength="12"></div>'
+    + '<div class="field"><label for="set_teacher">あなたの名前（任意・記録用）</label><input id="set_teacher" value="'+esc(p.teacher||"")+'" maxlength="20" placeholder="未設定でもOK"></div>'
     + profileFields(profile,school,true)
     + '<div class="field"><label class="privacy-opt"><input type="checkbox" id="set_weekend_rest" '+(state.restPolicy.weekends?"checked":"")+'> 土日を自動で休息日にする</label><p class="note">設定の翌日から適用。土日以外の祝日・勤務日は自動判定しません。休息日はいつでも解除できます。</p></div>'
     + '<p class="note">現在のミッションと記録は残ります。新しい設定は次回の生成に反映されます。</p>'
@@ -3925,24 +3992,26 @@ function openSettings(){
     state.player.schoolType=school;state.profile=normalizeProfile(profile);
     const weekends=document.getElementById("set_weekend_rest").checked;
     if(weekends!==state.restPolicy.weekends)state.restPolicy={weekends,since:weekends?shift(todayStr(),1):""};
-    save(); closeModal(); render(); toast("保存しました");
+    const ok=save(); closeModal(); render(); toast(ok?"保存しました":"設定は一時保持中です。保存用JSONを書き出してください");
   };
   document.getElementById("set_export").onclick=()=>{persistInputs();downloadBackup(JSON.stringify(state,null,2),"teacherchi-backup-"+todayStr()+".json");};
   document.getElementById("set_import").onclick=()=>document.getElementById("set_file").click();
   document.getElementById("set_file").onchange=async e=>{
-    const f=e.target.files[0];if(!f)return;
+    const input=e.target,f=input.files[0];input.value="";if(!f)return;
     if(f.size>10*1024*1024){toast("ファイルが大きすぎます（10MBまで）");return;}
-    try{const next=normalizeState(JSON.parse(await f.text()));
+    const before=state;
+    try{const next=normalizeState(JSON.parse((await f.text()).replace(/^\uFEFF/,"")));
+      if(!input.isConnected||state!==before)return;
+      if(!next.setup)throw Error("not initialized");
       if(!confirm("現在の記録を上書きします。先にバックアップを保存しましたか？"))return;
-      const before=state;
-      if(!store.set(KEY,JSON.stringify(next))){store.set(KEY,JSON.stringify(before));storageStatus();toast("端末に保存できないため読み込みを中止しました");return;}
-      state=next;viewMonthKey=null;portfolioYear=null;portfolioIncludeNotes=false;_flash=null;closeModal();render();toast("読み込みました");
+      if(!store.set(KEY,JSON.stringify(next))){storageStatus();toast("端末に保存できないため読み込みを中止しました");return;}
+      recoveryRaw=null;state=next;restoreViewContext();closeModal();render();toast("読み込みました");
     }catch(err){toast("対応するバックアップ形式ではありません。元の記録は変更していません。");}
   };
   document.getElementById("set_reset").onclick=()=>{
     if(confirm("本当に全データを削除して最初からやり直しますか？この操作は元に戻せません。")){
       if(!store.del(KEY)){storageStatus();toast("削除できませんでした");return;}
-      state=defaultState();viewMonthKey=null;portfolioYear=null;portfolioIncludeNotes=false;_flash=null;closeModal();render();
+      state=defaultState();recoveryRaw=null;restoreViewContext();closeModal();render();
     }
   };
 }
@@ -3950,7 +4019,7 @@ function openSettings(){
 /* ---------- toast ---------- */
 let toastTimer=null;
 function toast(msg){
-  const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show");
+  const el=document.getElementById("toast"); el.textContent=storageFailed&&!/保存でき|中止|失敗|書き出|保持|ありません|読み込めません/.test(msg)?msg+"（端末未保存）":msg; el.classList.add("show");
   clearTimeout(toastTimer); toastTimer=setTimeout(()=> el.classList.remove("show"),2200);
 }
 
@@ -4077,10 +4146,13 @@ function printPortfolio(){
  const notes=state.portfolioNotes[portfolioYear]||{};
  target.innerHTML=portfolioIncludeNotes?'<h3>年間の自己研修メモ</h3>'+[["goal","今年度の目標"],["learning","実践から学んだこと"],["next","次年度への一手"]].map(([k,v])=>'<h4>'+v+'</h4><p>'+esc(notes[k]||"（未記入）")+'</p>').join(""):"";
  target.hidden=!portfolioIncludeNotes;document.body.classList.add("printing-portfolio");
- try{window.print();}finally{document.body.classList.remove("printing-portfolio");target.hidden=true;target.innerHTML="";}
+ const clear=()=>{document.body.classList.remove("printing-portfolio");target.hidden=true;target.innerHTML="";portfolioIncludeNotes=false;const checkbox=document.getElementById("pf_include");if(checkbox)checkbox.checked=false;window.removeEventListener("afterprint",clear);};
+ window.addEventListener("afterprint",clear,{once:true});
+ try{window.print();}catch{clear();toast("印刷を開始できませんでした");}
 }
 
 /* ---------- init ---------- */
+bindStorageProtection();
 load();
 render();
 </script>

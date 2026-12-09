@@ -523,6 +523,53 @@ const server=http.createServer((req,res)=>{
   await searchPage.locator("[data-record-reset]").click();
   assert.equal(await searchPage.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem("sensei_egg_v1")).history).length),45);
   await searchContext.close();console.log("Full-history search, pagination and unchanged records passed");
+  // Browser-level data protection checks, using only synthetic values.
+  const qualityContext=await browser.newContext({viewport:{width:390,height:780},serviceWorkers:"block",acceptDownloads:true});
+  const a=await qualityContext.newPage(),other=await qualityContext.newPage();
+  for(const p of [a,other])await p.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
+  await a.goto(base);await a.locator('[data-act="start"]').click();
+  await a.locator('.action-primary').click();await a.locator('#intention').fill("FIRST_DRAFT");
+  await other.goto(base);await other.locator('#intention').fill("OTHER_TAB_NEWER");
+  await a.locator('#storage-warning').waitFor();
+  await a.locator('#intention').fill("UNSAVED_CONFLICT_DRAFT");
+  assert.equal(await other.evaluate(()=>JSON.parse(localStorage.getItem("sensei_egg_v1")).today.intention),"OTHER_TAB_NEWER");
+  const unsaved=a.waitForEvent("download");await a.locator('#storage-export-draft').click();
+  const conflictFile=await unsaved;assert.equal(JSON.parse(fs.readFileSync(await conflictFile.path(),"utf8")).today.intention,"UNSAVED_CONFLICT_DRAFT");
+  await a.reload();assert.equal(await a.locator('#intention').inputValue(),"OTHER_TAB_NEWER");
+  await other.close();
+  // Storage failures preserve in-memory edits and provide an explicit export.
+  await a.evaluate(()=>{window.__origSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==="sensei_egg_v1")throw new DOMException("test quota","QuotaExceededError");return window.__origSet.call(this,k,v);};});
+  await a.locator('#intention').fill("QUOTA_DRAFT");
+  await a.locator('#storage-warning').waitFor();
+  assert.equal(await a.evaluate(()=>JSON.parse(localStorage.getItem("sensei_egg_v1")).today.intention),"OTHER_TAB_NEWER");
+  const quota=a.waitForEvent("download");await a.locator('#storage-export-draft').click();const quotaFile=await quota;
+  assert.equal(JSON.parse(fs.readFileSync(await quotaFile.path(),"utf8")).today.intention,"QUOTA_DRAFT");
+  await a.evaluate(()=>{Storage.prototype.setItem=window.__origSet;});
+  await a.locator('#intention').fill("RECOVERED_SAVE");await a.locator('#storage-warning').waitFor({state:"hidden"});
+  // Ordinary browser print never shows private fields or modal contents.
+  await a.emulateMedia({media:"print"});
+  assert.equal(await a.locator('#print-safety-note').isVisible(),true);assert.equal(await a.locator('#app').isVisible(),false);
+  await a.pdf({path:path.join(out,"safe-default-print-390.pdf"),format:"A4",printBackground:true});
+  await a.emulateMedia({media:"screen"});
+  await a.locator('.brand-home').click();await a.locator('.action-card[data-tab="records"]').click();await a.locator('[data-tab="portfolio"]').click();
+  await a.locator('#pf_goal').fill("PRIVATE_PORTFOLIO_TEST");await a.evaluate(()=>{window.print=()=>{};});
+  await a.locator('[data-act="printPortfolio"]').click();
+  await a.emulateMedia({media:"print"});assert.equal(await a.locator('#portfolio-report').isVisible(),true);assert.equal(await a.locator('#portfolio-notes').count(),0);
+  assert.equal(await a.locator('.portfolio-notes').isVisible(),false);assert.ok(!(await a.locator('#portfolio-report').innerText()).includes("PRIVATE_PORTFOLIO_TEST"));
+  await a.emulateMedia({media:"screen"});await a.evaluate(()=>window.dispatchEvent(new Event("afterprint")));
+  await a.locator('#pf_include').check();a.once("dialog",d=>d.accept());await a.locator('[data-act="printPortfolio"]').click();
+  await a.emulateMedia({media:"print"});assert.match(await a.locator('#portfolio-print-notes').innerText(),/PRIVATE_PORTFOLIO_TEST/);
+  await a.emulateMedia({media:"screen"});await a.evaluate(()=>window.dispatchEvent(new Event("afterprint")));
+  assert.equal(await a.locator('#pf_include').isChecked(),false);assert.equal(await a.locator('#portfolio-print-notes').innerText(),"");
+  await a.emulateMedia({media:"print"});assert.equal(await a.locator('#app').isVisible(),false);await a.emulateMedia({media:"screen"});
+  // Restoring a full backup with a UTF-8 BOM must recover the selected month, not a previous filter.
+  const backup=await a.evaluate(()=>JSON.parse(localStorage.getItem("sensei_egg_v1")));
+  backup.tab="annual-training";backup.workspace={mode:"research",year:2027,month:"11"};backup.annualTraining.selectedYear=2027;
+  await a.locator('[data-act="settings"]').click();a.once("dialog",d=>d.accept());
+  await a.locator('#set_file').setInputFiles({name:"qa-backup.json",mimeType:"application/json",buffer:Buffer.from("\uFEFF"+JSON.stringify(backup))});
+  await a.locator('#annual-month-heading').waitFor();assert.match(await a.locator('#annual-month-heading').innerText(),/2027年11月/);
+  await a.reload();assert.match(await a.locator('#annual-month-heading').innerText(),/2027年11月/);
+  await qualityContext.close();console.log("Storage conflict, quota recovery, default-print privacy and backup restore passed");
   fs.writeFileSync(path.join(out,"layout-results.json"),JSON.stringify(checks,null,2));
   console.log(JSON.stringify(checks));
  }finally{await browser.close();server.close();}
