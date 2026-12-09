@@ -64,3 +64,16 @@ test("weekend policy is opt-in, prospective, and never marks completed dates",()
 test("rest data migrates from old backups and remains separate in portfolio",()=>{
  assert.equal(run("(()=>{const s=defaultState();delete s.restDays;delete s.restPolicy;const old=normalizeState(s);if(old.restPolicy.weekends||Object.keys(old.restDays).length)return false;s.restDays={'2026-12-05':'manual','2026-12-06':'weekend','2027-04-01':'manual'};s.restPolicy={weekends:true,since:'2026-12-05'};const a=normalizeState(s),p=portfolioSummary(a,2026);return p.totals.restDays===2&&p.totals.days===0&&p.totals.dailyXp===0&&portfolioCSV(p).includes('休息日数')&&a.restPolicy.weekends})()"),true);
 });
+
+test("collection goal survives migration and invalid values are rejected",()=>{
+ assert.equal(run("(()=>{const s=defaultState();delete s.collectionGoal;if(normalizeState(s).collectionGoal!=='')return false;s.collectionGoal='jugyo';if(normalizeState(s).collectionGoal!=='jugyo')return false;s.collectionGoal='__proto__';return normalizeState(s).collectionGoal===''})()"),true);
+});
+test("collection suggestions omit completed missions and other roles",()=>{
+ assert.equal(run("(()=>{const s=defaultState();s.profile.role='specialist';s.history['2026-12-01']={missions:[{id:'j1',done:true}]};s.today={date:'2026-12-09',phase:'active',missions:[{id:'j2',done:false}]};const ms=collectionSuggestions(s,'jugyo');return ms.length===3&&ms[0].id==='j2'&&ms.every(m=>m.id!=='j1'&&m.cat==='jugyo'&&(!m.role||m.role==='specialist'))})()"),true);
+});
+test("collection slot replacement preserves checked missions, notes, rest and completed days",()=>{
+ assert.equal(run("(()=>{const s=defaultState();s.collectionGoal='jugyo';s.today={date:'2026-12-09',phase:'active',pace:'light',focusId:'s1',missions:[{id:'n1',done:true},{id:'s1',done:false,note:''},{id:'g1',done:false,note:'keep'}],intention:'keep',kpt:{k:'draft'}};const id=collectionSuggestions(s,'jugyo')[0].id;if(collectionSlots(s,id).join(',')!=='1'||replaceCollectionMission(s,id,0)||replaceCollectionMission(s,id,2))return false;s.restDays['2026-12-09']='manual';if(replaceCollectionMission(s,id,1))return false;delete s.restDays['2026-12-09'];if(!replaceCollectionMission(s,id,1))return false;s.today.phase='done';return s.today.missions[0].done&&s.today.missions[2].note==='keep'&&s.today.focusId===id&&s.today.intention==='keep'&&s.today.kpt.k==='draft'&&!replaceCollectionMission(s,collectionSuggestions(s,'jugyo')[1].id,2)})()"),true);
+});
+test("mission encyclopedia search and completion filters retain all mission counts",()=>{
+ assert.equal(run("(()=>{const s=defaultState();s.history['2026-12-01']={missions:[{id:'j1',done:true}]};const all=zukanEntries(s);return all.length===MISSIONS.length+SEASONAL.length&&zukanEntries(s,'all','done').length===1&&zukanEntries(s,'all','todo').length===all.length-1&&zukanEntries(s,'seasonal').every(m=>m.season)&&zukanEntries(s,'all','all','___no_match___').length===0})()"),true);
+});
