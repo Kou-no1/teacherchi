@@ -406,6 +406,10 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
 .pwa-status{margin:0 0 5px;text-align:center}.pwa-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .pwa-actions button{min-height:48px;font-size:12px}.pwa-guide{padding:10px;border:1px solid var(--cta-border);border-radius:12px;background:#fff;line-height:1.6}
 @media print{.pwa-panel{display:none!important}}
+
+/* Flexible pace and protected rest days */
+.pace-card h2{font-size:16px;margin:0 0 4px}.pace-card p{font-size:12px;color:var(--ink-soft);margin:0 0 10px}.pace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pace-choice{display:flex;flex-direction:column;gap:4px;text-align:left;align-items:flex-start;min-height:76px;border:1px solid var(--cta-border);border-radius:12px;background:#fff;padding:8px;min-width:0;overflow-wrap:anywhere}.pace-choice b{font-size:14px;line-height:1.3}.pace-choice small,.pace-marker{font-size:11px;color:var(--ink-soft)}.pace-marker{margin-top:auto}.pace-choice.selected{background:#e7f1eb;border:2px solid var(--cta-primary);padding:7px}.pace-choice.selected .pace-marker{font-weight:700;color:#285d4b}.focus-picker{margin:8px 0}.focus-picker summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--cta-ink);font-weight:700;font-size:13px}.focus-picker button{display:block;width:100%;text-align:left;margin:4px 0}.focus-picker button[aria-pressed=true]{background:#e7f1eb;border-color:#285d4b}.rest-hero{text-align:center}.rest-pet{display:grid;place-items:center;height:105px}.rest-pet svg{max-width:100px;max-height:100px}.rest-hero h1{font-size:21px;color:var(--cta-ink)}.rest-hero p{font-size:14px;color:var(--ink-soft)}.rest-hero .btn{width:100%;margin-top:8px}.cal-cell.rest-cell{display:grid;place-items:center;background:#f2ecd9;border:1px solid #9c8053;color:#584c37;font-size:8px;font-weight:700;font-style:normal;line-height:1}.legend{flex-wrap:wrap}
+@media(max-width:375px){.pace-choice{padding:7px}.pace-choice.selected{padding:6px}.pace-choice b{font-size:13px}.pace-choice small{font-size:10px}.portfolio-table{font-size:10px}}
 </style>
 </head>
 <body>
@@ -757,7 +761,7 @@ function defaultState(){
     weekNotes:{},    // {"2026-W23": "来週の重点テキスト"}
     monthChecks:{},  // {"2026-04": {itemId:true,...}}
     monthNotes:{},   // {"2026-04": {review:"今月の所感", outlook:"翌月の見通し"}}
-    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, evolution:"base", portfolioNotes:{}, version:2
+    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, evolution:"base", portfolioNotes:{}, restDays:{}, restPolicy:{weekends:false,since:""}, version:2
   };
 }
 const isObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
@@ -772,7 +776,8 @@ function normalizeMissions(a){
 function normalizeKpt(k){return {k:str(k?.k),p:str(k?.p),t:str(k?.t)};}
 function normalizeDay(v){
  if(!isObj(v)||!validDate(v.date)||!["active","reflect","done"].includes(v.phase))throw Error("day");
- return {date:v.date,phase:v.phase,missions:normalizeMissions(v.missions),intention:str(v.intention,60),kpt:normalizeKpt(v.kpt),rating:nat(v.rating,5),gained:nat(v.gained),yaraka:str(v.yaraka),yarakaNext:str(v.yarakaNext)};
+ const missions=normalizeMissions(v.missions);
+ return {date:v.date,phase:v.phase,missions,intention:str(v.intention,60),kpt:normalizeKpt(v.kpt),rating:nat(v.rating,5),gained:nat(v.gained),yaraka:str(v.yaraka),yarakaNext:str(v.yarakaNext),pace:v.pace==="light"?"light":"normal",focusId:missions.some(m=>m.id===v.focusId)?v.focusId:""};
 }
 function normalizeState(v){
  if(!isObj(v)||!isObj(v.player)||typeof v.setup!=="boolean"||v.version>2)throw Error("backup format");
@@ -800,6 +805,8 @@ function normalizeState(v){
  for(const [key,on] of entries(v.practiceChecks))if(/^(FY\d{4}|M\d{4}-\d{2}|D\d{4}-\d{2}-\d{2}|W\d{4}-W\d{1,2}|R\d{4}-\d{2})\|\d+-\d+-\d+$/.test(key)&&on===true&&Object.hasOwn(PRACTICE_BY_ID,key.split("|")[1]))d.practiceChecks[key]=true;
  for(const [key,day] of entries(v.drafts))if(validDate(key)){const a=normalizeDay(day);if(a.date===key)d.drafts[key]=a;}
  for(const [key,n] of entries(v.portfolioNotes))if(/^\d{4}$/.test(key)&&isObj(n))d.portfolioNotes[key]={goal:str(n.goal),learning:str(n.learning),next:str(n.next)};
+ for(const [key,value] of entries(v.restDays))if(validDate(key)&&!Object.hasOwn(d.history,key)&&["manual","weekend"].includes(value))d.restDays[key]=value;
+ if(v.restPolicy?.weekends===true&&validDate(v.restPolicy.since))d.restPolicy={weekends:true,since:v.restPolicy.since};
  if(activeEvolution(d)!==d.evolution)d.evolution="base";
  return d;
 }
@@ -857,28 +864,77 @@ function recentMissionIds(){
 }
 
 /* ---------------------- daily rollover ---------------------- */
-function rollover(){
-  const t = todayStr();
-  if(state.today && state.today.date===t) return; // already today
-  if(state.today&&state.today.phase!=="done"&&(state.today.missions.some(m=>m.done)||state.today.intention||Object.values(state.today.kpt||{}).some(Boolean)||state.today.yaraka||state.today.yarakaNext||state.today.rating))state.drafts[state.today.date]=state.today;
-  let missions;
-  if(state.tomorrow && state.tomorrow.length && state.today && shift(state.today.date,1)===t) missions = state.tomorrow.map(m=>({id:m.id,done:false,note:""}));
-  else missions = generateMissions(t);
-  state.today = { date:t, phase:"active", missions, intention:"",
-                  kpt:{k:"",p:"",t:""}, rating:0, gained:0 };
-  state.tomorrow = null;
-  save();
+/* Rest days are not achievements or XP. Explicitly marked days can bridge a practice streak. */
+function isRestDay(s,date){return Object.hasOwn(s.restDays||{},date)&&!Object.hasOwn(s.history||{},date);}
+function hasDayDraft(day){return !!day&&(day.missions.some(m=>m.done)||day.intention||Object.values(day.kpt||{}).some(Boolean)||day.yaraka||day.yarakaNext||day.rating);}
+function scheduledRest(s,date){
+ const policy=s.restPolicy||{};
+ if(!policy.weekends||!validDate(policy.since)||date<policy.since||Object.hasOwn(s.history||{},date))return false;
+ const dow=new Date(date+"T12:00:00").getDay();return dow===0||dow===6;
 }
-
-/* effective streak (broken if a day was missed) */
+function markScheduledRests(s,previous,date){
+ if(!s.restPolicy?.weekends||!validDate(s.restPolicy.since))return;
+ // Walk forward only after the preference became effective; never invent earlier rest days.
+ const since=s.restPolicy.since,after=previous&&validDate(previous)?shift(previous,1):date;
+ let key=after>since?after:since;
+ // Limit imported extreme date ranges. Recent records remain available.
+ const limit=shift(date,-3660);if(key<limit)key=limit;
+ while(key<=date){if(scheduledRest(s,key)&&!isRestDay(s,key))s.restDays[key]="weekend";if(key===date)break;key=shift(key,1);}
+}
+function rollover(t=todayStr()){
+ if(state.today&&state.today.date===t)return;
+ const previous=state.today;
+ if(previous&&previous.phase!=="done"&&hasDayDraft(previous))state.drafts[previous.date]=previous;
+ markScheduledRests(state,previous?.date,t);
+ let missions;
+ if(state.tomorrow&&state.tomorrow.length&&previous&&shift(previous.date,1)===t)missions=state.tomorrow.map(m=>({id:m.id,done:false,note:""}));
+ else missions=generateMissions(t);
+ state.today={date:t,phase:"active",missions,intention:"",kpt:{k:"",p:"",t:""},rating:0,gained:0,pace:"normal",focusId:""};
+ state.tomorrow=null;
+ save();
+}
+function canBridgeStreak(s,from,to){
+ if(!validDate(from)||!validDate(to)||from>to)return false;
+ if(from===to)return true;
+ let d=shift(to,-1);
+ while(d>from){if(!isRestDay(s,d))return false;d=shift(d,-1);}
+ return d===from;
+}
 function effStreak(){
-  const ld = state.player.lastDone;
-  if(ld===todayStr() || ld===shift(todayStr(),-1)) return state.player.streak;
-  return 0;
+ const ld=state.player.lastDone;
+ return canBridgeStreak(state,ld,todayStr())?state.player.streak:0;
 }
-function isReturning(){
-  const ld = state.player.lastDone;
-  return ld && ld!==todayStr() && ld!==shift(todayStr(),-1);
+function isReturning(){const ld=state.player.lastDone;return !!ld&&!canBridgeStreak(state,ld,todayStr());}
+function focusMissionIndex(day){
+ const idx=day.missions.findIndex(m=>m.id===day.focusId);if(idx>=0)return idx;
+ const unfinished=day.missions.findIndex(m=>!m.done);return unfinished>=0?unfinished:0;
+}
+function visibleMissionIndices(day){
+ return day.pace==="light"?day.missions.map((m,i)=>i).filter(i=>i===focusMissionIndex(day)||day.missions[i].done):day.missions.map((m,i)=>i);
+}
+function changeTodayPace(mode){
+ const td=state.today;
+ if(!td||td.phase==="done"||Object.hasOwn(state.history,td.date))return false;
+ if(!["normal","light","rest"].includes(mode))return false;
+ if(mode==="rest"){state.restDays[td.date]="manual";return true;}
+ delete state.restDays[td.date];
+ td.pace=mode;
+ if(mode==="light")td.focusId=td.missions[focusMissionIndex(td)]?.id||"";
+ return true;
+}
+function setTodayPace(mode){
+ persistInputs();
+ if(!changeTodayPace(mode))return;
+ save();render();
+ toast(mode==="rest"?"今日は休息日にしました。記録や経験値はそのままです。":mode==="light"?"今日は1つに集中。ほかのミッションも残っています。":"通常の実践に戻しました。");
+}
+function renderPaceControls(td){
+ const mode=isRestDay(state,td.date)?"rest":td.pace==="light"?"light":"normal";
+ return '<section class="card pace-card"><h2>今日のペースを選ぶ</h2><p>忙しい日や休息日も、自分のペースで。実践の記録や経験値は減りません。</p><div class="pace-grid">'+[["normal","通常","すべて表示"],["light","1つに集中","ほかは保持"],["rest","お休み","記録を保ったまま休む"]].map(([key,name,desc])=>'<button type="button" class="pace-choice'+(key===mode?' selected':'')+'" data-pace="'+key+'" aria-pressed="'+(key===mode)+'"><b>'+name+'</b><small>'+desc+'</small><span class="pace-marker">'+(key===mode?"✓ 選択中":"選ぶ")+'</span></button>').join("")+'</div></section>';
+}
+function renderRest(){
+ const td=state.today;
+ return '<section class="card rest-hero"><div class="rest-pet" aria-hidden="true">'+petDisplay(state,"idle",5)+'</div><h1>今日はゆっくり休もう</h1><p>'+esc(fmtJP(td.date))+'｜休息日として記録しています。</p><p>ミッション・入力済みの振り返り・経験値・解放したすがたはそのまま。休息日のために新しい経験値は加算しません。</p><button class="btn primary" data-pace="normal">休息を解除して実践を再開する</button><button class="btn ghost" data-tab="home">ホームに戻る</button></section>'+renderPaceControls(td);
 }
 
 /* ---------------------- pixel creature renderer ---------------------- */
@@ -1032,11 +1088,12 @@ function renderHeader(){
 }
 function renderHome(){
  const p=state.player,td=state.today,done=td.missions.filter(m=>m.done).length,total=td.missions.length,req=xpReq(p.level),pct=Math.min(100,Math.round(p.xp/req*100));
- const action=td.phase==="done"?"明日の実践を準備する":td.phase==="reflect"?"振り返りの続きを書く":"今日の実践をチェックする";
- const status=td.phase==="done"?"今日の記録は完了":td.phase==="reflect"?"振り返りの途中":"今日 "+done+" / "+total+" 件達成";
- const preview=td.missions.map(m=>'<span class="preview-line"><span class="preview-check'+(m.done?' on':'')+'">'+(m.done?'✓':'□')+'</span><span>'+esc(getMission(m.id).t)+'</span></span>').join("");
+ const rest=isRestDay(state,td.date);
+ const action=rest?"今日の休息を確認する":td.phase==="done"?"明日の実践を準備する":td.phase==="reflect"?"振り返りの続きを書く":"今日の実践をチェックする";
+ const status=rest?"今日は休息日":td.phase==="done"?"今日の記録は完了":td.phase==="reflect"?"振り返りの途中":"今日 "+done+" / "+total+" 件達成";
+ const preview=rest?'<span class="preview-line">休息中も、今までの成長はそのまま。</span>':td.missions.map(m=>'<span class="preview-line"><span class="preview-check'+(m.done?' on':'')+'">'+(m.done?'✓':'□')+'</span><span>'+esc(getMission(m.id).t)+'</span></span>').join("");
  return '<section class="home-lead"><div><p class="home-kicker">'+esc(fmtJP(td.date))+'｜小さな実践を、確かな成長へ</p><h1>今日の一歩を記録しよう</h1><p class="home-copy">先生自身のための、毎日使える成長手帳。</p></div><div class="home-pet" aria-hidden="true">'+petDisplay(state,currentMood(),4)+'</div></section>'
- +'<button class="action-card action-primary" data-tab="today"><span class="action-title">'+action+' <span aria-hidden="true">→</span></span><span class="action-desc">'+status+' · '+(td.phase==="done"?"明日に向けたミッションを選ぶ":td.phase==="reflect"?"よかったこと・次の一手を残す":"できた実践を選び、振り返りへ進む")+'</span><span class="action-preview mission-preview" aria-hidden="true">'+preview+'</span></button>'
+ +'<button class="action-card action-primary" data-tab="today"><span class="action-title">'+action+' <span aria-hidden="true">→</span></span><span class="action-desc">'+status+' · '+(rest?"休息の確認・必要なときに再開":td.phase==="done"?"明日に向けたミッションを選ぶ":td.phase==="reflect"?"よかったこと・次の一手を残す":"できた実践を選び、振り返りへ進む")+'</span><span class="action-preview mission-preview" aria-hidden="true">'+preview+'</span></button>'
  +'<section class="home-links" aria-label="目的から選ぶ">'+renderQuickActions()+'</section>'
  +'<section class="card pet-status"><div><b>'+esc(p.name)+' · Lv.'+p.level+'</b><small>'+evolutionName(state)+'｜累計 '+p.totalXp+' XP</small><div class="day-track"><i style="width:'+pct+'%"></i></div><small>次のレベルまで '+(req-p.xp)+' XP</small></div><span class="pet-days">'+p.daysDone+'<small>記録日数</small></span></section>';
 }
@@ -1047,6 +1104,7 @@ function tabBtn(id,ico,lab){
 /* ---------- TODAY (PDCA) ---------- */
 function renderToday(){
   const td=state.today;
+  if(isRestDay(state,td.date))return renderRest();
   if(td.phase==="active") return renderActive();
   if(td.phase==="reflect") return renderReflect();
   return renderDone();
@@ -1103,15 +1161,18 @@ function missionCard(m, opts){
 function renderActive(){
   const td=state.today;
   const done=td.missions.filter(m=>m.done).length, tot=td.missions.length;
-  let cards = td.missions.map((m,i)=> missionCard(m,{checkable:true,idx:i})).join('');
+  let cards = visibleMissionIndices(td).map(i=>missionCard(td.missions[i],{checkable:true,idx:i})).join('');
+  const light=td.pace==='light';
+  const selector=light?'<details class="focus-picker"><summary>集中するミッションを変える</summary>'+td.missions.map((m,i)=>'<button type="button" class="btn ghost" data-focus-mission="'+i+'" aria-pressed="'+(i===focusMissionIndex(td))+'">'+(i===focusMissionIndex(td)?'✓ ':'')+esc(getMission(m.id).t)+'</button>').join('')+'</details><p class="note">ほかの実践は非表示なだけです。達成済みの実践は表示し、通常に戻せば全部確認できます。経験値は実際の達成分で計算します。</p>':'';
   let dots=''; for(let i=0;i<tot;i++) dots+='<i class="'+(i<done?'on':'')+'"></i>';
   const ret = isReturning()? '<div class="evo" style="margin:0 0 13px;background:#FBF4E6;border-color:#F0DBB0;color:#9a7320">🌤️ おかえりなさい。あいだが空いても大丈夫。今日できるぶんから、また始めましょう。</div>':'';
   return ret
   + '<div class="card day-overview"><div class="day-label">'+esc(fmtJP(td.date))+' の小さな一歩</div><div class="day-count"><b>'+done+'</b> / '+tot+' 達成</div><div class="day-track"><i style="width:'+Math.round(done/tot*100)+'%"></i></div><p>全部できなくても大丈夫。できることから始めよう。</p></div>'
+  + renderPaceControls(td)
   + '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--indigo)">P</span><h2>今日のミッション</h2><span class="sub">Plan / 計画</span></div>'
   +   '<p class="profile-summary">'+esc(profileLabel(state.profile))+' <button class="text-link" data-act="settings">育成設定を変更</button></p>'
-  +   cards
+  +   selector+cards
   +   '<div class="controls"><button class="btn ghost" data-act="reroll">ミッションを引き直す</button></div>'
   +   '<div class="field"><label>今日のひとこと目標（任意）</label>'
   +     '<input id="intention" value="'+esc(td.intention)+'" placeholder="例：一人一人と目を合わせて挨拶する" maxlength="60"></div>'
@@ -1207,7 +1268,8 @@ function renderRecords(){
       let cls=''; if(dt>today) cls='style="visibility:hidden"';
       let tier='';
       if(h){ const x=h.xp||0; tier = x>=61?'t3':x>=31?'t2':'t1'; }
-      cells+='<div class="cal-cell '+tier+'" '+cls+' title="'+key+(h?' / +'+(h.xp||0)+'xp':'')+'"></div>';
+      else if(isRestDay(state,key))tier="rest-cell";
+      cells+='<div class="cal-cell '+tier+'" '+cls+' title="'+key+(h?' / +'+(h.xp||0)+'xp':tier==="rest-cell"?" / 休息日":"")+'">'+(tier==="rest-cell"?"休":"")+'</div>';
     }
     cols+='<div class="cal-col">'+cells+'</div>';
   }
@@ -1237,14 +1299,14 @@ function renderRecords(){
     }).join('');
   }
   return '<section class="card portfolio-entry"><h2>年間ポートフォリオ</h2><p>4月から3月の実践・6分野の経験・月別の記録を一つのレポートに整理できます。</p><button class="btn primary" data-tab="portfolio">年間の成長レポートを見る →</button></section><div class="streakrow">'
-  +   '<div class="stat-box"><div class="n">'+es+'</div><div class="l">連続記録（日）</div></div>'
-  +   '<div class="stat-box"><div class="n">'+p.bestStreak+'</div><div class="l">最高連続</div></div>'
+  +   '<div class="stat-box"><div class="n">'+es+'</div><div class="l">実践の連続（日）</div></div>'
+  +   '<div class="stat-box"><div class="n">'+p.bestStreak+'</div><div class="l">最高連続（休息日を除く）</div></div>'
   +   '<div class="stat-box"><div class="n">'+p.daysDone+'</div><div class="l">記録した日</div></div>'
   + '</div>'
   + '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--sprout)">🔥</span><h2>あゆみカレンダー</h2><span class="sub">直近12週間</span></div>'
   +   '<div class="cal">'+cols+'</div>'
-  +   '<div class="legend">すくない <i class="cal-cell"></i><i class="cal-cell t1"></i><i class="cal-cell t2"></i><i class="cal-cell t3"></i> たくさん</div>'
+  +   '<div class="legend">すくない <i class="cal-cell"></i><i class="cal-cell t1"></i><i class="cal-cell t2"></i><i class="cal-cell t3"></i> たくさん <i class="cal-cell rest-cell">休</i> 休息日</div>'
   + '</div>'
   + renderWeeklyReview()
   + renderDrafts()
@@ -1582,6 +1644,8 @@ function bind(){
   app.querySelectorAll("input:not([type=checkbox]),textarea").forEach(el=>el.addEventListener("input",persistInputs));
   bindPractice();
   bindPortfolio();
+  app.querySelectorAll("[data-pace]").forEach(b=>b.onclick=()=>setTodayPace(b.dataset.pace));
+  app.querySelectorAll("[data-focus-mission]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.focusMission),m=state.today.missions[i];if(!m)return;persistInputs();state.today.focusId=m.id;save();render();});
   app.querySelectorAll("[data-evolution]").forEach(b=>b.onclick=()=>{const key=b.dataset.evolution;if(key!=="base"&&(!Object.hasOwn(EVOLUTIONS,key)||evolutionProgress(state)[key]<EVOLUTION_GOAL))return;state.evolution=key;save();render();toast("先生っちのすがたを変更しました");});
   const map={
     settings:()=>{persistInputs();openSettings();}, reroll:rerollToday, goReflect:goReflect, backActive:()=>{ persistInputs(); state.today.phase="active"; save(); render(); },
@@ -1699,6 +1763,7 @@ function goReflect(){ saveActiveInputs(); state.today.phase="reflect"; save(); r
 function commitDay(){
   persistInputs();
   const td=state.today, p=state.player;
+  if(isRestDay(state,td.date)){toast("休息を解除してから記録してください");return;}
   if(td.phase==="done"||Object.hasOwn(state.history,td.date)){toast("この日は記録済みです");return;}
   const doneM = td.missions.filter(m=>m.done);
   if(doneM.length===0 && !td.kpt.k && !td.kpt.p && !td.kpt.t){
@@ -1717,7 +1782,7 @@ function commitDay(){
   if((td.yaraka||"").trim()&&(td.yarakaNext||"").trim()){ reflBonus+=5; lines.push(["やらかし記録 ボーナス",5]); }
   // streak (effective)
   let es = effStreak();
-  const willStreak = (p.lastDone===shift(td.date,-1)) ? es+1 : (p.lastDone===td.date? es : 1);
+  const willStreak=canBridgeStreak(state,p.lastDone,td.date)?(p.lastDone===td.date?es:es+1):1;
   let streakBonus = Math.min(willStreak,10)*2;
   if(streakBonus>0){ lines.push(["連続"+willStreak+"日 ボーナス", streakBonus]); }
   const gained = base+bonus+reflBonus+streakBonus;
@@ -1826,6 +1891,7 @@ function openSettings(){
     + '<div class="field"><label>育てるコの名前</label><input id="set_name" value="'+esc(p.name)+'" maxlength="12"></div>'
     + '<div class="field"><label>あなたの名前（任意・記録用）</label><input id="set_teacher" value="'+esc(p.teacher||"")+'" maxlength="20" placeholder="未設定でもOK"></div>'
     + profileFields(profile,school,true)
+    + '<div class="field"><label class="privacy-opt"><input type="checkbox" id="set_weekend_rest" '+(state.restPolicy.weekends?"checked":"")+'> 土日を自動で休息日にする</label><p class="note">設定の翌日から適用。土日以外の祝日・勤務日は自動判定しません。休息日はいつでも解除できます。</p></div>'
     + '<p class="note">現在のミッションと記録は残ります。新しい設定は次回の生成に反映されます。</p>'
     + '<button class="btn primary" style="margin-top:14px" id="set_save">保存する</button>'
     + '<div style="border-top:1px solid var(--line);margin:18px 0 14px"></div>'
@@ -1843,6 +1909,8 @@ function openSettings(){
     state.player.name=(document.getElementById("set_name").value||"たまちゃん").trim()||"たまちゃん";
     state.player.teacher=document.getElementById("set_teacher").value.trim();
     state.player.schoolType=school;state.profile=normalizeProfile(profile);
+    const weekends=document.getElementById("set_weekend_rest").checked;
+    if(weekends!==state.restPolicy.weekends)state.restPolicy={weekends,since:weekends?shift(todayStr(),1):""};
     save(); closeModal(); render(); toast("保存しました");
   };
   document.getElementById("set_export").onclick=()=>{persistInputs();downloadBackup(JSON.stringify(state,null,2),"teacherchi-backup-"+todayStr()+".json");};
@@ -1933,13 +2001,13 @@ let portfolioYear=null,portfolioIncludeNotes=false;
 function fiscalMonths(year){return Array.from({length:12},(_,i)=>String(year+(i>=9?1:0))+"-"+String((i+3)%12+1).padStart(2,"0"));}
 function portfolioYears(s,date=todayStr()){
  const current=practiceYear(date),keys=[current];
- for(const d of Object.keys(s.history||{}))if(validDate(d)&&practiceYear(d)<=current)keys.push(practiceYear(d));
+ for(const d of [...Object.keys(s.history||{}),...Object.keys(s.restDays||{})])if(validDate(d)&&practiceYear(d)<=current)keys.push(practiceYear(d));
  for(const map of [s.monthChecks,s.monthNotes])for(const m of Object.keys(map||{}))if(validMonth(m)&&practiceYear(m+"-01")<=current)keys.push(practiceYear(m+"-01"));
  for(const y of Object.keys(s.portfolioNotes||{}))if(/^\d{4}$/.test(y)&&Number(y)<=current)keys.push(Number(y));
  return [...new Set(keys)].sort((a,b)=>b-a);
 }
 function portfolioSummary(s,year){
- const keys=fiscalMonths(year),months=keys.map(key=>({key,days:0,completed:0,planned:0,dailyXp:0,monthDone:0,monthTotal:monthData(key).items.length,monthXp:0,bonusXp:0,reflections:0}));
+ const keys=fiscalMonths(year),months=keys.map(key=>({key,days:0,restDays:0,completed:0,planned:0,dailyXp:0,monthDone:0,monthTotal:monthData(key).items.length,monthXp:0,bonusXp:0,reflections:0}));
  const byKey=Object.fromEntries(months.map(m=>[m.key,m])),cats=Object.fromEntries(ORDER.map(c=>[c,0]));
  for(const [date,h] of Object.entries(s.history||{})){
   const m=byKey[date.slice(0,7)];if(!m)continue;
@@ -1947,17 +2015,18 @@ function portfolioSummary(s,year){
   if(Object.values(h.kpt||{}).some(x=>typeof x==="string"&&x.trim()))m.reflections++;
   for(const x of h.missions||[]){const d=getMission(x.id);if(x.done&&d){m.completed++;cats[d.cat]+=XP[d.lv];}}
  }
+ for(const date of Object.keys(s.restDays||{}))if(isRestDay(s,date)&&byKey[date.slice(0,7)])byKey[date.slice(0,7)].restDays++;
  for(const m of months){
   const checks=s.monthChecks?.[m.key]||{};
   for(const it of monthData(m.key).items)if(checks[it.id]===true){m.monthDone++;m.monthXp+=XP[it.lv];cats[it.cat]+=XP[it.lv];}
   if(s.monthBonus?.[m.key]===true)m.bonusXp=40;
  }
- const totals=months.reduce((a,m)=>{for(const k of Object.keys(a))a[k]+=m[k];return a;},{days:0,completed:0,planned:0,dailyXp:0,monthDone:0,monthTotal:0,monthXp:0,bonusXp:0,reflections:0});
+ const totals=months.reduce((a,m)=>{for(const k of Object.keys(a))a[k]+=m[k];return a;},{days:0,restDays:0,completed:0,planned:0,dailyXp:0,monthDone:0,monthTotal:0,monthXp:0,bonusXp:0,reflections:0});
  return {year,months,cats,totals};
 }
 function portfolioCSV(summary){
- const lines=[["年度","年月","記録日数","完了ミッション","提示ミッション","振り返り日数","日次XP","月次チェック完了","月次チェック項目数","月次項目XP","月次達成ボーナスXP"]];
- for(const m of summary.months)lines.push([summary.year,m.key,m.days,m.completed,m.planned,m.reflections,m.dailyXp,m.monthDone,m.monthTotal,m.monthXp,m.bonusXp]);
+ const lines=[["年度","年月","記録日数","休息日数","完了ミッション","提示ミッション","振り返り日数","日次XP","月次チェック完了","月次チェック項目数","月次項目XP","月次達成ボーナスXP"]];
+ for(const m of summary.months)lines.push([summary.year,m.key,m.days,m.restDays,m.completed,m.planned,m.reflections,m.dailyXp,m.monthDone,m.monthTotal,m.monthXp,m.bonusXp]);
  return "\uFEFF"+lines.map(row=>row.join(",")).join("\r\n");
 }
 function renderPortfolio(){
@@ -1965,13 +2034,13 @@ function renderPortfolio(){
  const p=portfolioSummary(state,year),t=p.totals,notes=state.portfolioNotes[year]||{};
  const max=Math.max(1,...Object.values(p.cats));
  const bars=ORDER.map(c=>'<div class="portfolio-bar"><b>'+CATS[c].label+'</b><span class="preview-meter"><i style="width:'+Math.round(p.cats[c]/max*100)+'%"></i></span><span>'+p.cats[c]+' XP</span></div>').join("");
- const rows=p.months.map(m=>'<tr><th scope="row">'+m.key.slice(5)+'月</th><td>'+m.days+'</td><td>'+m.completed+' / '+m.planned+'</td><td>'+m.reflections+'</td><td>'+m.monthDone+' / '+m.monthTotal+'</td><td>'+(m.dailyXp+m.monthXp+m.bonusXp)+'</td></tr>').join("");
+ const rows=p.months.map(m=>'<tr><th scope="row">'+m.key.slice(5)+'月</th><td>'+m.days+'</td><td>'+m.restDays+'</td><td>'+m.completed+' / '+m.planned+'</td><td>'+m.reflections+'</td><td>'+m.monthDone+' / '+m.monthTotal+'</td><td>'+(m.dailyXp+m.monthXp+m.bonusXp)+'</td></tr>').join("");
  const notesHtml=[["goal","今年度の目標"],["learning","実践から学んだこと"],["next","次年度への一手"]].map(([key,label])=>'<div class="field"><label for="pf_'+key+'">'+label+'</label><textarea id="pf_'+key+'" rows="3" maxlength="10000">'+esc(notes[key]||"")+'</textarea></div>').join("");
  return '<section class="card portfolio-controls"><button class="btn ghost" data-tab="records">← 記録に戻る</button><h1>年間成長ポートフォリオ</h1><p>記録を集めて、実践から次の一歩を考える。データはこの端末内で集計します。</p><div class="practice-filters" aria-label="年度を選ぶ">'+years.map(y=>'<button type="button" data-portfolio-year="'+y+'" aria-pressed="'+(y===year)+'" class="'+(y===year?'on':'')+'">'+y+'年度</button>').join("")+'</div><div class="controls portfolio-actions"><button class="btn primary" data-act="printPortfolio">印刷・PDF保存する</button><button class="btn ghost" data-act="exportPortfolio">月別集計CSVを書き出す</button></div><label class="privacy-opt"><input id="pf_include" type="checkbox" '+(portfolioIncludeNotes?'checked':'')+'> 年間の自由記述も印刷に含める（任意）</label><p class="note">初期設定は数値のみ。児童・保護者・同僚などを特定する情報を含めないでください。CSVは数値集計のみです。</p></section>'
  +'<article id="portfolio-report" class="card portfolio-report"><h2>'+year+'年度 教師の実践レポート</h2><p>'+year+'年4月〜'+(year+1)+'年3月｜自己研修用・匿名集計</p>'
- +'<div class="portfolio-metrics">'+[["記録日数",t.days+"日"],["達成した実践",t.completed+"件"],["振り返り",t.reflections+"日"],["月次実践",t.monthDone+" / "+t.monthTotal]].map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join("")+'</div>'
+ +'<div class="portfolio-metrics">'+[["記録日数",t.days+"日"],["休息日数",t.restDays+"日"],["達成した実践",t.completed+"件"],["振り返り",t.reflections+"日"],["月次実践",t.monthDone+" / "+t.monthTotal]].map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join("")+'</div>'
  +'<h3>6分野の実践経験値</h3>'+bars+'<p class="note">日次ミッションと月次項目のXP。振り返り・連続記録・月次達成ボーナスは分野別集計に含みません。</p>'
- +'<h3>月ごとの歩み</h3><div class="portfolio-table-wrap"><table class="portfolio-table"><thead><tr><th>月</th><th>記録日</th><th>実践<br>達成/提示</th><th>振り返り日</th><th>月次<br>達成/全項目</th><th>XP</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="note">期間内の累計XP：'+(t.dailyXp+t.monthXp+t.bonusXp)+'。年度集計の数値はアプリ内記録のみで、教員評価・人事評価に使用するものではありません。</p><section id="portfolio-print-notes" hidden></section></article>'
+ +'<h3>月ごとの歩み</h3><div class="portfolio-table-wrap"><table class="portfolio-table"><thead><tr><th>月</th><th>記録日</th><th>休息日</th><th>実践<br>達成/提示</th><th>振り返り日</th><th>月次<br>達成/全項目</th><th>XP</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="note">期間内の累計XP：'+(t.dailyXp+t.monthXp+t.bonusXp)+'。年度集計の数値はアプリ内記録のみで、教員評価・人事評価に使用するものではありません。</p><section id="portfolio-print-notes" hidden></section></article>'
  +'<section class="card portfolio-notes"><h2>今年度の自己研修メモ</h2><p class="note">入力するたび自動保存。個人情報は記録しないでください。</p>'+notesHtml+'</section>';
 }
 function persistPortfolioNotes(){

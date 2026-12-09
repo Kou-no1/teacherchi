@@ -51,3 +51,16 @@ test("portfolio CSV only contains numeric aggregate data, no free notes or names
 test("report rendering provides print, CSV and memo controls without including names",()=>{
  assert.equal(run("(()=>{state=defaultState();state.setup=true;state.player.name='SECRET_NAME';const html=renderPortfolio();return html.includes('年間成長ポートフォリオ')&&html.includes('printPortfolio')&&html.includes('exportPortfolio')&&html.includes('pf_goal')&&html.includes('portfolio-report')&&!html.includes('SECRET_NAME')})()"),true);
 });
+
+test("light pace preserves all mission IDs, checked states, and draft fields",()=>{
+ assert.equal(run("(()=>{state=defaultState();state.today={date:'2026-12-09',phase:'active',missions:[{id:'j1',done:true},{id:'j2',done:false},{id:'j3',done:false}],intention:'keep',kpt:{k:'draft'}};const before=JSON.stringify(state.today.missions);if(!changeTodayPace('light'))return false;const list=visibleMissionIndices(state.today);changeTodayPace('rest');if(!isRestDay(state,'2026-12-09'))return false;changeTodayPace('normal');return JSON.stringify(state.today.missions)===before&&list.length===2&&state.today.intention==='keep'&&state.today.kpt.k==='draft'&&!isRestDay(state,'2026-12-09')})()"),true);
+});
+test("rest bridges recorded days without incrementing XP or record count",()=>{
+ assert.equal(run("(()=>{const s=defaultState();s.player.totalXp=100;s.player.daysDone=7;s.restDays={'2026-12-05':'manual','2026-12-06':'weekend'};return canBridgeStreak(s,'2026-12-04','2026-12-07')&&!canBridgeStreak(s,'2026-12-04','2026-12-08')&&s.player.totalXp===100&&s.player.daysDone===7})()"),true);
+});
+test("weekend policy is opt-in, prospective, and never marks completed dates",()=>{
+ assert.equal(run("(()=>{const s=defaultState();s.restPolicy={weekends:true,since:'2026-12-05'};s.history['2026-12-06']={missions:[]};markScheduledRests(s,'2026-12-03','2026-12-07');return s.restDays['2026-12-05']==='weekend'&&!s.restDays['2026-12-06']&&!s.restDays['2026-12-04']&&!s.restDays['2026-11-29']})()"),true);
+});
+test("rest data migrates from old backups and remains separate in portfolio",()=>{
+ assert.equal(run("(()=>{const s=defaultState();delete s.restDays;delete s.restPolicy;const old=normalizeState(s);if(old.restPolicy.weekends||Object.keys(old.restDays).length)return false;s.restDays={'2026-12-05':'manual','2026-12-06':'weekend','2027-04-01':'manual'};s.restPolicy={weekends:true,since:'2026-12-05'};const a=normalizeState(s),p=portfolioSummary(a,2026);return p.totals.restDays===2&&p.totals.days===0&&p.totals.dailyXp===0&&portfolioCSV(p).includes('休息日数')&&a.restPolicy.weekends})()"),true);
+});
