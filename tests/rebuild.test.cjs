@@ -244,3 +244,18 @@ test("all explicit print paths use allowed classes while ordinary printing hides
  assert.ok(html.includes('#print-safety-note'));
  assert.ok(html.includes('body:not(:is(.printing-portfolio,.printing-program-report,.printing-program-card,.printing-annual-plan,.printing-meeting-agenda,.printing-meeting-worksheet,.printing-research-observation,.printing-research-discussion,.printing-research-summary)) #app{display:none!important}'));
 });
+
+test("first-run mode selection uses one shared save and never requires profile setup",()=>{
+ assert.ok(html.includes('data-act="start-research"'));
+ assert.ok(html.includes('startWorkspace("research")')&&html.includes('startWorkspace("personal")'));
+ assert.equal(run("(()=>{const s=defaultState();s.setup=true;const before=JSON.stringify(s.profile);return setWorkspaceMode(s,'research')&&s.tab==='home'&&s.workspace.mode==='research'&&JSON.stringify(s.profile)===before})()"),true);
+});
+test("modal paths use one shared keyboard and background-inert implementation",()=>{
+ assert.ok(html.includes('function activateModal(')&&html.includes('function modalFocusable(')&&html.includes('node.inert=on'));
+ assert.ok(html.includes('sheet.setAttribute("aria-modal","true")'));
+ assert.ok(html.includes('activateModal(focusFilter?')&&html.includes('const close=document.getElementById("pclose");close.onclick=closeModal;activateModal()'));
+});
+
+test("modal tab traversal handles collapsed details and native summary elements",()=>{
+ assert.ok(html.includes('ancestor.tagName==="DETAILS"&&!ancestor.open')&&html.includes('el.tagName==="SUMMARY"')&&html.includes('items[nextIndex].focus()'));
+});

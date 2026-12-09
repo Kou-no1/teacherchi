@@ -512,6 +512,11 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
  body:not(:is(.printing-portfolio,.printing-program-report,.printing-program-card,.printing-annual-plan,.printing-meeting-agenda,.printing-meeting-worksheet,.printing-research-observation,.printing-research-discussion,.printing-research-summary)) #print-safety-note{display:block!important;color:#111;background:#fff;padding:12mm;font-size:12pt;line-height:1.6}
  #print-safety-note h1{font-size:18pt;margin:0 0 6mm}
 }
+
+/* Onboarding, keyboard focus, and readable mobile form controls. */
+.setup-starts{display:grid;gap:8px;margin-top:16px}.setup-starts .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;white-space:normal;width:100%;min-height:68px;padding:12px 16px}.setup-starts .btn span{font-size:16px;font-weight:800}.setup-starts .btn small{font-size:12px;line-height:1.5;font-weight:500}.setup-starts .btn.primary small{color:#edf5ef}.setup-research{border-color:#8fae9f!important}.setup-research small{color:var(--ink-soft)}
+body.modal-open{overflow:hidden}.sheet{overscroll-behavior:contain}.sheet-close{min-height:48px;min-width:64px;z-index:2}.sheet :is(button,summary,input,textarea,select,a):focus-visible,.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--cta-focus);outline-offset:2px}.sheet .cat-filter button{min-height:48px}.sheet .pick{min-height:52px}.sheet .pick.cur{border-width:2px}.field input:not([type=checkbox]):not([type=radio]):not([type=file]),.field textarea{font-size:16px}
+@media(max-width:520px){.sheet{max-height:88vh;max-height:88dvh}.setup-starts .btn{padding:12px}.setup-starts .btn span{font-size:15px}}
 </style>
 </head>
 <body>
@@ -848,7 +853,7 @@ function openCollectionPicker(id){
  const slots=collectionSlots(state,id),m=getMission(id);
  if(!slots.length||!m){toast("今は入れ替えできる実践がありません");return;}
  modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="quest-dialog-title"><button class="sheet-close" id="pclose">とじる</button><h3 id="quest-dialog-title">入れ替える実践を選ぶ</h3><p class="desc">新しい実践：'+esc(m.t)+'</p><p class="note">達成済みの実践や記録は変更しません。選んだ1件だけを入れ替えます。</p>'+slots.map(i=>'<button type="button" class="pick" data-quest-swap="'+i+'"><span class="ptext">'+esc(getMission(state.today.missions[i].id).t)+'</span><span> → 入れ替え</span></button>').join("")+'</div></div>';
- const close=document.getElementById("pclose");close.onclick=closeModal;close.focus();
+ const close=document.getElementById("pclose");close.onclick=closeModal;activateModal();
  document.getElementById("scrim").onclick=e=>{if(e.target.id==="scrim")closeModal();};
  modalRoot.querySelectorAll("[data-quest-swap]").forEach(btn=>btn.onclick=()=>{
   if(state.today?.date!==todayStr()||!replaceCollectionMission(state,id,Number(btn.dataset.questSwap))){closeModal();render();toast("入れ替えできませんでした");return;}
@@ -2056,8 +2061,8 @@ function renderThemeEdit(course,m){
  return '<details class="custom-form template-edit"><summary>実践前のテーマ内容を編集する</summary><form id="custom-edit-form"><div class="field"><label>分野</label><div class="practice-filters custom-category">'+ORDER.map(c=>'<label><input type="radio" name="edit-category" value="'+c+'"'+(c===m.cat?' checked':'')+'> '+esc(CATS[c].label)+'</label>').join("")+'</div></div><div class="field"><label for="edit-theme-title">テーマ名</label><input id="edit-theme-title" required maxlength="100" value="'+esc(m.title)+'"></div><div class="field"><label for="edit-theme-action">実践すること</label><textarea id="edit-theme-action" required maxlength="800" rows="3">'+esc(m.action)+'</textarea></div><div class="field"><label for="edit-theme-question">振り返りの問い</label><textarea id="edit-theme-question" maxlength="500" rows="2">'+esc(m.reflection)+'</textarea></div><button class="btn primary" type="submit">テーマ内容を保存する</button></form></details>';
 }
 function showTemplatePreview(value,mode){
- const template=validateTrainingTemplate(value),training=state.customTraining,importing=mode==="import"||mode==="library",trigger=document.activeElement;
- const close=()=>{closeModal();if(trigger?.isConnected)trigger.focus({preventScroll:true});};
+ const template=validateTrainingTemplate(value),training=state.customTraining,importing=mode==="import"||mode==="library";
+ const close=()=>closeModal();
  const full=training.courses.length>=CUSTOM_MAX_COURSES;
  modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet template-dialog" role="dialog" aria-modal="true" aria-labelledby="template-heading" tabindex="-1"><button class="sheet-close" id="pclose" type="button">とじる</button><h3 id="template-heading">'+(importing?'取り込む研修コースを確認':'配布する研修内容を確認')+'</h3><p class="template-preview-title">'+esc(template.title)+'</p><p class="custom-goal">'+esc(template.goal)+'</p><p class="note">'+template.themes.length+' テーマ。'+(importing?'新しいコースとして追加します。':'研修内容だけを書き出します。気づき・次の一手・完了状態・日付・氏名は含みません。')+'</p><div class="template-preview-list">'+template.themes.map((m,i)=>'<details class="custom-form"><summary>'+String(i+1).padStart(2,"0")+'｜'+esc(m.title)+'</summary><p class="note">'+esc(CATS[m.cat].label)+'</p><p class="template-text">'+esc(m.action)+'</p>'+(m.reflection?'<p class="template-text"><b>振り返り：</b>'+esc(m.reflection)+'</p>':'')+'</details>').join("")+'</div><p class="note">学校名・児童・保護者・同僚を特定する情報を定義文に含めないでください。</p><label class="privacy-opt template-confirm"><input type="checkbox" id="template-confirm">研修内容に個人を特定する情報がないことを確認しました</label><button class="btn primary" id="template-apply" disabled>'+(importing?'新しいコースとして追加する':'テンプレートJSONを書き出す')+'</button>'+(importing&&full?'<p class="note">コース上限のため追加できません。</p>':'')+(importing?'<button class="btn ghost template-import-button" id="template-save-copy" disabled>配布用JSONだけ保存する</button>':'')+'</div></div>';
  const sheet=modalRoot.querySelector(".template-dialog"),check=document.getElementById("template-confirm"),apply=document.getElementById("template-apply"),cancel=document.getElementById("pclose");
@@ -2065,14 +2070,6 @@ function showTemplatePreview(value,mode){
  const copy=document.getElementById("template-save-copy");
  check.onchange=()=>{apply.disabled=!check.checked||(importing&&full);if(copy)copy.disabled=!check.checked;};
  if(copy)copy.onclick=()=>{if(!check.checked)return;downloadBackup(JSON.stringify(template,null,2),"teacherchi-course-template.json");close();toast("研修内容のみを書き出しました");};
- sheet.onkeydown=e=>{
-  if(e.key==="Escape"){e.preventDefault();close();return;}
-  if(e.key!=="Tab")return;
-  const items=[...sheet.querySelectorAll('button:not([disabled]),input:not([disabled]),summary,[href]')].filter(x=>x.getClientRects().length);
-  if(!items.length)return;const first=items[0],last=items[items.length-1];
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
- };
  apply.onclick=()=>{
   if(!check.checked||state.customTraining!==training||importing&&full)return;
   if(importing){
@@ -2083,7 +2080,7 @@ function showTemplatePreview(value,mode){
    close();render();document.getElementById("main-view")?.focus({preventScroll:true});toast("新しい研修コースを追加しました");
   }else{downloadBackup(JSON.stringify(template,null,2),"teacherchi-course-template.json");close();toast("研修内容のみを書き出しました");}
  };
- cancel.focus();
+ activateModal();
 }
 function bindTrainingTemplates(){
  if(state.tab!=="custom-program")return;
@@ -3231,16 +3228,16 @@ function renderReflect(){
   return '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--ember)">C</span><h2>今日のふりかえり</h2><span class="sub">Check / 評価</span></div>'
   +   '<div class="log-kpt" style="margin-top:0">'+recap+'</div>'
-  +   '<div class="field"><label>✅ よくできたこと（Keep）</label><textarea id="k_k" rows="2" placeholder="うまくいったこと・続けたいこと">'+esc(k.k)+'</textarea></div>'
-  +   '<div class="field"><label>🤔 むずかしかったこと（Problem）</label><textarea id="k_p" rows="2" placeholder="困ったこと・もやもや">'+esc(k.p)+'</textarea></div>'
-  +   '<div class="field"><label>🚀 明日ためすこと（Try）</label><textarea id="k_t" rows="2" placeholder="次への小さな一手">'+esc(k.t)+'</textarea></div>'
+  +   '<div class="field"><label for="k_k">✅ よくできたこと（Keep）</label><textarea id="k_k" rows="2" placeholder="うまくいったこと・続けたいこと">'+esc(k.k)+'</textarea></div>'
+  +   '<div class="field"><label for="k_p">🤔 むずかしかったこと（Problem）</label><textarea id="k_p" rows="2" placeholder="困ったこと・もやもや">'+esc(k.p)+'</textarea></div>'
+  +   '<div class="field"><label for="k_t">🚀 明日ためすこと（Try）</label><textarea id="k_t" rows="2" placeholder="次への小さな一手">'+esc(k.t)+'</textarea></div>'
   +   '<div class="field"><label>今日の満足度</label><div class="rating">'+rating+'</div></div>'
   + '</div>'
   + '<div class="card">'
   +   '<div class="eyebrow"><span class="pdca-chip" style="background:var(--rose)">💦</span><h2>次に生かす気づき</h2><span class="sub">失敗はXPになる・任意</span></div>'
   +   '<p style="font-size:12px;color:var(--ink-soft);margin:0 0 10px">失敗や後悔を書いて「次の一手」まで書けたら、ボーナス経験値＋5xp。失敗を学びに変えよう。</p>'
-  +   '<div class="field"><label>💦 やってしまったこと・うまくいかなかったこと</label><textarea id="k_yaraka" rows="2" placeholder="例：叱った後にフォローを忘れた">'+esc(td.yaraka||"")+'</textarea></div>'
-  +   '<div class="field"><label>→ 次にどうするか（これを書くとXPボーナス！）</label><textarea id="k_yaraka_next" rows="2" placeholder="例：翌朝、その子に声をかける">'+esc(td.yarakaNext||"")+'</textarea></div>'
+  +   '<div class="field"><label for="k_yaraka">💦 やってしまったこと・うまくいかなかったこと</label><textarea id="k_yaraka" rows="2" placeholder="例：叱った後にフォローを忘れた">'+esc(td.yaraka||"")+'</textarea></div>'
+  +   '<div class="field"><label for="k_yaraka_next">→ 次にどうするか（これを書くとXPボーナス！）</label><textarea id="k_yaraka_next" rows="2" placeholder="例：翌朝、その子に声をかける">'+esc(td.yarakaNext||"")+'</textarea></div>'
   + '</div>'
   + '<div class="privacy-note">🔒 AI相談は初期設定では自由記述・名前を含めません。外部AIには児童・保護者・同僚を特定する情報や要配慮情報を送らないでください。</div>'
   + '<label class="privacy-opt"><input type="checkbox" id="ai_include_notes"> 匿名化済みの振り返りも含める（任意）</label>'
@@ -3655,17 +3652,17 @@ function renderSetup(){
   app.innerHTML = '<div class="setup">'
   + '<div class="hero"><div class="egg" style="width:150px;margin:0 auto;filter:drop-shadow(0 8px 6px rgba(80,60,20,.18))">'+egg+'</div></div>'
   + '<h1 class="maru">先生っち<br>小さな実践から成長しよう</h1>'
-  + '<p class="lead">毎日1〜3つの小さな実践を記録して、先生っちと一緒に成長しよう。</p>'
+  + '<p class="lead">毎日1〜3つの小さな実践を記録する成長手帳と、校内研修を計画・整理する研究主任の手帳。</p>'
   + '<div class="card" style="margin-top:14px">'
   +   '<div class="field"><label for="su_name">育てるコの名前</label><input id="su_name" value="'+esc(setupTmp.name)+'" maxlength="12" placeholder="たまちゃん"></div>'
   +   '<details class="setup-options"><summary>校種・担当・育成コースを設定する（任意）</summary>'
   +   '<div class="field"><label>校種</label>'
   +     '<div class="choice-grid" id="su_school">'
-  +       ['小','中','高','特'].map(s=>'<button class="choice'+(setupTmp.school===s?' on':'')+'" data-school="'+s+'">'+({小:'小学校',中:'中学校',高:'高校',特:'特別支援'})[s]+'</button>').join('')
+  +       ['小','中','高','特'].map(s=>'<button class="choice'+(setupTmp.school===s?' on':'')+'" data-school="'+s+'" aria-pressed="'+(setupTmp.school===s)+'">'+({小:'小学校',中:'中学校',高:'高校',特:'特別支援'})[s]+'</button>').join('')
   +     '</div></div>'
   +   profileFields(setupTmp.profile,setupTmp.school,false)
   +   '</details>'
-  +   '<button class="btn primary go" style="margin-top:16px" data-act="start">今日の実践をはじめる →</button>'
+  +   '<div class="setup-starts"><button class="btn primary go" data-act="start"><span>個人研修をはじめる →</span><small>今日の実践・振り返り・成長記録</small></button><button class="btn ghost setup-research" data-act="start-research"><span>研究主任モードではじめる →</span><small>年間計画・研修会・研究授業</small></button></div><p class="note">どちらから始めても、後からいつでも切り替えられます。</p>'
   +   '<button class="btn ghost setup-restore" id="setup_import">バックアップから再開する</button><input type="file" id="setup_file" accept="application/json" hidden>'
   + '</div>'
   + (recoveryRaw?'<div class="privacy-note">以前のデータを読み取れませんでした。新規開始の前に保管してください。<button class="btn ghost" id="recovery_export">元のデータを保存</button></div>':'')
@@ -3683,17 +3680,19 @@ function renderSetup(){
     const before=state;
     try{const next=normalizeState(JSON.parse((await f.text()).replace(/^\uFEFF/,"")));if(!input.isConnected||state!==before||state.setup)return;if(!next.setup)throw Error("not initialized");if(recoveryRaw&&!confirm("元のデータは保管しましたか？復元しますか？"))return;if(!store.set(KEY,JSON.stringify(next))){storageStatus();toast("保存できないため復元を中止しました");return;}recoveryRaw=null;state=next;restoreViewContext();render();toast("記録を復元しました");}catch{toast("復元できませんでした。元のファイルを保管してください。");}
   };
-  const sb=app.querySelector('[data-act="start"]'); if(sb) sb.onclick=()=>{
+  const startWorkspace=mode=>{
     if(recoveryRaw&&!confirm("元のデータを上書きして新しく始めますか？先にバックアップを保存してください。"))return;
     const hadRecovery=!!recoveryRaw;
     state.player.name = (setupTmp.name||"たまちゃん").trim() || "たまちゃん";
     state.player.schoolType = setupTmp.school;
     state.profile=normalizeProfile(setupTmp.profile);
     state.player.startDate = todayStr();
-    state.setup=true; state.tab="home";
+    state.setup=true; setWorkspaceMode(state,mode);
     const ok=save();if(!ok&&(hadRecovery||storageConflict)){state.setup=false;render();toast("保存できないため新規開始を中止しました");return;}
-    if(ok)recoveryRaw=null;render();
+    if(ok)recoveryRaw=null;render();document.getElementById("main-view")?.focus({preventScroll:true});
   };
+  app.querySelector('[data-act="start"]').onclick=()=>startWorkspace("personal");
+  app.querySelector('[data-act="start-research"]').onclick=()=>startWorkspace("research");
 }
 
 /* ============================================================
@@ -3919,7 +3918,7 @@ function openPicker(idx, mode){
   const cur = (mode==="t"? state.tomorrow : state.today.missions)[idx];
   renderPicker(idx, mode, cur.id);
 }
-function renderPicker(idx, mode, curId){
+function renderPicker(idx, mode, curId,focusFilter=false){
   const arr = (mode==="t"? state.tomorrow : state.today.missions);
   const usedIds = arr.map(m=>m.id);
   const date=mode==="t"?shift(state.today.date,1):state.today.date;
@@ -3949,7 +3948,7 @@ function renderPicker(idx, mode, curId){
     + '</div></div>';
   document.getElementById("scrim").onclick=e=>{ if(e.target.id==="scrim") closeModal(); };
   document.getElementById("pclose").onclick=closeModal;
-  modalRoot.querySelectorAll("[data-f]").forEach(b=> b.onclick=()=>{ pickerFilter=b.dataset.f; renderPicker(idx,mode,curId); });
+  modalRoot.querySelectorAll("[data-f]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.f===pickerFilter));b.onclick=()=>{pickerFilter=b.dataset.f;renderPicker(idx,mode,curId,true);};});
   modalRoot.querySelectorAll("[data-pick]").forEach(b=> b.onclick=()=>{
     const id=b.dataset.pick;
     if(usedIds.includes(id)&&id!==curId)return;
@@ -3957,11 +3956,60 @@ function renderPicker(idx, mode, curId){
     if(mode!=="t"&&arr[idx].done&&!confirm("達成済みのミッションを変更しますか？"))return;
     if(mode==="t") state.tomorrow[idx]={id,done:false,note:""};
     else { if(state.today.phase==="active") saveActiveInputs(); state.today.missions[idx]={id,done:false,note:""}; }
-    save(); closeModal(); render();
+    save(); closeModal(); render();document.getElementById("main-view")?.focus({preventScroll:true});
   });
+  activateModal(focusFilter?'[data-f="'+pickerFilter+'"]':"#pclose");
 }
-function closeModal(){ modalRoot.innerHTML=""; }
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modalRoot.innerHTML)closeModal();});
+let modalReturnFocus=null;
+function setModalBackgroundInert(on){
+ for(const node of [app,document.getElementById("storage-warning"),document.getElementById("pwa-panel"),document.querySelector(".teacher-guide-link")])if(node)node.inert=on;
+ document.body.classList.toggle("modal-open",on);
+}
+function modalFocusable(sheet){
+ // Native summary elements are focusable even on browsers reporting tabIndex=-1.
+ // Descendants of a closed details (other than its first summary) must never be tab stops.
+ return [...sheet.querySelectorAll('button:not([disabled]),input:not([disabled]):not([type="hidden"]),textarea:not([disabled]),select:not([disabled]),summary,a[href],[tabindex]:not([tabindex="-1"])')].filter(el=>{
+  if(el.matches(":disabled")||el.closest("[hidden],[inert]")||!el.getClientRects().length||getComputedStyle(el).visibility!=="visible")return false;
+  if(el.tagName==="SUMMARY"){
+   const details=el.parentElement;
+   if(details?.tagName!=="DETAILS"||[...details.children].find(n=>n.tagName==="SUMMARY")!==el)return false;
+   if(el.hasAttribute("tabindex")&&el.tabIndex<0)return false;
+  }else if(el.tabIndex<0)return false;
+  for(let ancestor=el.parentElement;ancestor&&ancestor!==sheet;ancestor=ancestor.parentElement){
+   if(ancestor.tagName==="DETAILS"&&!ancestor.open){
+    const summary=[...ancestor.children].find(n=>n.tagName==="SUMMARY");
+    if(!summary?.contains(el))return false;
+   }
+  }
+  return true;
+ });
+}
+function activateModal(focusSelector="#pclose"){
+ const sheet=modalRoot.querySelector(".sheet");if(!sheet)return;
+ if(!modalReturnFocus&&document.activeElement&&!modalRoot.contains(document.activeElement))modalReturnFocus=document.activeElement;
+ sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("tabindex","-1");
+ const heading=sheet.querySelector("h3");if(heading&&!sheet.hasAttribute("aria-labelledby")){if(!heading.id)heading.id="active-dialog-heading";sheet.setAttribute("aria-labelledby",heading.id);}
+ setModalBackgroundInert(true);
+ (sheet.querySelector(focusSelector)||modalFocusable(sheet)[0]||sheet).focus({preventScroll:true});
+}
+function closeModal(){
+ if(!modalRoot?.innerHTML)return;
+ modalRoot.innerHTML="";setModalBackgroundInert(false);
+ const previous=modalReturnFocus;modalReturnFocus=null;
+ if(previous?.isConnected)previous.focus({preventScroll:true});
+}
+document.addEventListener("keydown",e=>{
+ const sheet=modalRoot?.querySelector(".sheet");if(!sheet)return;
+ if(e.key==="Escape"){e.preventDefault();closeModal();return;}
+ if(e.key!=="Tab")return;
+ const items=modalFocusable(sheet);
+ if(!items.length){e.preventDefault();sheet.focus();return;}
+ const active=document.activeElement,index=items.indexOf(active);
+ const direction=e.shiftKey?-1:1;
+ const nextIndex=index<0?(e.shiftKey?items.length-1:0):(index+direction+items.length)%items.length;
+ // Explicitly cycle the visible controls, including the summary of closed details.
+ e.preventDefault();items[nextIndex].focus();
+});
 
 /* ---------- settings modal ---------- */
 function openSettings(){
@@ -3986,6 +4034,7 @@ function openSettings(){
   document.getElementById("scrim").onclick=e=>{ if(e.target.id==="scrim") closeModal(); };
   document.getElementById("pclose").onclick=closeModal;
   bindProfile(modalRoot,profile,value=>{school=value;});
+  activateModal();
   document.getElementById("set_save").onclick=()=>{
     state.player.name=(document.getElementById("set_name").value||"たまちゃん").trim()||"たまちゃん";
     state.player.teacher=document.getElementById("set_teacher").value.trim();
