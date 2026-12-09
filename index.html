@@ -496,6 +496,12 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
  body.printing-research-observation #main-view,body.printing-research-discussion #main-view,body.printing-research-summary #main-view{margin:0;animation:none}
  .research-summary-table thead{display:table-header-group}.research-summary-table tr{break-inside:avoid}
 }
+
+/* Two purpose-led workspaces; all existing functions remain available. */
+.workspace-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:3px;background:#e8eee9;border:1px solid var(--cta-border);border-radius:14px;margin:0 0 6px}.workspace-switch button{min-width:0;min-height:48px;border:1px solid transparent;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 4px;color:var(--cta-ink);background:transparent}.workspace-switch button b{font-size:13px;line-height:1.3;white-space:normal}.workspace-switch button.selected{background:#fff;border-color:#759d8b;box-shadow:0 2px 5px #263f3315;color:#285d4b}.workspace-switch button.selected b::after{content:" ✓";font-size:12px}.workspace-switch button:focus-visible,.workspace-month-grid button:focus-visible{outline:3px solid var(--cta-focus);outline-offset:2px}.workspace-research-nav .t-lab{font-size:10px;line-height:1.3;overflow-wrap:anywhere}.workspace-research-nav .tab{min-height:52px;min-width:48px}.workspace-lead-mark{width:66px;height:66px;display:grid;place-items:center;flex:none;background:#e5f0ea;border:1px solid #9db8a9;border-radius:16px;color:#285d4b;font-weight:800;font-size:30px}.workspace-preview{width:100%;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:left;line-height:1.45;overflow-wrap:anywhere}.workspace-preview small{font-size:11px;color:var(--ink-soft);font-weight:700}.workspace-preview b{font-size:18px;color:var(--cta-primary)}.workspace-preview span{font-size:12px;color:var(--ink-soft)}.action-primary .workspace-preview b{color:var(--cta-primary)}.workspace-context-picker{margin:8px 0 12px}.workspace-context-picker summary{display:flex;align-items:center;min-height:48px;cursor:pointer;font-weight:700;font-size:13px}.workspace-context-picker:not([open]){padding-top:0;padding-bottom:0}.workspace-context-picker .field input{width:100%;max-width:100%;font-size:16px}.workspace-context-picker #workspace-year-form{margin:10px 0}.workspace-year-buttons{display:flex;flex-wrap:wrap;gap:8px}.workspace-year-buttons button{min-height:48px}.workspace-month-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.workspace-month-grid button{min-height:48px;min-width:0;border:1px solid var(--cta-border);background:#fff;border-radius:9px;color:var(--cta-ink);font-size:13px;font-weight:700}.workspace-month-grid button.selected{background:#e5f0e9;border:2px solid #285d4b;color:#285d4b}.workspace-month-grid button.selected::after{content:" ✓"}.workspace-privacy h2{font-size:15px;margin:0 0 6px}.workspace-privacy p{font-size:12px;line-height:1.65;color:var(--ink-soft)}
+@media(max-width:375px){.workspace-switch button b{font-size:12px}.workspace-month-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:768px){.research-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-research-nav .t-lab{font-size:13px}}
+@media print{.workspace-switch{display:none!important}}
 </style>
 </head>
 <body>
@@ -2217,7 +2223,7 @@ function persistAnnualTraining(){
 }
 function annualChangeYear(year){
  if(!annualValidYear(year))return;
- persistInputs();state.annualTraining.selectedYear=year;annualSelectedMonth="04";save();render();
+ persistInputs();state.annualTraining.selectedYear=year;annualSelectedMonth="04";rememberWorkspaceContext();save();render();
 }
 function bindAnnualTraining(){
  if(state.tab!=="annual-training")return;
@@ -2226,7 +2232,7 @@ function bindAnnualTraining(){
  if(form)form.onsubmit=e=>{e.preventDefault();annualChangeYear(Number(document.getElementById("annual-year-input").value));};
  app.querySelectorAll("[data-annual-month]").forEach(btn=>btn.onclick=()=>{
   if(!ANNUAL_MONTHS.includes(btn.dataset.annualMonth))return;
-  persistInputs();annualSelectedMonth=btn.dataset.annualMonth;render();
+  persistInputs();annualSelectedMonth=btn.dataset.annualMonth;rememberWorkspaceContext();save();render();
   const h=document.getElementById("annual-month-heading");h?.focus({preventScroll:true});h?.scrollIntoView({block:"nearest",behavior:"instant"});
  });
  app.querySelectorAll("[data-annual-course]").forEach(btn=>btn.onclick=()=>{
@@ -2595,6 +2601,106 @@ function printResearchSummary(){
  window.addEventListener("afterprint",clear,{once:true});try{window.print();}catch{clear();toast("印刷を開始できませんでした");}
 }
 
+
+/* Workspace is a navigation preference, not a role, account, or access restriction. */
+const WORKSPACE_MODES=["personal","research"];
+const WORKSPACE_RESEARCH_TABS=["annual-training","training-meeting","research-lessons","research-summary","training-library"];
+const WORKSPACE_TARGETS=[
+ ["annual-training","🗓️","年間計画"],
+ ["training-meeting","🗣️","研修会準備"],
+ ["research-lessons","📋","研究授業"],
+ ["research-summary","📊","成果まとめ"],
+ ["training-library","📚","研修教材"]
+];
+function defaultWorkspace(){return {mode:"personal",year:null,month:""};}
+function normalizeWorkspace(value){
+ const out=defaultWorkspace();
+ if(!isObj(value))return out;
+ if(WORKSPACE_MODES.includes(value.mode))out.mode=value.mode;
+ if(annualValidYear(value.year)&&ANNUAL_MONTHS.includes(value.month)){out.year=value.year;out.month=value.month;}
+ return out;
+}
+function workspaceHomeContext(s,date=todayStr()){
+ const w=normalizeWorkspace(s.workspace),year=practiceYear(date),month=date.slice(5,7);
+ return w.year!==null?{year:w.year,month:w.month}:{year:annualValidYear(year)?year:2026,month:ANNUAL_MONTHS.includes(month)?month:"04"};
+}
+function workspacePageContext(s,date=todayStr(),annualMonth="04"){
+ if(s.tab==="annual-training")return {year:annualCurrentYear(s.annualTraining,date),month:ANNUAL_MONTHS.includes(annualMonth)?annualMonth:"04"};
+ if(s.tab==="training-meeting"&&meetingValidKey(s.meetingTraining.selected)){
+  const key=s.meetingTraining.selected;return {year:meetingFiscalYear(key),month:key.slice(5)};
+ }
+ if(["research-lessons","research-summary"].includes(s.tab))return {year:researchYear(s.researchTraining,date),month:ANNUAL_MONTHS.includes(s.researchTraining.selectedMonth)?s.researchTraining.selectedMonth:"04"};
+ return workspaceHomeContext(s,date);
+}
+function rememberWorkspaceContext(){
+ if(!["annual-training","training-meeting","research-lessons","research-summary"].includes(state.tab))return;
+ const c=workspacePageContext(state,todayStr(),annualSelectedMonth);
+ state.workspace={...normalizeWorkspace(state.workspace),year:c.year,month:c.month};
+}
+function setWorkspaceMode(s,mode){
+ if(!WORKSPACE_MODES.includes(mode))return false;
+ s.workspace={...normalizeWorkspace(s.workspace),mode};s.tab="home";return true;
+}
+function renderWorkspaceSwitch(){
+ const mode=normalizeWorkspace(state.workspace).mode;
+ return '<div class="workspace-switch" role="group" aria-label="ホームの表示を切り替える">'+[["personal","🌱","個人研修"],["research","🏫","研究主任"]].map(([id,icon,label])=>'<button type="button" data-workspace-mode="'+id+'" aria-pressed="'+(mode===id)+'" class="'+(mode===id?'selected':'')+'"><span aria-hidden="true">'+icon+'</span><b>'+label+'モード</b></button>').join("")+'</div>';
+}
+function renderResearchWorkspaceNav(){
+ return '<nav class="tabs workspace-research-nav" aria-label="研究主任の業務ナビゲーション">'+WORKSPACE_TARGETS.map(([id,icon,label])=>'<button type="button" class="tab'+(state.tab===id?' on':'')+'" data-workspace-target="'+id+'" aria-current="'+(state.tab===id?'page':'false')+'"><div class="t-ico" aria-hidden="true">'+icon+'</div><div class="t-lab">'+label+'</div></button>').join("")+'</nav>';
+}
+function researchWorkspaceData(s,date=todayStr()){
+ const context=workspaceHomeContext(s,date),year=context.year,month=context.month;
+ const key=meetingKey(year,month),plan=s.annualTraining.plans[year]||defaultAnnualPlan(year),summary=researchAnnualSummary(s,year),row=plan.months[month],meeting=s.meetingTraining.entries[key]||null,lessons=s.researchTraining.lessons.filter(x=>x.month===key);
+ return {context,key,plan,summary,row,meeting,lessons,course:annualCourse(row.course),hasPlan:!annualPlanBlank(plan)};
+}
+function workspacePreview(label,value,detail){
+ return '<span class="workspace-preview"><small>'+esc(label)+'</small><b>'+esc(value)+'</b><span>'+esc(detail)+'</span></span>';
+}
+function workspaceAction(target,title,desc,preview,primary=false){
+ return '<button type="button" class="action-card '+(primary?'action-primary':'action-secondary')+'" data-workspace-target="'+target+'">'+(primary?'<span class="action-title">'+esc(title)+' <span aria-hidden="true">→</span></span><span class="action-desc">'+esc(desc)+'</span><span class="action-preview" aria-hidden="true">'+preview+'</span>':'<span class="action-preview" aria-hidden="true">'+preview+'</span><span class="action-title">'+esc(title)+' <span aria-hidden="true">›</span></span><span class="action-desc">'+esc(desc)+'</span>')+'</button>';
+}
+function renderResearchHome(){
+ const d=researchWorkspaceData(state),{year,month}=d.context,tot=d.summary.totals,held=d.lessons.filter(x=>x.held).length;
+ const yearChoices=researchYearOptions(state);if(!yearChoices.includes(year))yearChoices.push(year);yearChoices.sort((a,b)=>a-b);
+ const main=workspaceAction("annual-training",d.hasPlan?"年間研修計画を確認・編集する":"年間研修計画を作る",year+"年度 · 4月から翌年3月",workspacePreview("年間の計画",tot.planned+" / 12 か月",d.row.theme||d.course?.template.title||"対象月の研修テーマを決めよう"),true);
+ const settings='<details class="card workspace-context-picker"><summary>対象年度・月を変更する</summary><p class="note">選んだ年度と月を、研修会・研究授業の入口にも引き継ぎます。</p><div class="practice-filters workspace-year-buttons">'+yearChoices.map(y=>'<button type="button" data-workspace-year="'+y+'" aria-pressed="'+(year===y)+'" class="'+(year===y?'on':'')+'">'+y+'年度</button>').join("")+'</div><form id="workspace-year-form"><div class="field"><label for="workspace-year-input">別の年度（2000〜2100）</label><input type="number" min="2000" max="2100" step="1" id="workspace-year-input" required value="'+year+'"></div><button class="btn ghost" type="submit">年度を変更する</button></form><div class="workspace-month-grid">'+ANNUAL_MONTHS.map(k=>'<button type="button" data-workspace-month="'+k+'" class="'+(month===k?'selected':'')+'" aria-pressed="'+(month===k)+'">'+Number(k)+'月</button>').join("")+'</div></details>';
+ return '<section class="home-lead research-home-lead"><div><p class="home-kicker">研究主任・研修担当者の仕事を整理</p><h1>校内研修を進めよう</h1><p class="home-copy">'+esc(annualMonthLabel(year,month))+' を対象に表示</p></div><div class="workspace-lead-mark" aria-hidden="true">研</div></section>'+main+settings
+ +'<section class="home-links" aria-label="研修の仕事から選ぶ"><h2>仕事から選ぶ</h2><div class="quick-grid research-quick-grid">'
+ +workspaceAction("training-meeting","この月の研修会を準備する",d.meeting?(d.meeting.held?"実施済み · 内容を確認":"進行案・協議シート"):"新しい進行案を作る",workspacePreview("研修会",d.meeting?meetingTotal(d.meeting)+"分":"30 / 45 / 60分",d.meeting?.title||"時間配分と協議の問い"))
+ +workspaceAction("research-lessons","研究授業・協議を記録する",held+" / "+d.lessons.length+" 件実施",workspacePreview("研究授業",d.lessons.length+" 件登録",d.lessons.length?d.lessons[0].title:"参観シート・研究協議"))
+ +workspaceAction("research-summary","年度末の成果をまとめる",year+"年度の集計・振り返り",workspacePreview("年度内の実施記録",tot.meetingHeld+" 研修会 / "+tot.held+" 授業","数値集計と成果・課題の整理"))
+ +workspaceAction("training-library","研修教材を探す・配布する","目的・担当・キーワードで選ぶ",workspacePreview("研修ライブラリー",TRAINING_TEMPLATE_PRESETS.length+" コース",TRAINING_TEMPLATE_PRESETS.reduce((n,p)=>n+p.template.themes.length,0)+" 実践テーマ"))
+ +'</div></section><section class="card workspace-privacy"><h2>個人の記録と研修運営は別々に</h2><p>モードを切り替えても経験値・育成・個人研修・年度計画は消えません。研修主任モードは画面の整理で、個人の評価・監視・進捗収集を行う機能ではありません。</p></section>';
+}
+function changeWorkspaceContext(year,month){
+ if(!annualValidYear(year)||!ANNUAL_MONTHS.includes(month))return;
+ persistInputs();state.workspace={...normalizeWorkspace(state.workspace),year,month};save();render();
+ const panel=app.querySelector(".workspace-context-picker");if(panel)panel.open=true;
+}
+function goWorkspaceTarget(target){
+ if(!WORKSPACE_RESEARCH_TABS.includes(target))return;
+ persistInputs();const c=workspacePageContext(state,todayStr(),annualSelectedMonth),key=meetingKey(c.year,c.month);
+ if(target==="training-meeting"){
+  const plan=state.annualTraining.plans[c.year]||defaultAnnualPlan(c.year);
+  if(!ensureTrainingMeeting(state.meetingTraining,key,plan.months[c.month])){toast("保存できる研修会数の上限です");return;}
+ }else if(["research-lessons","research-summary"].includes(target)){
+  const x=state.researchTraining;
+  if(researchYear(x)!==c.year||x.selectedMonth!==c.month)researchSelectMonth(x,c.year,c.month);
+  else if(!annualValidYear(x.selectedYear))x.selectedYear=c.year;
+ }else if(target==="annual-training"){state.annualTraining.selectedYear=c.year;annualSelectedMonth=c.month;}
+ state.workspace={...normalizeWorkspace(state.workspace),year:c.year,month:c.month};
+ state.tab=target;_flash=null;save();render();window.scrollTo(0,0);document.getElementById("main-view")?.focus({preventScroll:true});
+}
+function bindWorkspace(){
+ app.querySelectorAll("[data-workspace-mode]").forEach(btn=>btn.onclick=()=>{
+  persistInputs();if(!setWorkspaceMode(state,btn.dataset.workspaceMode))return;_flash=null;save();render();window.scrollTo(0,0);document.getElementById("main-view")?.focus({preventScroll:true});
+ });
+ app.querySelectorAll("[data-workspace-target]").forEach(btn=>btn.onclick=()=>goWorkspaceTarget(btn.dataset.workspaceTarget));
+ app.querySelectorAll("[data-workspace-year]").forEach(btn=>btn.onclick=()=>{changeWorkspaceContext(Number(btn.dataset.workspaceYear),workspaceHomeContext(state).month);app.querySelector('[data-workspace-year="'+btn.dataset.workspaceYear+'"]')?.focus({preventScroll:true});});
+ app.querySelectorAll("[data-workspace-month]").forEach(btn=>btn.onclick=()=>{changeWorkspaceContext(workspaceHomeContext(state).year,btn.dataset.workspaceMonth);app.querySelector('[data-workspace-month="'+btn.dataset.workspaceMonth+'"]')?.focus({preventScroll:true});});
+ const form=document.getElementById("workspace-year-form");if(form)form.onsubmit=e=>{e.preventDefault();changeWorkspaceContext(Number(document.getElementById("workspace-year-input").value),workspaceHomeContext(state).month);};
+}
+
 function defaultState(){
   return {
     setup:false,
@@ -2610,7 +2716,7 @@ function defaultState(){
     weekNotes:{},    // {"2026-W23": "来週の重点テキスト"}
     monthChecks:{},  // {"2026-04": {itemId:true,...}}
     monthNotes:{},   // {"2026-04": {review:"今月の所感", outlook:"翌月の見通し"}}
-    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, evolution:"base", collectionGoal:"", portfolioNotes:{}, restDays:{}, restPolicy:{weekends:false,since:""}, program30:defaultProgram30(), customTraining:defaultCustomTraining(), annualTraining:defaultAnnualTraining(), meetingTraining:defaultMeetingTraining(), researchTraining:defaultResearchTraining(), version:2
+    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, evolution:"base", collectionGoal:"", portfolioNotes:{}, restDays:{}, restPolicy:{weekends:false,since:""}, program30:defaultProgram30(), customTraining:defaultCustomTraining(), annualTraining:defaultAnnualTraining(), meetingTraining:defaultMeetingTraining(), researchTraining:defaultResearchTraining(), workspace:defaultWorkspace(), version:2
   };
 }
 const isObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
@@ -2638,6 +2744,7 @@ function normalizeState(v){
  d.annualTraining=normalizeAnnualTraining(v.annualTraining);
  d.meetingTraining=normalizeMeetingTraining(v.meetingTraining);
  d.researchTraining=normalizeResearchTraining(v.researchTraining);
+ d.workspace=normalizeWorkspace(v.workspace);
  d.collectionGoal=typeof v.collectionGoal==='string'&&ORDER.includes(v.collectionGoal)?v.collectionGoal:'';
  d.player={...d.player,name:str(p.name,12)||"たまちゃん",teacher:str(p.teacher,20),schoolType:["小","中","高","特"].includes(p.schoolType)?p.schoolType:"小",startDate:p.startDate,lastDone:validDate(p.lastDone)?p.lastDone:"",totalXp:p.totalXp};
  for(const k of ["streak","bestStreak","daysDone","perfectDays","reflections"])d.player[k]=nat(p[k]);
@@ -2667,7 +2774,7 @@ function normalizeState(v){
 }
 function load(){
  const raw=store.get(KEY);if(!raw){state=defaultState();return;}
- try{state=normalizeState(JSON.parse(raw));}catch(e){recoveryRaw=raw;state=defaultState();}
+ try{state=normalizeState(JSON.parse(raw));if(state.tab==="annual-training"&&state.workspace.year===annualCurrentYear(state.annualTraining)&&ANNUAL_MONTHS.includes(state.workspace.month))annualSelectedMonth=state.workspace.month;}catch(e){recoveryRaw=raw;state=defaultState();}
 }
 function storageStatus(){
  const el=document.getElementById("storage-status");
@@ -2921,7 +3028,7 @@ function render(){
   rollover();
   let html = renderHeader();
   html += '<main id="main-view" class="view" tabindex="-1">';
-  if(state.tab==="home") html += renderHome();
+  if(state.tab==="home") html += normalizeWorkspace(state.workspace).mode==="research"?renderResearchHome():renderHome();
   else if(state.tab==="today") html += renderToday();
   else if(state.tab==="records") html += renderRecords();
   else if(state.tab==="growth") html += renderGrowth();
@@ -2947,7 +3054,7 @@ function render(){
 function renderHeader(){
  const p=state.player,mood=currentMood(),req=xpReq(p.level),pct=Math.min(100,Math.round(p.xp/req*100));
  return '<header class="topbar"><button class="brand brand-home" data-tab="home" aria-label="先生っち ホームに戻る"><span class="logo" aria-hidden="true">🥚</span><span><b>先生っち</b><small>まなびたね｜先生の成長手帳</small></span></button><button class="icon-btn" data-act="settings" aria-label="育成設定">⚙️</button></header>'
- +(state.tab==="home"?'':'<div class="mini-player"><span aria-hidden="true">🥚</span><div><b>'+esc(p.name)+'</b><small>'+evolutionName(state)+' · Lv.'+p.level+'</small></div><b class="mini-xp">'+p.totalXp+' XP</b></div><nav class="tabs" aria-label="メインナビゲーション">'+tabBtn("today","📋","今日の実践")+tabBtn("monthly","🗓️","月の実践")+tabBtn("practice","🤝","安心づくり")+tabBtn("records","📝","記録")+tabBtn("growth","🌱","成長")+'</nav>');
+ +renderWorkspaceSwitch()+(state.tab==="home"?'':WORKSPACE_RESEARCH_TABS.includes(state.tab)?renderResearchWorkspaceNav():'<div class="mini-player"><span aria-hidden="true">🥚</span><div><b>'+esc(p.name)+'</b><small>'+evolutionName(state)+' · Lv.'+p.level+'</small></div><b class="mini-xp">'+p.totalXp+' XP</b></div><nav class="tabs" aria-label="メインナビゲーション">'+tabBtn("today","📋","今日の実践")+tabBtn("monthly","🗓️","月の実践")+tabBtn("practice","🤝","安心づくり")+tabBtn("records","📝","記録")+tabBtn("growth","🌱","成長")+'</nav>');
 }
 function renderHome(){
  const p=state.player,td=state.today,done=td.missions.filter(m=>m.done).length,total=td.missions.length,req=xpReq(p.level),pct=Math.min(100,Math.round(p.xp/req*100));
@@ -3541,6 +3648,7 @@ function bind(){
   bindAnnualTraining();
   bindMeetingTraining();
   bindResearchTraining();
+  bindWorkspace();
   app.querySelectorAll("[data-pace]").forEach(b=>b.onclick=()=>setTodayPace(b.dataset.pace));
   app.querySelectorAll("[data-focus-mission]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.focusMission),m=state.today.missions[i];if(!m)return;persistInputs();state.today.focusId=m.id;save();render();});
   app.querySelectorAll("[data-evolution]").forEach(b=>b.onclick=()=>{const key=b.dataset.evolution;if(key!=="base"&&(!Object.hasOwn(EVOLUTIONS,key)||evolutionProgress(state)[key]<EVOLUTION_GOAL))return;state.evolution=key;save();render();toast("先生っちのすがたを変更しました");});
@@ -3598,6 +3706,7 @@ function persistInputs(){
   persistAnnualTraining();
   persistMeetingTraining();
   persistResearchTraining();
+  rememberWorkspaceContext();
   if(state.today){saveActiveInputs();saveKpt();}
   app.querySelectorAll("textarea[id^='wn_']").forEach(el=>{state.weekNotes[el.id.slice(3)]=el.value;});
   app.querySelectorAll("textarea[id^='mrev_']").forEach(el=>{const key=el.id.slice(5),out=document.getElementById("mout_"+key);state.monthNotes[key]={review:el.value,outlook:out?.value||""};});

@@ -214,3 +214,19 @@ test("research records and annual notes respect capacity without overwriting exi
 test("year-end print markup does not copy any private text from observations or discussion",()=>{
  assert.equal(run("(()=>{const s=defaultState();addResearchLesson(s.researchTraining,2026,'04');researchCurrent(s.researchTraining).observation.facts='SECRET';researchCurrent(s.researchTraining).discussion.decision='PRIVATE';researchSaveYearNote(s.researchTraining,2026,{findings:'YEAR_NOTE'});const html=renderResearchSummaryPrint(researchAnnualSummary(s,2026));return !/SECRET|PRIVATE|YEAR_NOTE/.test(html)&&html.includes('research-year-print-notes')})()"),true);
 });
+
+test("workspace defaults to individual mode and migration preserves all existing data",()=>{
+ assert.equal(run("(()=>{const s=defaultState();delete s.workspace;s.player.totalXp=123;s.profile.role='coordinator';s.history['2026-12-01']={missions:[],xp:5};const n=normalizeState(s);return n.workspace.mode==='personal'&&n.workspace.year===null&&n.player.totalXp===123&&n.profile.role==='coordinator'&&n.history['2026-12-01'].xp===5&&normalizeWorkspace({mode:'invalid',year:2200,month:'13'}).mode==='personal'})()"),true);
+});
+test("switching workspaces changes only navigation preference, not roles or records",()=>{
+ assert.equal(run("(()=>{const s=defaultState();s.player.totalXp=100;s.profile.role='specialist';const before=JSON.stringify({player:s.player,profile:s.profile,annual:s.annualTraining,research:s.researchTraining,program:s.program30});if(!setWorkspaceMode(s,'research')||s.workspace.mode!=='research'||s.tab!=='home'||!setWorkspaceMode(s,'personal')||setWorkspaceMode(s,'invalid'))return false;return before===JSON.stringify({player:s.player,profile:s.profile,annual:s.annualTraining,research:s.researchTraining,program:s.program30})})()"),true);
+});
+test("research workspace context defaults to the real fiscal month and preserves explicit year-month",()=>{
+ assert.equal(run("(()=>{const s=defaultState();let c=workspaceHomeContext(s,'2027-01-09');if(c.year!==2026||c.month!=='01')return false;s.workspace={mode:'research',year:2028,month:'06'};const n=normalizeState(s);c=workspaceHomeContext(n,'2027-01-09');return c.year===2028&&c.month==='06'&&n.workspace.mode==='research'})()"),true);
+});
+test("contextual research navigation follows the current annual, meeting and research page",()=>{
+ assert.equal(run("(()=>{const s=defaultState();s.workspace={mode:'research',year:2026,month:'09'};s.tab='annual-training';s.annualTraining.selectedYear=2027;let c=workspacePageContext(s,'2026-12-09','05');if(c.year!==2027||c.month!=='05')return false;s.tab='training-meeting';ensureTrainingMeeting(s.meetingTraining,'2028-02',defaultAnnualMonth());c=workspacePageContext(s);if(c.year!==2027||c.month!=='02')return false;s.tab='research-summary';researchSelectMonth(s.researchTraining,2025,'03');c=workspacePageContext(s);return c.year===2025&&c.month==='03'})()"),true);
+});
+test("research dashboard shows real local summaries and no extra records are created by rendering",()=>{
+ assert.equal(run("(()=>{state=defaultState();state.workspace={mode:'research',year:2026,month:'04'};const p=defaultAnnualPlan(2026);p.months['04'].theme='Study';annualSetPlan(state.annualTraining,p);ensureTrainingMeeting(state.meetingTraining,'2026-04',p.months['04']);state.meetingTraining.entries['2026-04'].held=true;addResearchLesson(state.researchTraining,2026,'04');researchCurrent(state.researchTraining).held=true;const before=JSON.stringify(state),d=researchWorkspaceData(state),html=renderResearchHome();return d.summary.totals.meetingHeld===1&&d.summary.totals.held===1&&d.lessons.length===1&&html.includes('Study')&&(html.match(/data-workspace-target=/g)||[]).length===5&&html.includes('年間研修計画を確認・編集する')&&JSON.stringify(state)===before})()"),true);
+});
