@@ -470,6 +470,19 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
  body.printing-annual-plan .annual-plan-table{min-width:0;font-size:10px}
  body.printing-annual-plan .annual-plan-table thead{display:table-header-group}
 }
+
+/* Facilitator's agenda, participant worksheet, and private reflection. */
+.annual-meeting-link{width:100%;margin-top:8px;min-height:48px}.annual-month-choice .meeting-month-status{margin-top:0;color:var(--cta-primary);font-weight:700}.meeting-intro h1{font-size:22px;line-height:1.4;margin:12px 0 6px}.meeting-intro p,.meeting-agenda p,.meeting-worksheet p,.meeting-review p{font-size:13px;line-height:1.65;color:var(--ink-soft)}.meeting-intro .field input,.meeting-intro .field textarea,.meeting-step textarea,.meeting-worksheet textarea,.meeting-review textarea{width:100%;max-width:100%;font-size:16px;line-height:1.55}.meeting-agenda h2,.meeting-worksheet h2,.meeting-review h2{font-size:18px;margin:8px 0}.meeting-status{display:inline-block;border:1px solid #afc6b8;border-radius:9px;background:#eef5ef;padding:6px 10px;font-weight:700}.meeting-preset-row{display:flex;gap:8px;flex-wrap:wrap}.meeting-preset-row button{min-height:48px;min-width:70px}.meeting-total{margin:10px 0;padding:12px;background:#eef5ef;border:1px solid #b0c6b7;border-radius:10px;font-size:14px}.meeting-total b{font-size:25px;color:var(--cta-primary)}.meeting-step{border:1px solid var(--line);border-radius:11px;padding:10px;margin:8px 0}.meeting-step-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.meeting-step-head h3{margin:0;line-height:1.5;font-size:14px;min-width:0}.meeting-step-head label{display:flex;flex-direction:row;align-items:center;gap:5px;font-size:12px;flex:none}.meeting-step-head input{width:70px;max-width:100%;height:48px;font-size:16px}.meeting-print-actions{display:grid;grid-template-columns:1fr;gap:8px}.meeting-print-actions .btn,.meeting-review [data-meeting-held]{width:100%;min-height:48px}.meeting-print-output{display:none}.meeting-print-meta{font-size:11px;color:#555}.meeting-print-block{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:12px}.meeting-agenda-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;line-height:1.6}.meeting-agenda-table th,.meeting-agenda-table td{padding:7px;border:1px solid #b8c4bd;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;vertical-align:top}.meeting-agenda-table th:first-child{width:26%}.meeting-agenda-table th:nth-child(2){width:12%}.meeting-agenda-table thead{background:#eef5ef}.meeting-worksheet-question{break-inside:avoid;margin:10mm 0}.meeting-worksheet-question h3{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.meeting-writing-lines i{display:block;border-bottom:1px solid #bfc8c3;height:10mm}
+@media(min-width:768px){.meeting-print-actions{grid-template-columns:1fr 1fr}}
+@media print{
+ body.printing-meeting-agenda,body.printing-meeting-worksheet{background:#fff!important;padding:0!important}
+ body.printing-meeting-agenda .wrap,body.printing-meeting-worksheet .wrap{max-width:none;padding:0;margin:0}
+ body.printing-meeting-agenda .topbar,body.printing-meeting-agenda .mini-player,body.printing-meeting-agenda nav,body.printing-meeting-agenda .meeting-intro,body.printing-meeting-agenda .meeting-agenda,body.printing-meeting-agenda .meeting-worksheet,body.printing-meeting-agenda .meeting-review,body.printing-meeting-agenda #storage-status,body.printing-meeting-agenda #toast,body.printing-meeting-worksheet .topbar,body.printing-meeting-worksheet .mini-player,body.printing-meeting-worksheet nav,body.printing-meeting-worksheet .meeting-intro,body.printing-meeting-worksheet .meeting-agenda,body.printing-meeting-worksheet .meeting-worksheet,body.printing-meeting-worksheet .meeting-review,body.printing-meeting-worksheet #storage-status,body.printing-meeting-worksheet #toast{display:none!important}
+ body.printing-meeting-agenda #main-view,body.printing-meeting-worksheet #main-view{margin:0;animation:none}
+ body.printing-meeting-agenda #meeting-print-output,body.printing-meeting-worksheet #meeting-print-output{display:block!important;color:#111;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body.printing-meeting-agenda #meeting-worksheet-print,body.printing-meeting-worksheet #meeting-agenda-print{display:none!important}
+ .meeting-print-output h1{font-size:22px;margin:0 0 4mm}.meeting-print-output h2{font-size:17px;overflow-wrap:anywhere}.meeting-agenda-table thead{display:table-header-group}.meeting-agenda-table tr{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -2164,7 +2177,7 @@ function renderAnnualTraining(){
  const current=annualCurrentYear(defaultAnnualTraining()),years=[...new Set([current,current+1,year,...Object.keys(training.plans).map(Number)].filter(annualValidYear))].sort((a,b)=>a-b);
  const monthButtons=ANNUAL_MONTHS.map(k=>{
   const m=plan.months[k],on=k===month,has=!annualMonthBlank(m);
-  return '<button type="button" class="annual-month-choice'+(on?' selected':'')+'" data-annual-month="'+k+'" aria-pressed="'+on+'"><small>'+esc(annualMonthLabel(year,k))+'</small><b>'+esc(m.theme||annualCourse(m.course)?.template.title||"テーマ未設定")+'</b><span>'+(has?'✓ 計画あり':'未設定')+(on?' · 表示中':'')+'</span></button>';
+  return '<button type="button" class="annual-month-choice'+(on?' selected':'')+'" data-annual-month="'+k+'" aria-pressed="'+on+'"><small>'+esc(annualMonthLabel(year,k))+'</small><b>'+esc(m.theme||annualCourse(m.course)?.template.title||"テーマ未設定")+'</b><span>'+(has?'✓ 計画あり':'未設定')+(on?' · 表示中':'')+'</span>'+(meetingMonthStatus(state.meetingTraining,meetingKey(year,k))?'<span class="meeting-month-status">'+meetingMonthStatus(state.meetingTraining,meetingKey(year,k))+'</span>':'')+'</button>';
  }).join("");
  const courseChoices=TRAINING_TEMPLATE_PRESETS.map(p=>'<button type="button" class="template-choice'+(row.course===p.id?' selected':'')+'" data-annual-course="'+p.id+'" aria-pressed="'+(row.course===p.id)+'"><small>'+esc(TRAINING_LIBRARY_GROUPS[p.group])+' · '+p.template.themes.length+' テーマ</small><b>'+esc(p.template.title)+'</b><span>'+esc(p.template.goal)+'</span><span class="template-choice-link">'+(row.course===p.id?"✓ 関連コースに設定中":"関連コースに設定する")+'</span></button>').join("");
  const full=!Object.hasOwn(training.plans,year)&&Object.keys(training.plans).length>=ANNUAL_MAX_YEARS;
@@ -2173,7 +2186,7 @@ function renderAnnualTraining(){
  +'<div class="library-stats"><div><b>'+summary.planned+' / 12</b><small>計画を設定した月</small></div><div><b>'+summary.linked+' / 12</b><small>関連コースを設定した月</small></div></div><div class="controls annual-actions"><button class="btn primary" data-act="printAnnualPlan">計画を印刷・PDF保存</button><button class="btn ghost" data-act="exportAnnualPlan">年間計画JSONを保存</button><button class="btn ghost" data-annual-import>年間計画JSONを読み込む</button><input id="annual-file" type="file" accept=".json,application/json" hidden></div><p class="note">年間計画JSONは別端末への配布・読み込み用です。既存の同年度計画は上書きしません。月別の関連コースは任意の参考教材です。</p></section>'
  +(full?'':'<section class="card annual-map"><h2>12か月の研修マップ</h2><button class="btn ghost annual-fill-button" data-act="fillAnnualDraft">未設定の月にたたき台を入れる</button><p class="note">用意した年間案を空欄の月にだけ追加。すでに入力した月は変更しません。</p><div class="annual-month-grid">'+monthButtons+'</div></section>'
  +'<section class="card annual-month-detail" id="annual-month-detail"><h2 id="annual-month-heading" tabindex="-1">'+esc(annualMonthLabel(year,month))+' の計画</h2><div class="field"><label for="annual-month-theme">重点・研修テーマ</label><input id="annual-month-theme" maxlength="120" value="'+esc(row.theme)+'"></div><div class="field"><label for="annual-month-objective">ねらい</label><textarea id="annual-month-objective" rows="2" maxlength="400">'+esc(row.objective)+'</textarea></div><div class="field"><label for="annual-month-activity">実践・研修の内容</label><textarea id="annual-month-activity" rows="4" maxlength="800">'+esc(row.activity)+'</textarea></div>'
- +'<div class="annual-linked-course"><b>関連コース</b><p>'+esc(course?.template.title||"未設定")+'</p>'+(course?'<div class="controls"><button class="btn ghost" data-act="annualCourseCopy">このコースの内容を見る・配布する</button><button class="btn ghost" data-annual-course="">関連付けを解除する</button></div>':'')+'</div><details class="custom-form annual-course-picker"><summary>研修ライブラリーから関連コースを選ぶ</summary><p class="note">関連付けだけを変更します。入力済みのテーマ・ねらい・実践内容はそのままです。</p><div class="template-grid">'+courseChoices+'</div></details><button class="btn primary" data-act="saveAnnualMonth">この月の計画を保存する</button></section>')
+ +'<div class="annual-linked-course"><b>関連コース</b><p>'+esc(course?.template.title||"未設定")+'</p>'+(course?'<div class="controls"><button class="btn ghost" data-act="annualCourseCopy">このコースの内容を見る・配布する</button><button class="btn ghost" data-annual-course="">関連付けを解除する</button></div>':'')+'</div><details class="custom-form annual-course-picker"><summary>研修ライブラリーから関連コースを選ぶ</summary><p class="note">関連付けだけを変更します。入力済みのテーマ・ねらい・実践内容はそのままです。</p><div class="template-grid">'+courseChoices+'</div></details><button class="btn primary" data-act="saveAnnualMonth">この月の計画を保存する</button><button class="btn ghost annual-meeting-link" data-act="openTrainingMeeting">この月の研修会を準備する →</button></section>')
  +renderAnnualTable(plan);
 }
 function persistAnnualTraining(){
@@ -2259,6 +2272,141 @@ function printAnnualPlan(){
  try{window.print();}catch{clear();toast("印刷を開始できませんでした");}
 }
 
+
+/* Monthly facilitator materials: share the agenda and blank discussion sheets, not personal records. */
+const MEETING_MAX=144;
+const MEETING_PHASES=["導入・目的の確認","実践・資料の共有","協議・改善案の検討","まとめ・次の一手"];
+const MEETING_PRESETS={30:[5,5,15,5],45:[5,10,20,10],60:[5,15,25,15]};
+const MEETING_DEFAULT_STEPS=[
+ "研修のねらいを共有し、今日考えることを確認する。",
+ "実践や資料を共有し、見えた事実と解釈を分ける。",
+ "個人で考える時間を取り、グループで手立てと改善案を検討する。",
+ "次に試す行動を一つ選び、確認する時期を決める。"
+];
+const MEETING_DEFAULT_QUESTIONS=[
+ "今日のテーマに関して、実践から分かったことは何か。",
+ "どのような手立てを次に試せそうか。",
+ "その手立ての効果を、いつ、どのように確かめるか。"
+];
+function meetingKey(year,month){
+ if(!annualValidYear(year)||!ANNUAL_MONTHS.includes(month))throw Error("meeting month");
+ return (Number(month)<4?year+1:year)+"-"+month;
+}
+function meetingValidKey(key){
+ if(typeof key!=="string"||!validMonth(key))return false;
+ const [y,m]=key.split("-").map(Number);return annualValidYear(m<4?y-1:y);
+}
+function meetingFiscalYear(key){return Number(key.slice(0,4))-(Number(key.slice(5))<4?1:0);}
+function defaultMeetingTraining(){return {version:1,selected:"",entries:{}};}
+function defaultTrainingMeeting(row=defaultAnnualMonth()){
+ const p=annualCourse(row.course);
+ return {title:row.theme||p?.template.title||"校内研修会",goal:row.objective||p?.template.goal||"",date:"",
+  preparation:row.activity||"",steps:MEETING_PHASES.map((name,i)=>({minutes:MEETING_PRESETS[45][i],text:MEETING_DEFAULT_STEPS[i]})),
+  questions:[...MEETING_DEFAULT_QUESTIONS],held:false,review:{learning:"",decision:"",next:""}};
+}
+function meetingMinutes(value){return Number.isInteger(value)&&value>=1&&value<=120?value:null;}
+function normalizeTrainingMeeting(value){
+ if(!isObj(value)||!Array.isArray(value.steps)||value.steps.length!==4||!Array.isArray(value.questions)||value.questions.length!==3||!isObj(value.review))throw Error("meeting format");
+ return {title:str(value.title,120),goal:str(value.goal,600),date:validDate(value.date)?value.date:"",
+  preparation:str(value.preparation,1500),steps:value.steps.map((step,i)=>{if(!isObj(step))throw Error("meeting step");return {minutes:meetingMinutes(step.minutes)??MEETING_PRESETS[45][i],text:str(step.text,800)};}),
+  questions:value.questions.map(q=>str(q,600)),held:value.held===true,
+  review:{learning:str(value.review.learning,3000),decision:str(value.review.decision,3000),next:str(value.review.next,3000)}};
+}
+function normalizeMeetingTraining(value){
+ const result=defaultMeetingTraining();if(value==null)return result;
+ if(!isObj(value)||value.version!==1||!isObj(value.entries)||Object.keys(value.entries).length>MEETING_MAX)throw Error("meeting training format");
+ for(const [key,entry] of Object.entries(value.entries)){
+  if(!meetingValidKey(key))throw Error("meeting key");result.entries[key]=normalizeTrainingMeeting(entry);
+ }
+ if(meetingValidKey(value.selected)&&Object.hasOwn(result.entries,value.selected))result.selected=value.selected;
+ return result;
+}
+function ensureTrainingMeeting(training,key,row){
+ if(!meetingValidKey(key))return false;
+ if(!Object.hasOwn(training.entries,key)){
+  if(Object.keys(training.entries).length>=MEETING_MAX)return false;
+  training.entries[key]=normalizeTrainingMeeting(defaultTrainingMeeting(row));
+ }
+ training.selected=key;return true;
+}
+function meetingTotal(entry){return entry.steps.reduce((sum,step)=>sum+step.minutes,0);}
+function applyMeetingPreset(entry,minutes){
+ if(!Object.hasOwn(MEETING_PRESETS,minutes))return false;
+ // Only the duration allocation changes; authored content and the review remain untouched.
+ entry.steps.forEach((step,i)=>{step.minutes=MEETING_PRESETS[minutes][i];});return true;
+}
+function meetingHandout(entry){
+ // Explicit allowlist. Never include review, completion status, personal history or XP.
+ return {title:entry.title,goal:entry.goal,date:entry.date,preparation:entry.preparation,
+  steps:entry.steps.map((step,i)=>({phase:MEETING_PHASES[i],minutes:step.minutes,text:step.text})),
+  questions:[...entry.questions],total:meetingTotal(entry)};
+}
+function currentTrainingMeeting(training=state.meetingTraining){return training.entries[training.selected]||null;}
+function meetingMonthStatus(training,key){const entry=training.entries[key];return entry?(entry.held?"実施済み":"進行案あり"):"";}
+function openTrainingMeeting(){
+ persistInputs();const plan=annualCurrentPlan(state.annualTraining),key=meetingKey(plan.year,annualSelectedMonth);
+ if(!ensureTrainingMeeting(state.meetingTraining,key,plan.months[annualSelectedMonth])){toast("保存できる研修会数の上限です");return;}
+ state.tab="training-meeting";save();render();window.scrollTo(0,0);document.getElementById("main-view")?.focus({preventScroll:true});
+}
+function backFromTrainingMeeting(){
+ persistInputs();const key=state.meetingTraining.selected;
+ if(meetingValidKey(key)){state.annualTraining.selectedYear=meetingFiscalYear(key);annualSelectedMonth=key.slice(5);}
+ state.tab="annual-training";save();render();document.getElementById("annual-month-heading")?.focus({preventScroll:true});
+}
+function renderMeetingPrint(entry,key){
+ const v=meetingHandout(entry),date=v.date||"未定";
+ const agendaRows=v.steps.map((step,i)=>'<tr><th scope="row">'+esc(step.phase)+'</th><td>'+step.minutes+'分</td><td>'+esc(step.text||"—")+'</td></tr>').join("");
+ const prompts=v.questions.map((q,i)=>'<section class="meeting-worksheet-question"><h3>問'+(i+1)+'　'+esc(q||"自由に考える")+'</h3><div class="meeting-writing-lines" aria-hidden="true"><i></i><i></i><i></i></div></section>').join("");
+ return '<section class="meeting-print-output" id="meeting-print-output" hidden><article id="meeting-agenda-print"><h1>研修会 進行案</h1><p class="meeting-print-meta">'+esc(key)+'｜実施日：'+esc(date)+'｜所要 '+v.total+'分</p><h2>'+esc(v.title||"校内研修会")+'</h2><p class="meeting-print-block"><b>ねらい：</b>'+esc(v.goal||"未設定")+'</p><p class="meeting-print-block"><b>準備すること：</b>'+esc(v.preparation||"未設定")+'</p><table class="meeting-agenda-table"><thead><tr><th>進行</th><th>時間</th><th>内容</th></tr></thead><tbody>'+agendaRows+'</tbody></table><p class="note">まなびたね｜先生っち　個人の実践・振り返り記録は含みません。</p></article><article id="meeting-worksheet-print"><h1>研修協議ワークシート</h1><p class="meeting-print-meta">'+esc(key)+'｜'+esc(date)+'</p><h2>'+esc(v.title||"校内研修会")+'</h2><p class="meeting-print-block"><b>ねらい：</b>'+esc(v.goal||"未設定")+'</p>'+prompts+'<p class="note">記入内容の扱いは学校の情報管理ルールに従ってください。児童・保護者・教職員を特定する情報は書かないでください。</p></article></section>';
+}
+function renderTrainingMeeting(){
+ const training=state.meetingTraining,key=training.selected,entry=currentTrainingMeeting(training);
+ if(!entry)return '<section class="card"><h1>月別研修会の準備</h1><p>年間計画で月を選んで研修会を作成してください。</p><button class="btn primary" data-tab="annual-training">年間研修計画へ</button></section>';
+ const stepFields=entry.steps.map((step,i)=>'<section class="meeting-step"><div class="meeting-step-head"><h3>'+String(i+1).padStart(2,"0")+' '+MEETING_PHASES[i]+'</h3><label for="meeting-min-'+i+'">分 <input id="meeting-min-'+i+'" data-meeting-minute="'+i+'" type="number" min="1" max="120" step="1" value="'+step.minutes+'"></label></div><div class="field"><label for="meeting-step-'+i+'">進行内容</label><textarea id="meeting-step-'+i+'" rows="3" maxlength="800">'+esc(step.text)+'</textarea></div></section>').join("");
+ const questionFields=entry.questions.map((q,i)=>'<div class="field"><label for="meeting-question-'+i+'">協議の問い '+(i+1)+'</label><textarea id="meeting-question-'+i+'" rows="2" maxlength="600">'+esc(q)+'</textarea></div>').join("");
+ return '<section class="card meeting-intro"><button class="btn ghost" data-act="backFromTrainingMeeting">← 年間研修計画へ戻る</button><h1>'+esc(annualMonthLabel(meetingFiscalYear(key),key.slice(5)))+'の研修会</h1><p>年間計画の内容を最初に取り込みます。後から年間計画を変更しても、この進行案と振り返りは上書きしません。</p><p class="meeting-status">'+(entry.held?"✓ 実施済み":"準備・実施前")+'</p><div class="field"><label for="meeting-title">研修会のテーマ</label><input id="meeting-title" maxlength="120" value="'+esc(entry.title)+'"></div><div class="field"><label for="meeting-date">実施予定日・実施日（任意）</label><input id="meeting-date" type="date" value="'+esc(entry.date)+'"></div><div class="field"><label for="meeting-goal">研修のねらい</label><textarea id="meeting-goal" rows="3" maxlength="600">'+esc(entry.goal)+'</textarea></div><div class="field"><label for="meeting-preparation">準備すること・資料</label><textarea id="meeting-preparation" rows="3" maxlength="1500">'+esc(entry.preparation)+'</textarea></div><p class="note">入力は端末に自動保存します。個人を特定する情報は記録しないでください。</p></section>'
+ +'<section class="card meeting-agenda"><h2>研修会の進行案</h2><p class="note">時間の目安を選ぶと、4つの進行の時間配分だけを変更します。記入した内容はそのままです。</p><div class="practice-filters meeting-preset-row">'+[30,45,60].map(v=>'<button type="button" data-meeting-preset="'+v+'">'+v+'分</button>').join("")+'</div><div class="meeting-total">合計 <b id="meeting-total" role="status">'+meetingTotal(entry)+'</b> 分</div>'+stepFields+'</section>'
+ +'<section class="card meeting-worksheet"><h2>協議用ワークシート</h2><p class="note">3つの問いを設定できます。印刷時は、参加する先生が自分で記入できる空欄を用意します。</p>'+questionFields+'<div class="controls meeting-print-actions"><button class="btn primary" data-act="printMeetingAgenda">進行案を印刷・PDF保存</button><button class="btn ghost" data-act="printMeetingWorksheet">協議シートを印刷・PDF保存</button></div><p class="note">どちらの印刷物にも、担当者の実施後の振り返りは含めません。</p></section>'
+ +'<section class="card meeting-review"><h2>研修会後の振り返り</h2><p class="note">担当者の自己研修メモです。配布資料から分離し、端末内に保存します。</p>'+[["learning","分かったこと・共有した学び"],["decision","協議で決めたこと"],["next","次回までの一手・確認時期"]].map(([id,label])=>'<div class="field"><label for="meeting-review-'+id+'">'+label+'</label><textarea id="meeting-review-'+id+'" rows="3" maxlength="3000">'+esc(entry.review[id])+'</textarea></div>').join("")+'<button type="button" class="btn '+(entry.held?"ghost":"primary")+'" data-meeting-held="'+(!entry.held)+'">'+(entry.held?"準備中に戻す（記録保持）":"研修会を実施済みにする")+'</button><p class="note">実施済みの表示は担当者の記録です。参加者の出欠・評価・個人の達成状況は収集しません。</p></section>'+renderMeetingPrint(entry,key);
+}
+function persistMeetingTraining(){
+ if(state.tab!=="training-meeting")return;
+ const entry=currentTrainingMeeting();if(!entry)return;
+ const field=id=>document.getElementById(id);
+ const read=(id,old,max)=>{const el=field(id);return el?str(el.value,max):old;};
+ entry.title=read("meeting-title",entry.title,120);entry.goal=read("meeting-goal",entry.goal,600);entry.preparation=read("meeting-preparation",entry.preparation,1500);
+ const date=field("meeting-date");if(date&&(date.value===""||validDate(date.value)))entry.date=date.value;
+ entry.steps.forEach((step,i)=>{
+  const min=field("meeting-min-"+i);
+  if(min){const value=meetingMinutes(Number(min.value));if(value!==null)step.minutes=value;}
+  step.text=read("meeting-step-"+i,step.text,800);
+ });
+ entry.questions=entry.questions.map((q,i)=>read("meeting-question-"+i,q,600));
+ for(const k of ["learning","decision","next"])entry.review[k]=read("meeting-review-"+k,entry.review[k],3000);
+ const total=field("meeting-total");if(total)total.textContent=String(meetingTotal(entry));
+}
+function bindMeetingTraining(){
+ if(state.tab!=="training-meeting")return;
+ app.querySelectorAll("[data-meeting-minute]").forEach(el=>el.addEventListener("change",()=>{
+  const entry=currentTrainingMeeting(),i=Number(el.dataset.meetingMinute);if(entry?.steps[i])el.value=entry.steps[i].minutes;
+ }));
+ app.querySelectorAll("[data-meeting-preset]").forEach(btn=>btn.onclick=()=>{
+  persistInputs();const entry=currentTrainingMeeting();if(!entry||!applyMeetingPreset(entry,Number(btn.dataset.meetingPreset)))return;
+  save();render();app.querySelector('[data-meeting-preset="'+btn.dataset.meetingPreset+'"]')?.focus({preventScroll:true});
+ });
+ const held=app.querySelector("[data-meeting-held]");
+ if(held)held.onclick=()=>{persistInputs();const entry=currentTrainingMeeting();if(!entry)return;entry.held=held.dataset.meetingHeld==="true";save();render();toast(entry.held?"研修会を実施済みにしました":"準備中に戻しました。記録は残っています");};
+}
+function printMeetingDocument(mode){
+ persistInputs();const entry=currentTrainingMeeting();if(!entry||!["agenda","worksheet"].includes(mode))return;
+ if(!confirm("配布する内容に個人を特定する情報がないことを確認しましたか？ 実施後の振り返りは印刷しません。"))return;
+ render();const output=document.getElementById("meeting-print-output");if(!output)return;
+ output.hidden=false;document.body.classList.add(mode==="agenda"?"printing-meeting-agenda":"printing-meeting-worksheet");
+ const clear=()=>{output.hidden=true;document.body.classList.remove("printing-meeting-agenda","printing-meeting-worksheet");window.removeEventListener("afterprint",clear);};
+ window.addEventListener("afterprint",clear,{once:true});
+ try{window.print();}catch{clear();toast("印刷を開始できませんでした");}
+}
+
 function defaultState(){
   return {
     setup:false,
@@ -2274,7 +2422,7 @@ function defaultState(){
     weekNotes:{},    // {"2026-W23": "来週の重点テキスト"}
     monthChecks:{},  // {"2026-04": {itemId:true,...}}
     monthNotes:{},   // {"2026-04": {review:"今月の所感", outlook:"翌月の見通し"}}
-    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, evolution:"base", collectionGoal:"", portfolioNotes:{}, restDays:{}, restPolicy:{weekends:false,since:""}, program30:defaultProgram30(), customTraining:defaultCustomTraining(), annualTraining:defaultAnnualTraining(), version:2
+    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, evolution:"base", collectionGoal:"", portfolioNotes:{}, restDays:{}, restPolicy:{weekends:false,since:""}, program30:defaultProgram30(), customTraining:defaultCustomTraining(), annualTraining:defaultAnnualTraining(), meetingTraining:defaultMeetingTraining(), version:2
   };
 }
 const isObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
@@ -2300,12 +2448,13 @@ function normalizeState(v){
  d.program30=normalizeProgram30(v.program30);
  d.customTraining=normalizeCustomTraining(v.customTraining);
  d.annualTraining=normalizeAnnualTraining(v.annualTraining);
+ d.meetingTraining=normalizeMeetingTraining(v.meetingTraining);
  d.collectionGoal=typeof v.collectionGoal==='string'&&ORDER.includes(v.collectionGoal)?v.collectionGoal:'';
  d.player={...d.player,name:str(p.name,12)||"たまちゃん",teacher:str(p.teacher,20),schoolType:["小","中","高","特"].includes(p.schoolType)?p.schoolType:"小",startDate:p.startDate,lastDone:validDate(p.lastDone)?p.lastDone:"",totalXp:p.totalXp};
  for(const k of ["streak","bestStreak","daysDone","perfectDays","reflections"])d.player[k]=nat(p[k]);
  syncXp(d.player);
  for(const c of ORDER)d.stats[c]=nat(v.stats?.[c]);
- d.tab=["home","today","records","growth","monthly","practice","portfolio","program","program-report","custom-program","training-library","annual-training"].includes(v.tab)?v.tab:"home";
+ d.tab=["home","today","records","growth","monthly","practice","portfolio","program","program-report","custom-program","training-library","annual-training","training-meeting"].includes(v.tab)?v.tab:"home";
  if(v.today!=null)d.today=normalizeDay(v.today);
  if(v.tomorrow!=null)d.tomorrow=normalizeMissions(v.tomorrow);
  function entries(value){if(value==null)return [];if(!isObj(value))throw Error("record map");return Object.entries(value);}
@@ -2595,6 +2744,7 @@ function render(){
   else if(state.tab==="custom-program") html += renderCustomTraining();
   else if(state.tab==="training-library") html += renderTrainingLibrary();
   else if(state.tab==="annual-training") html += renderAnnualTraining();
+  else if(state.tab==="training-meeting") html += renderTrainingMeeting();
   html += '</main><p id="storage-status" class="storage-status" role="status"></p>';
   app.innerHTML = html;
   storageStatus();
@@ -3198,12 +3348,14 @@ function bind(){
   bindTrainingTemplates();
   bindTrainingLibrary();
   bindAnnualTraining();
+  bindMeetingTraining();
   app.querySelectorAll("[data-pace]").forEach(b=>b.onclick=()=>setTodayPace(b.dataset.pace));
   app.querySelectorAll("[data-focus-mission]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.focusMission),m=state.today.missions[i];if(!m)return;persistInputs();state.today.focusId=m.id;save();render();});
   app.querySelectorAll("[data-evolution]").forEach(b=>b.onclick=()=>{const key=b.dataset.evolution;if(key!=="base"&&(!Object.hasOwn(EVOLUTIONS,key)||evolutionProgress(state)[key]<EVOLUTION_GOAL))return;state.evolution=key;save();render();toast("先生っちのすがたを変更しました");});
   const map={
     settings:()=>{persistInputs();openSettings();}, reroll:rerollToday, goReflect:goReflect, backActive:()=>{ persistInputs(); state.today.phase="active"; save(); render(); },
     printAnnualPlan, exportAnnualPlan, fillAnnualDraft, saveAnnualMonth, annualCourseCopy,
+    openTrainingMeeting, backFromTrainingMeeting, printMeetingAgenda:()=>printMeetingDocument('agenda'), printMeetingWorksheet:()=>printMeetingDocument('worksheet'),
     printPortfolio, exportPortfolio, printProgramReport:()=>printProgramDocument('report'), printProgramCard:()=>printProgramDocument('card'), exportProgramReport,
     commit:commitDay, setupTmr:()=>{ state.tomorrow=generateMissions(shift(state.today.date,1)); save(); render(); },
     rerollTmr:()=>{ state.tomorrow=generateMissions(shift(state.today.date,1)); save(); render(); },
@@ -3251,6 +3403,7 @@ function persistInputs(){
   persistProgram30();
   persistCustomTraining();
   persistAnnualTraining();
+  persistMeetingTraining();
   if(state.today){saveActiveInputs();saveKpt();}
   app.querySelectorAll("textarea[id^='wn_']").forEach(el=>{state.weekNotes[el.id.slice(3)]=el.value;});
   app.querySelectorAll("textarea[id^='mrev_']").forEach(el=>{const key=el.id.slice(5),out=document.getElementById("mout_"+key);state.monthNotes[key]={review:el.value,outlook:out?.value||""};});
