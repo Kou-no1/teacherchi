@@ -120,3 +120,22 @@ test("custom training backup migration preserves notes, archive status, and reje
 test("custom course and theme limits preserve prior entries",()=>{
  assert.equal(run("(()=>{const p=defaultCustomTraining();for(let i=0;i<8;i++)addCustomCourse(p,'course '+i,'');const c=customCurrent(p);for(let i=0;i<30;i++)addCustomTheme(c,'team','theme '+i,'action','');return !addCustomCourse(p,'extra','')&&!addCustomTheme(c,'team','extra','action','')&&p.courses.length===8&&c.themes.length===30})()"),true);
 });
+
+test("three presets are valid, each with six practice themes",()=>{
+ assert.equal(run("TRAINING_TEMPLATE_PRESETS.length===3&&TRAINING_TEMPLATE_PRESETS.every(p=>validateTrainingTemplate(p.template).themes.length===6)"),true);
+});
+test("course distribution excludes all personal record fields and creates a new blank copy",()=>{
+ assert.equal(run("(()=>{const x=defaultCustomTraining();addCustomCourse(x,'Study','Goal');const c=customCurrent(x);addCustomTheme(c,'jugyo','Topic','Action','Question');const m=customTheme(c);m.note='SECRET';m.next='PRIVATE';setCustomCompletion(c,m.id,true,'2026-12-09');const before=JSON.stringify(c),v=courseTemplate(c),raw=JSON.stringify(v);if(raw.includes('SECRET')||raw.includes('PRIVATE')||raw.includes('completedOn')||raw.includes('definitionLocked')||Object.keys(v.themes[0]).length!==4)return false;if(!importTrainingTemplate(x,v))return false;const copy=customCurrent(x);return x.courses.length===2&&copy.id!==c.id&&copy.themes[0].note===''&&!copy.themes[0].done&&copy.themes[0].completedOn===''&&before===JSON.stringify(c)})()"),true);
+});
+test("strict template validation rejects backups, private record fields, invalid categories and excessive content",()=>{
+ assert.throws(()=>run("validateTrainingTemplate(defaultState())"));
+ assert.throws(()=>run("(()=>{const v=JSON.parse(JSON.stringify(TRAINING_TEMPLATE_PRESETS[0].template));v.themes[0].note='private';return validateTrainingTemplate(v)})()"));
+ assert.throws(()=>run("(()=>{const v=JSON.parse(JSON.stringify(TRAINING_TEMPLATE_PRESETS[0].template));v.themes[0].cat='__proto__';return validateTrainingTemplate(v)})()"));
+ assert.throws(()=>run("(()=>{const v=JSON.parse(JSON.stringify(TRAINING_TEMPLATE_PRESETS[0].template));v.title='x'.repeat(81);return validateTrainingTemplate(v)})()"));
+});
+test("import is atomic at the course limit and rejects malformed definitions",()=>{
+ assert.equal(run("(()=>{const x=defaultCustomTraining();for(let i=0;i<8;i++)addCustomCourse(x,'Course '+i,'');const before=JSON.stringify(x);return !importTrainingTemplate(x,TRAINING_TEMPLATE_PRESETS[0].template)&&JSON.stringify(x)===before})()"),true);
+});
+test("theme edits are permitted only before a theme has been used and preserve stable IDs",()=>{
+ assert.equal(run("(()=>{const x=defaultCustomTraining();addCustomCourse(x,'Course','');const c=customCurrent(x);addCustomTheme(c,'jugyo','Old','Action','');const m=customTheme(c);if(!editCustomTheme(c,m.id,'seito','New','New action','Why?')||m.id!=='t1'||m.title!=='New')return false;setCustomCompletion(c,m.id,true,'2026-12-09');setCustomCompletion(c,m.id,false);if(editCustomTheme(c,m.id,'jugyo','Again','Action',''))return false;const a=normalizeCustomTraining(x);return a.courses[0].themes[0].definitionLocked===true&&!themeCanEdit(a.courses[0],a.courses[0].themes[0])})()"),true);
+});
