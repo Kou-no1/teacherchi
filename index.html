@@ -447,6 +447,10 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
  body.printing-program-report #program-report-print{border:0;padding:0}
  .training-table-wrap{overflow:visible}.training-table tr,.training-note,.training-certificate{break-inside:avoid}.training-report h3{break-after:avoid}.training-certificate{margin:12mm auto!important;max-width:160mm;padding:22mm 10mm!important}
 }
+
+/* Teacher training templates: preview before exporting/importing, no records in the file. */
+.training-template-panel{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.training-template-panel h2{font-size:17px;margin:0 0 6px}.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.template-choice{min-height:112px;min-width:0;background:white;border:1px solid var(--cta-border);border-radius:12px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}.template-choice small{font-size:11px;color:var(--ink-soft)}.template-choice b{font-size:14px;line-height:1.4}.template-choice span{font-size:12px;line-height:1.5}.template-choice-link{margin-top:auto;color:var(--cta-primary);font-weight:700}.template-choice:disabled{opacity:.5;cursor:not-allowed}.template-import-button{width:100%;margin:8px 0;min-height:48px}.template-preview-title{font-size:18px;font-weight:800;overflow-wrap:anywhere}.template-dialog .custom-goal,.template-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}.template-dialog .template-preview-list{margin:10px 0}.template-dialog .template-preview-list summary{height:auto;min-height:48px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}.template-confirm{display:flex;gap:8px;min-height:48px;align-items:center;margin:10px 0}.template-confirm input{flex:none;width:20px;height:20px}.template-dialog #template-apply{width:100%}.template-dialog #template-apply:disabled{opacity:.5;cursor:not-allowed}.template-edit{margin-top:14px}
+@media(max-width:520px){.template-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1218,7 +1222,7 @@ function normalizeCustomTraining(v){
   const themeIds=new Set();
   for(const m of c.themes){
    if(!isObj(m)||!customId(m.id,"t")||themeIds.has(m.id)||!str(m.title,100).trim()||!str(m.action,800).trim()||!ORDER.includes(m.cat))throw Error("custom theme");
-   themeIds.add(m.id);course.themes.push({id:m.id,cat:m.cat,title:str(m.title,100),action:str(m.action,800),reflection:str(m.reflection,500),note:str(m.note,3000),next:str(m.next,3000),done:m.done===true,completedOn:m.done===true&&validDate(m.completedOn)?m.completedOn:""});
+   themeIds.add(m.id);course.themes.push({id:m.id,cat:m.cat,title:str(m.title,100),action:str(m.action,800),reflection:str(m.reflection,500),note:str(m.note,3000),next:str(m.next,3000),definitionLocked:m.definitionLocked===true||m.done===true||!!str(m.note,3000).trim()||!!str(m.next,3000).trim()||validDate(m.completedOn),done:m.done===true,completedOn:m.done===true&&validDate(m.completedOn)?m.completedOn:""});
   }
   course.nextTheme=Math.max(1,...course.themes.map(m=>Number(m.id.slice(1))+1),nat(c.nextTheme,100000000));
   if(themeIds.has(c.selected))course.selected=c.selected;
@@ -1244,25 +1248,267 @@ function addCustomTheme(course,cat,title,action,reflection){
 function setCustomCompletion(course,id,done,date=todayStr()){
  if(!course||course.archived||typeof done!=="boolean"||done&&!validDate(date))return false;
  const m=course.themes.find(x=>x.id===id);if(!m)return false;
- m.completedOn=done?(m.done&&m.completedOn?m.completedOn:date):"";m.done=done;return true;
+ if(done)m.definitionLocked=true;m.completedOn=done?(m.done&&m.completedOn?m.completedOn:date):"";m.done=done;return true;
 }
 function setCustomArchived(course,on){if(!course||typeof on!=="boolean")return false;course.archived=on;return true;}
+
+/* Share only course definitions, never personal learning records. */
+const TRAINING_TEMPLATE_PRESETS=[
+ {
+  "id": "class-safety",
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "安心して学べる学級づくり",
+   "goal": "子どもが安心して参加・相談できる仕組みを見直す。",
+   "themes": [
+    {
+     "cat": "gakkyu",
+     "title": "安心できる約束",
+     "action": "困ったときの伝え方と、意見が異なっても尊重する約束を確認する。",
+     "reflection": "子ども自身の言葉で説明できるか。"
+    },
+    {
+     "cat": "seito",
+     "title": "参加方法の選択肢",
+     "action": "挙手・短い記述・合図など複数の参加方法を用意する。",
+     "reflection": "実際に使いやすかったか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "間違いから学ぶ授業",
+     "action": "考え方の違いを理由とともに扱い、再挑戦の機会を設ける。",
+     "reflection": "安心して考え直せる雰囲気だったか。"
+    },
+    {
+     "cat": "team",
+     "title": "学年で対応をそろえる",
+     "action": "個人情報を共有せず共通する声かけや相談手順を確認する。",
+     "reflection": "一人で抱え込まない仕組みか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "相談経路を確認する",
+     "action": "学校で定めた相談先と報告手順を確認する。緊急時は現場対応を優先する。",
+     "reflection": "迷う場合の相談先が明確か。"
+    },
+    {
+     "cat": "ningen",
+     "title": "次の改善を一つ決める",
+     "action": "行った働きかけと見えた変化を、個人を特定しない形で整理する。",
+     "reflection": "次に確かめたい手立ては何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "lesson-study",
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "授業研究・発問と見取り",
+   "goal": "授業の目標から発問・子どもの反応・改善をつなぐ。",
+   "themes": [
+    {
+     "cat": "jugyo",
+     "title": "ゴールを言葉にする",
+     "action": "本時のゴールと子どもが説明できる姿を一つ考える。",
+     "reflection": "学習活動とつながるか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "中心発問を練る",
+     "action": "答えだけでなく根拠が見える問いを一つ作る。",
+     "reflection": "どのような考えが生まれたか。"
+    },
+    {
+     "cat": "seito",
+     "title": "参加の様子を見取る",
+     "action": "発言だけでなく書く・操作する・聴く参加にも着目する。",
+     "reflection": "次に支援したい学び方は何か。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "終末で学びを確認する",
+     "action": "短い説明や例題で本時の学びを確かめる。",
+     "reflection": "ゴールに対し何が分かったか。"
+    },
+    {
+     "cat": "team",
+     "title": "研究協議を行動につなぐ",
+     "action": "事実・解釈・提案を分けて協議し改善点を一つ選ぶ。",
+     "reflection": "次に試す行動は明確か。"
+    },
+    {
+     "cat": "ningen",
+     "title": "改善結果を比べる",
+     "action": "次の授業で手立てを試し条件と見えた変化を振り返る。",
+     "reflection": "継続点と改善点は何か。"
+    }
+   ]
+  }
+ },
+ {
+  "id": "school-research",
+  "template": {
+   "format": "teacherchi-course-template",
+   "version": 1,
+   "title": "校内研究・実践の共有",
+   "goal": "研究主題を日常の実践に結びつけ、同僚と学び合う。",
+   "themes": [
+    {
+     "cat": "team",
+     "title": "主題を実践の問いに変える",
+     "action": "研究主題から各学級・教科で試せる問いを一つ選ぶ。",
+     "reflection": "どの行動が主題と結びつくか。"
+    },
+    {
+     "cat": "jugyo",
+     "title": "手立てと観察点を決める",
+     "action": "試す手立てと確認する行動や成果を決める。",
+     "reflection": "観察点は具体的か。"
+    },
+    {
+     "cat": "ningen",
+     "title": "短い実践メモを作る",
+     "action": "目的・手立て・変化・次の一手を整理する。児童個人の情報は書かない。",
+     "reflection": "再現できる情報になったか。"
+    },
+    {
+     "cat": "team",
+     "title": "短時間の実践共有",
+     "action": "同僚の都合に配慮し一つの工夫と質問を共有する。",
+     "reflection": "次につながる気づきはあったか。"
+    },
+    {
+     "cat": "anzen",
+     "title": "研究記録の扱いを点検",
+     "action": "学校の情報管理ルールと共有範囲を確認する。",
+     "reflection": "外部に出せる情報とそうでない情報を区別できるか。"
+    },
+    {
+     "cat": "gakkyu",
+     "title": "次の実践を無理なく続ける",
+     "action": "状況に合う継続方法と振り返る時期を決める。",
+     "reflection": "負担を増やさない工夫は何か。"
+    }
+   ]
+  }
+ }
+];
+
+const TEMPLATE_MAX_BYTES=256*1024;
+function templateString(value,max,required=false){
+ if(typeof value!=="string"||value.length>max||required&&!value.trim())throw Error("template field");
+ return value.trim();
+}
+function exactTemplateKeys(value,keys){
+ return isObj(value)&&Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k));
+}
+function validateTrainingTemplate(value){
+ if(!exactTemplateKeys(value,["format","version","title","goal","themes"])||value.format!=="teacherchi-course-template"||value.version!==1||!Array.isArray(value.themes)||value.themes.length<1||value.themes.length>CUSTOM_MAX_THEMES)throw Error("template format");
+ return {format:"teacherchi-course-template",version:1,title:templateString(value.title,80,true),goal:templateString(value.goal,500),themes:value.themes.map(m=>{
+  if(!exactTemplateKeys(m,["cat","title","action","reflection"])||!ORDER.includes(m.cat))throw Error("template theme");
+  return {cat:m.cat,title:templateString(m.title,100,true),action:templateString(m.action,800,true),reflection:templateString(m.reflection,500)};
+ })};
+}
+function courseTemplate(course){
+ if(!course)throw Error("course required");
+ return validateTrainingTemplate({format:"teacherchi-course-template",version:1,title:course.title,goal:course.goal,themes:course.themes.map(({cat,title,action,reflection})=>({cat,title,action,reflection}))});
+}
+function importTrainingTemplate(training,value){
+ const v=validateTrainingTemplate(value);
+ if(training.courses.length>=CUSTOM_MAX_COURSES||!Number.isInteger(training.nextCourse)||training.nextCourse<1||training.nextCourse>99999999)return false;
+ const id="c"+training.nextCourse;if(training.courses.some(c=>c.id===id))return false;
+ const themes=v.themes.map((m,i)=>({...m,id:"t"+(i+1),note:"",next:"",done:false,completedOn:""}));
+ training.courses.push({id,title:v.title,goal:v.goal,archived:false,nextTheme:themes.length+1,selected:themes[0].id,themes});
+ training.nextCourse++;training.selected=id;return true;
+}
+function themeCanEdit(course,m){
+ return !!course&&!course.archived&&!!m&&!m.done&&!m.completedOn&&!m.note.trim()&&!m.next.trim()&&!m.definitionLocked;
+}
+function editCustomTheme(course,id,cat,title,action,reflection){
+ const m=course?.themes.find(x=>x.id===id);
+ if(!themeCanEdit(course,m)||!ORDER.includes(cat))return false;
+ try{title=templateString(title,100,true);action=templateString(action,800,true);reflection=templateString(reflection,500);}catch{return false;}
+ Object.assign(m,{cat,title,action,reflection});return true;
+}
+function renderTemplatePanel(training){
+ const full=training.courses.length>=CUSTOM_MAX_COURSES;
+ return '<section class="training-template-panel"><h2>研修テンプレート</h2><p>共通の研修テーマを新しいコースとして取り込めます。個人の記録は共有しません。</p><div class="template-grid">'+TRAINING_TEMPLATE_PRESETS.map(p=>'<button type="button" class="template-choice" data-template-preset="'+p.id+'"'+(full?' disabled':'')+'><small>見本コース · '+p.template.themes.length+' テーマ</small><b>'+esc(p.template.title)+'</b><span>'+esc(p.template.goal)+'</span><span class="template-choice-link">内容を確認する →</span></button>').join("")+'</div><button class="btn ghost template-import-button" data-template-import'+(full?' disabled':'')+'>研修テンプレートJSONを読み込む</button><input id="template-file" type="file" accept=".json,application/json" hidden>'+(full?'<p class="note">最大8コースに達しています。保管済みも件数に含みます。</p>':'<p class="note">読み込みは端末内で行い、既存コースを上書きしません。</p>')+'</section>';
+}
+function renderThemeEdit(course,m){
+ if(!themeCanEdit(course,m))return '<p class="note">実践・記入したことのあるテーマの内容は固定します。別の内容は新しいテーマとして追加してください。</p>';
+ return '<details class="custom-form template-edit"><summary>実践前のテーマ内容を編集する</summary><form id="custom-edit-form"><div class="field"><label>分野</label><div class="practice-filters custom-category">'+ORDER.map(c=>'<label><input type="radio" name="edit-category" value="'+c+'"'+(c===m.cat?' checked':'')+'> '+esc(CATS[c].label)+'</label>').join("")+'</div></div><div class="field"><label for="edit-theme-title">テーマ名</label><input id="edit-theme-title" required maxlength="100" value="'+esc(m.title)+'"></div><div class="field"><label for="edit-theme-action">実践すること</label><textarea id="edit-theme-action" required maxlength="800" rows="3">'+esc(m.action)+'</textarea></div><div class="field"><label for="edit-theme-question">振り返りの問い</label><textarea id="edit-theme-question" maxlength="500" rows="2">'+esc(m.reflection)+'</textarea></div><button class="btn primary" type="submit">テーマ内容を保存する</button></form></details>';
+}
+function showTemplatePreview(value,mode){
+ const template=validateTrainingTemplate(value),training=state.customTraining,importing=mode==="import",trigger=document.activeElement;
+ const close=()=>{closeModal();if(trigger?.isConnected)trigger.focus({preventScroll:true});};
+ const full=training.courses.length>=CUSTOM_MAX_COURSES;
+ modalRoot.innerHTML='<div class="scrim" id="scrim"><div class="sheet template-dialog" role="dialog" aria-modal="true" aria-labelledby="template-heading" tabindex="-1"><button class="sheet-close" id="pclose" type="button">とじる</button><h3 id="template-heading">'+(importing?'取り込む研修コースを確認':'配布する研修内容を確認')+'</h3><p class="template-preview-title">'+esc(template.title)+'</p><p class="custom-goal">'+esc(template.goal)+'</p><p class="note">'+template.themes.length+' テーマ。'+(importing?'新しいコースとして追加します。':'研修内容だけを書き出します。気づき・次の一手・完了状態・日付・氏名は含みません。')+'</p><div class="template-preview-list">'+template.themes.map((m,i)=>'<details class="custom-form"><summary>'+String(i+1).padStart(2,"0")+'｜'+esc(m.title)+'</summary><p class="note">'+esc(CATS[m.cat].label)+'</p><p class="template-text">'+esc(m.action)+'</p>'+(m.reflection?'<p class="template-text"><b>振り返り：</b>'+esc(m.reflection)+'</p>':'')+'</details>').join("")+'</div><p class="note">学校名・児童・保護者・同僚を特定する情報を定義文に含めないでください。</p><label class="privacy-opt template-confirm"><input type="checkbox" id="template-confirm">研修内容に個人を特定する情報がないことを確認しました</label><button class="btn primary" id="template-apply" disabled>'+(importing?'新しいコースとして追加する':'テンプレートJSONを書き出す')+'</button>'+(importing&&full?'<p class="note">コース上限のため追加できません。</p>':'')+'</div></div>';
+ const sheet=modalRoot.querySelector(".template-dialog"),check=document.getElementById("template-confirm"),apply=document.getElementById("template-apply"),cancel=document.getElementById("pclose");
+ cancel.onclick=close;document.getElementById("scrim").onclick=e=>{if(e.target.id==="scrim")close();};
+ check.onchange=()=>{apply.disabled=!check.checked||(importing&&full);};
+ sheet.onkeydown=e=>{
+  if(e.key==="Escape"){e.preventDefault();close();return;}
+  if(e.key!=="Tab")return;
+  const items=[...sheet.querySelectorAll('button:not([disabled]),input:not([disabled]),summary,[href]')].filter(x=>x.getClientRects().length);
+  if(!items.length)return;const first=items[0],last=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+ };
+ apply.onclick=()=>{
+  if(!check.checked||state.customTraining!==training)return;
+  if(importing){
+   const candidate=normalizeCustomTraining(training);
+   if(!importTrainingTemplate(candidate,template)){toast("コースを追加できませんでした");return;}
+   state.customTraining=candidate;
+   if(!save()){state.customTraining=training;save();toast("保存できませんでした。元のコースを保持しました");return;}
+   close();render();document.getElementById("main-view")?.focus({preventScroll:true});toast("新しい研修コースを追加しました");
+  }else{downloadBackup(JSON.stringify(template,null,2),"teacherchi-course-template.json");close();toast("研修内容のみを書き出しました");}
+ };
+ cancel.focus();
+}
+function bindTrainingTemplates(){
+ if(state.tab!=="custom-program")return;
+ const training=state.customTraining;
+ app.querySelectorAll("[data-template-preset]").forEach(btn=>btn.onclick=()=>{persistInputs();const p=TRAINING_TEMPLATE_PRESETS.find(x=>x.id===btn.dataset.templatePreset);if(p)showTemplatePreview(p.template,"import");});
+ const input=document.getElementById("template-file"),imp=app.querySelector("[data-template-import]");
+ if(input&&imp){
+  imp.onclick=()=>input.click();
+  input.onchange=async()=>{
+   const file=input.files?.[0];input.value="";if(!file)return;
+   if(file.size>TEMPLATE_MAX_BYTES){toast("256KB以内のテンプレートJSONを選んでください");return;}
+   try{const template=validateTrainingTemplate(JSON.parse((await file.text()).replace(/^\uFEFF/,"")));if(state.customTraining!==training||state.tab!=="custom-program")return;persistInputs();showTemplatePreview(template,"import");}
+   catch{toast("対応する研修テンプレートではありません。元の記録は変更していません");}
+  };
+ }
+ const exp=app.querySelector("[data-template-export]");
+ if(exp)exp.onclick=()=>{persistInputs();try{showTemplatePreview(courseTemplate(customCurrent(training)),"export");}catch{toast("実践テーマを1件以上作成してください");}};
+ const edit=document.getElementById("custom-edit-form");
+ if(edit)edit.onsubmit=e=>{
+  e.preventDefault();persistInputs();const course=customCurrent(training),m=customTheme(course);
+  if(!m||!editCustomTheme(course,m.id,edit.querySelector('input[name="edit-category"]:checked')?.value,document.getElementById("edit-theme-title").value,document.getElementById("edit-theme-action").value,document.getElementById("edit-theme-question").value)){toast("未実践・未記入のテーマだけ編集できます");return;}
+  save();render();toast("実践テーマを更新しました");
+ };
+}
+
 function renderCustomTraining(){
  const training=state.customTraining,course=customCurrent(training),m=customTheme(course);
  const list=training.courses.map(c=>{const p=customCourseSummary(c);return '<button type="button" class="custom-course'+(course?.id===c.id?' selected':'')+'" data-custom-course="'+c.id+'" aria-pressed="'+(course?.id===c.id)+'"><b>'+esc(c.title)+'</b><small>'+p.done+' / '+p.total+' テーマ完了'+(c.archived?' · 保管中':'')+'</small></button>';}).join("");
  const creation=training.courses.length<CUSTOM_MAX_COURSES?'<details class="custom-form"'+(!training.courses.length?' open':'')+'><summary>＋ 新しい研修コースを作る</summary><form id="custom-course-form"><div class="field"><label for="custom-course-title">コース名</label><input id="custom-course-title" maxlength="80" required placeholder="例：理科の発問を改善する"></div><div class="field"><label for="custom-course-goal">研修のねらい（任意）</label><textarea id="custom-course-goal" maxlength="500" rows="2"></textarea></div><button class="btn primary" type="submit">コースを作成</button></form></details>':'<p class="note">コースは保管済みを含め最大8件です。</p>';
- const start='<section class="card custom-intro"><button class="btn ghost" data-tab="program">← 30日実践へ</button><h1>オリジナル研修コース</h1><p>自分の研修テーマを作り、実践と振り返りを積み重ねます。すべて端末内の記録です。標準30日コースや経験値には影響しません。</p><p class="note">個人を特定する情報は入力しないでください。未保存の作成フォームは移動前に保存してください。</p><div class="custom-course-grid">'+list+'</div>'+creation+'</section>';
+ const start='<section class="card custom-intro"><button class="btn ghost" data-tab="program">← 30日実践へ</button><h1>オリジナル研修コース</h1><p>自分の研修テーマを作り、実践と振り返りを積み重ねます。すべて端末内の記録です。標準30日コースや経験値には影響しません。</p><p class="note">個人を特定する情報は入力しないでください。未保存の作成フォームは移動前に保存してください。</p><div class="custom-course-grid">'+list+'</div>'+creation+renderTemplatePanel(training)+'</section>';
  if(!course)return start+'<p class="card empty">最初の研修コースを作ってみましょう。</p>';
  const p=customCourseSummary(course);
  const tabs=course.themes.map((x,i)=>'<button type="button" class="program-day'+(x.id===m?.id?' selected':'')+'" data-custom-theme="'+x.id+'" aria-pressed="'+(x.id===m?.id)+'"><small>テーマ '+(i+1)+' · '+esc(CATS[x.cat].label)+'</small><b>'+esc(x.title)+'</b><span>'+(x.done?'✓ 完了':x.note.trim()||x.next.trim()?'下書き':'未実践')+'</span></button>').join("");
- const detail=m?'<section class="card custom-detail"><h2 id="custom-theme-heading" tabindex="-1">'+esc(m.title)+'</h2><p class="note">'+esc(CATS[m.cat].label)+'</p><p class="program-task"><b>実践すること</b>'+esc(m.action)+'</p>'+(m.reflection?'<div class="program-reflect"><b>振り返りの問い</b><p>'+esc(m.reflection)+'</p></div>':'')+'<div class="field"><label for="custom-note">気づいたこと</label><textarea id="custom-note" rows="3" maxlength="3000"'+(course.archived?' readonly':'')+'>'+esc(m.note)+'</textarea></div><div class="field"><label for="custom-next">次の一手</label><textarea id="custom-next" rows="2" maxlength="3000"'+(course.archived?' readonly':'')+'>'+esc(m.next)+'</textarea></div>'+(course.archived?'<p class="note">保管中です。再開すれば編集できます。</p>':m.done?'<p class="program-finished">✓ 完了 '+esc(m.completedOn)+'</p><button class="btn ghost" data-custom-complete="false">未完了に戻す（メモ保持）</button>':'<button class="btn primary" data-custom-complete="true">実践した ✓</button>')+'</section>':'';
+ const detail=m?'<section class="card custom-detail"><h2 id="custom-theme-heading" tabindex="-1">'+esc(m.title)+'</h2><p class="note">'+esc(CATS[m.cat].label)+'</p><p class="program-task"><b>実践すること</b>'+esc(m.action)+'</p>'+(m.reflection?'<div class="program-reflect"><b>振り返りの問い</b><p>'+esc(m.reflection)+'</p></div>':'')+'<div class="field"><label for="custom-note">気づいたこと</label><textarea id="custom-note" rows="3" maxlength="3000"'+(course.archived?' readonly':'')+'>'+esc(m.note)+'</textarea></div><div class="field"><label for="custom-next">次の一手</label><textarea id="custom-next" rows="2" maxlength="3000"'+(course.archived?' readonly':'')+'>'+esc(m.next)+'</textarea></div>'+(course.archived?'<p class="note">保管中です。再開すれば編集できます。</p>':m.done?'<p class="program-finished">✓ 完了 '+esc(m.completedOn)+'</p><button class="btn ghost" data-custom-complete="false">未完了に戻す（メモ保持）</button>':'<button class="btn primary" data-custom-complete="true">実践した ✓</button>')+renderThemeEdit(course,m)+'</section>':'';
  const add=!course.archived&&course.themes.length<CUSTOM_MAX_THEMES?'<details class="custom-form"'+(!course.themes.length?' open':'')+'><summary>＋ 実践テーマを追加する</summary><form id="custom-theme-form"><div class="field"><label>分野</label><div class="practice-filters custom-category">'+ORDER.map(c=>'<label><input type="radio" name="custom-category" value="'+c+'"'+(c===ORDER[0]?' checked':'')+'> '+esc(CATS[c].label)+'</label>').join("")+'</div></div><div class="field"><label for="custom-theme-title">テーマ名</label><input id="custom-theme-title" required maxlength="100"></div><div class="field"><label for="custom-theme-action">実践すること</label><textarea id="custom-theme-action" required rows="3" maxlength="800"></textarea></div><div class="field"><label for="custom-theme-question">振り返りの問い（任意）</label><textarea id="custom-theme-question" rows="2" maxlength="500"></textarea></div><button class="btn primary" type="submit">テーマを追加</button></form></details>':'<p class="note">'+(course.archived?'保管中のコースです。':'テーマは1コース最大30件です。')+'</p>';
- return start+'<section class="card custom-overview"><h2>'+esc(course.title)+'</h2>'+(course.goal?'<p class="custom-goal">'+esc(course.goal)+'</p>':'')+'<div class="program-count"><b>'+p.done+'</b> / '+p.total+' テーマ完了</div><div class="day-track"><i style="width:'+(p.total?p.done/p.total*100:0)+'%"></i></div><p class="note">'+(p.drafts?'下書き '+p.drafts+' 件。':'')+'テーマを選んで記録を続けられます。</p><div class="program-day-grid">'+tabs+'</div>'+add+'<button class="btn ghost" data-custom-archive="'+(!course.archived)+'">'+(course.archived?'このコースを再開する':'このコースを保管する（記録保持）')+'</button></section>'+detail;
+ return start+'<section class="card custom-overview"><h2>'+esc(course.title)+'</h2>'+(course.goal?'<p class="custom-goal">'+esc(course.goal)+'</p>':'')+'<div class="program-count"><b>'+p.done+'</b> / '+p.total+' テーマ完了</div><div class="day-track"><i style="width:'+(p.total?p.done/p.total*100:0)+'%"></i></div><p class="note">'+(p.drafts?'下書き '+p.drafts+' 件。':'')+'テーマを選んで記録を続けられます。</p><div class="program-day-grid">'+tabs+'</div>'+add+(course.themes.length?'<button class="btn ghost template-import-button" data-template-export>研修内容を配布用JSONに書き出す</button>':'')+'<button class="btn ghost" data-custom-archive="'+(!course.archived)+'">'+(course.archived?'このコースを再開する':'このコースを保管する（記録保持）')+'</button></section>'+detail;
 }
 function persistCustomTraining(){
  if(state.tab!=="custom-program")return;
  const c=customCurrent(state.customTraining),m=customTheme(c),note=document.getElementById("custom-note"),next=document.getElementById("custom-next");
- if(c&&!c.archived&&m&&note&&next){m.note=str(note.value,3000);m.next=str(next.value,3000);}
+ if(c&&!c.archived&&m&&note&&next){m.note=str(note.value,3000);m.next=str(next.value,3000);if(m.note.trim()||m.next.trim())m.definitionLocked=true;}
 }
 function bindCustomTraining(){
  if(state.tab!=="custom-program")return;
@@ -2213,6 +2459,7 @@ function bind(){
   bindRecordSearch();
   bindProgram30();
   bindCustomTraining();
+  bindTrainingTemplates();
   app.querySelectorAll("[data-pace]").forEach(b=>b.onclick=()=>setTodayPace(b.dataset.pace));
   app.querySelectorAll("[data-focus-mission]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.focusMission),m=state.today.missions[i];if(!m)return;persistInputs();state.today.focusId=m.id;save();render();});
   app.querySelectorAll("[data-evolution]").forEach(b=>b.onclick=()=>{const key=b.dataset.evolution;if(key!=="base"&&(!Object.hasOwn(EVOLUTIONS,key)||evolutionProgress(state)[key]<EVOLUTION_GOAL))return;state.evolution=key;save();render();toast("先生っちのすがたを変更しました");});
