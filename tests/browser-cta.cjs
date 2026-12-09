@@ -5,8 +5,9 @@ fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,"http://localhost");
  const pathname=url.pathname.startsWith("/teacherchi/")?url.pathname.slice("/teacherchi".length):url.pathname;
- const routes={"/": ["index.html","text/html; charset=utf-8"],"/index.html":["index.html","text/html; charset=utf-8"],"/pwa.js":["pwa.js","text/javascript"],"/sw.js":["sw.js","text/javascript"],"/manifest.webmanifest":["manifest.webmanifest","application/manifest+json"],"/icons/icon-192.png":["icons/icon-192.png","image/png"],"/icons/icon-512.png":["icons/icon-512.png","image/png"]};
+ const routes={"/": ["index.html","text/html; charset=utf-8"],"/index.html":["index.html","text/html; charset=utf-8"],"/pwa.js":["pwa.js","text/javascript"],"/character-art.js":["character-art.js","text/javascript"],"/assets/characters/manifest.json":["assets/characters/manifest.json","application/json"],"/sw.js":["sw.js","text/javascript"],"/manifest.webmanifest":["manifest.webmanifest","application/manifest+json"],"/icons/icon-192.png":["icons/icon-192.png","image/png"],"/icons/icon-512.png":["icons/icon-512.png","image/png"]};
  if(pathname==="/before"){res.setHeader("Content-Type","text/html; charset=utf-8");res.end(fs.readFileSync(path.join(out,"before.html")));return;}
+ if(/^\/assets\/characters\/(jugyo|seito|gakkyu|ningen|team|anzen)\.webp$/.test(pathname)){const file=path.join(root,pathname.slice(1));if(!fs.existsSync(file)){res.statusCode=404;res.end();return;}res.setHeader("Content-Type","image/webp");res.end(fs.readFileSync(file));return;}
  const match=routes[pathname];if(!match){res.statusCode=404;res.end();return;}
  res.setHeader("Content-Type",match[1]);res.end(fs.readFileSync(path.join(root,match[0])));
 });
@@ -135,11 +136,32 @@ const server=http.createServer((req,res)=>{
   await offlinePage.reload({waitUntil:"domcontentloaded"});
   assert.equal(await offlinePage.locator('#k_k').inputValue(),"Offline reflection");
   const keys=await offlinePage.evaluate(async()=>{const names=await caches.keys();const name=names.find(n=>n.startsWith("teacherchi-shell:"));const cache=await caches.open(name);return (await cache.keys()).map(r=>new URL(r.url).pathname).sort();});
-  assert.deepEqual(keys,["/icons/icon-192.png","/icons/icon-512.png","/index.html","/manifest.webmanifest","/pwa.js"].map(p=>"/teacherchi"+p).sort());
+  const manifest=JSON.parse(fs.readFileSync(path.join(root,"assets/characters/manifest.json"),"utf8"));
+  const expected=["/icons/icon-192.png","/icons/icon-512.png","/index.html","/manifest.webmanifest","/pwa.js","/character-art.js","/assets/characters/manifest.json"];
+  if(manifest.enabled)for(const f of manifest.forms)expected.push("/assets/characters/"+f.file);
+  assert.deepEqual(keys,expected.map(p=>"/teacherchi"+p).sort());
   assert.equal(await offlinePage.evaluate(async()=>{try{await fetch("/unrelated-app/");return false;}catch{return true;}}),true,"unrelated paths must not be cached");
   await offlinePage.screenshot({path:path.join(out,"after-offline-390.png"),fullPage:true});
   await offlineContext.close();
   console.log("PWA offline reload, data persistence and scoped cache passed");
+  // Test enabled art and load failure using a small local fixture, not the production artwork.
+  const artContext=await browser.newContext({viewport:{width:390,height:780},serviceWorkers:"block",reducedMotion:"reduce"});
+  const artPage=await artContext.newPage();
+  await artPage.route("**/*",route=>{
+   const url=new URL(route.request().url());
+   if(url.pathname==="/assets/characters/manifest.json")return route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({version:1,enabled:true,forms:[{id:"jugyo",file:"jugyo.webp",width:384,height:384},{id:"seito",file:"seito.webp",width:384,height:384}]})});
+   if(url.pathname==="/assets/characters/jugyo.webp")return route.fulfill({status:200,contentType:"image/png",body:fs.readFileSync(path.join(root,"icons/icon-192.png"))});
+   if(url.pathname==="/assets/characters/seito.webp")return route.fulfill({status:404,body:"not found"});
+   return route.request().url().startsWith(base)?route.continue():route.abort();
+  });
+  await artPage.goto(base);
+  await artPage.locator('[data-act="start"]').click();
+  await artPage.locator('.action-card[data-tab="growth"]').click();
+  await artPage.locator('[data-character-art="jugyo"].has-character-art .character-portrait').waitFor();
+  await artPage.locator('[data-character-art="seito"][data-art-failed="true"] svg').waitFor();
+  assert.equal(await artPage.locator('[data-character-art="seito"].has-character-art').count(),0);
+  await artContext.close();
+  console.log("Character art loading and fallback passed");
   fs.writeFileSync(path.join(out,"layout-results.json"),JSON.stringify(checks,null,2));
   console.log(JSON.stringify(checks));
  }finally{await browser.close();server.close();}

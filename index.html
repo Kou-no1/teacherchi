@@ -415,6 +415,15 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
 .evo-tile{min-width:0;border-radius:16px;display:flex;flex-direction:column;gap:7px;background:#fff}.evo-tile .evo-choice{width:100%;height:100%;align-items:center;text-align:center;min-height:200px}.evo-tile.quest-selected{outline:2px solid var(--cta-primary);outline-offset:2px}.evo-portrait{height:88px;width:100%;display:grid;place-items:center;background:#f7f5ed;border-radius:11px;margin-bottom:3px}.evo-portrait svg{width:70px;height:70px}.evo-portrait .pet-display{padding:2px}.evo-portrait .pet-emblem{width:24px;height:24px;font-size:12px;right:-5px}.goal-button{width:100%;min-height:48px;font-size:12px;line-height:1.4}.goal-button[aria-pressed=true]{background:#e5f2e9;color:var(--cta-primary);border-color:var(--cta-primary)}.quest-empty,.quest-panel{margin-top:16px;background:#f2f6f1;border:1px solid #b0c6b7;border-radius:14px;padding:12px}.quest-empty p{margin:5px 0 0}.quest-heading{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.quest-heading>div{flex:1;min-width:0}.quest-heading h3{font-size:17px;margin:4px 0}.quest-heading small,.quest-level,.quest-unavailable{font-size:11px;color:var(--ink-soft)}.quest-heading .btn{flex:none;min-width:48px}.quest-mission{display:flex;flex-direction:column;gap:7px;margin:8px 0 0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px}.quest-mission b{font-size:13px;display:block;line-height:1.55}.quest-mission .btn{width:100%}.home-quest{margin-top:4px;font-weight:700;color:var(--cta-primary)!important}
 .stage-roadmap h2,.zukan-search h2{font-size:18px;margin:0 0 6px}.stage-roadmap p{font-size:13px;color:var(--ink-soft)}.stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stage-tile{display:flex;align-items:center;flex-direction:column;gap:3px;text-align:center;background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:7px 3px;min-width:0}.stage-tile.current{border:2px solid var(--cta-primary);padding:6px 2px;background:#eaf3ec}.stage-art svg{width:54px;height:54px;display:block}.stage-tile small,.stage-state{font-size:10px;color:var(--ink-soft)}.stage-tile b{font-size:12px;line-height:1.4}.stage-state{font-weight:700}.zukan-fold{border:1px solid var(--line);border-radius:12px;padding:0 8px 8px;background:#fff}.zukan-fold summary{cursor:pointer;min-height:48px;line-height:48px;font-weight:700;font-size:13px}.zukan-fold summary span{font-weight:500;font-size:11px;color:var(--ink-soft);margin-left:6px}.zukan-fold:not([open]){padding-bottom:0}.zukan-meta{display:block;color:var(--ink-soft);margin-top:4px;font-size:11px}.zuki{min-width:0}.zuki .zt{overflow-wrap:anywhere}.zukan-search .controls{gap:8px;margin-bottom:8px}.zukan-search .field input{width:100%}.zukan-search .practice-filters{flex-wrap:wrap}
 @media(min-width:768px){.stage-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.quest-mission{flex-direction:row;align-items:center}.quest-mission>div{flex:1}.quest-mission .btn{width:auto;flex:none}.evo-tile .evo-choice{min-height:218px}.evo-portrait{height:102px}.evo-portrait svg{width:85px;height:85px}}
+
+/* Optional reviewed illustrations. Original pixel art remains a fail-safe. */
+.pet-display .character-portrait{display:none;object-fit:contain;width:var(--art-size,72px);height:var(--art-size,72px);max-width:100%;border-radius:12px}
+.pet-display.has-character-art .character-portrait{display:block}
+.pet-display.has-character-art>svg,.pet-display.has-character-art>.pet-emblem{display:none}
+.pet-display.has-character-art{border-color:transparent;background:transparent;padding:0;max-width:100%}
+.evo-portrait .pet-display.has-character-art .character-portrait{width:78px;height:78px}
+.home-pet .pet-display.has-character-art .character-portrait{width:72px;height:72px}
+@media(min-width:768px){.evo-portrait .pet-display.has-character-art .character-portrait{width:96px;height:96px}}
 </style>
 </head>
 <body>
@@ -660,7 +669,7 @@ function evolutionName(s){
 }
 function formPreview(key,level,mood,cell){
  const e=Object.hasOwn(EVOLUTIONS,key)?EVOLUTIONS[key]:null;
- return '<span class="pet-display'+(e?' pet-special':'')+'"'+(e?' style="--evo-tone:'+e.tone+'"':'')+'>'+creatureSVG(level,mood,cell)+(e?'<span class="pet-emblem" aria-hidden="true">'+e.symbol+'</span>':'')+'</span>';
+ return '<span class="pet-display'+(e?' pet-special':'')+'"'+(e?' data-character-art="'+key+'" style="--evo-tone:'+e.tone+';--art-size:'+Math.min(144,18*(Number(cell)||4))+'px"':'')+'>'+creatureSVG(level,mood,cell)+(e?'<span class="pet-emblem" aria-hidden="true">'+e.symbol+'</span>':'')+'</span>';
 }
 function petDisplay(s,mood,cell){return formPreview(activeEvolution(s),s.player.level,mood,cell);}
 function clearedMissionIds(s){
@@ -2126,6 +2135,7 @@ function printPortfolio(){
 load();
 render();
 </script>
+<script src="./character-art.js" defer></script>
 <script src="./pwa.js" defer></script>
 </body>
 </html>
