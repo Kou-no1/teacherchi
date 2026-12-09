@@ -455,6 +455,21 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--cta-focus);ou
 /* A separate library keeps personal course editing manageable as the catalog grows. */
 .library-intro h1{font-size:22px;line-height:1.4;margin:12px 0 6px}.library-intro p{font-size:13px;line-height:1.65;color:var(--ink-soft)}.library-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.library-stats>div{padding:12px;border-radius:12px;border:1px solid #b0c6b7;background:#eef5ef}.library-stats b{display:block;font-size:26px;color:var(--cta-primary)}.library-stats small{display:block;font-size:12px;color:var(--ink-soft)}.library-capacity{padding:10px;border:1px solid #b7a77d;border-radius:10px;background:#faf5e7}.library-results h2{font-size:18px}.library-results h3,.template-panel-heading{font-size:14px;margin:12px 0 6px}.library-results .controls{display:flex;gap:8px;flex-wrap:wrap}.library-results .controls .btn.primary{width:auto;flex:1 1 116px}.library-results input{width:100%}.library-role-panel{border:1px solid var(--line);border-radius:10px;padding:0 10px 10px;margin-top:10px}.library-role-panel:not([open]){padding-bottom:0}.library-role-panel summary{min-height:48px;display:flex;align-items:center;font-size:13px;font-weight:700;cursor:pointer}.library-filters{display:flex;flex-wrap:wrap;gap:8px}.library-filters button{min-height:48px;min-width:48px;max-width:100%;overflow-wrap:anywhere}.template-choice .library-roles{color:var(--ink-soft);font-size:11px;line-height:1.45}.library-results .template-grid{gap:8px}.library-results .template-choice{min-height:154px}.template-dialog #template-save-copy{min-height:48px;width:100%;margin-top:8px}
 @media(min-width:768px){.library-results .template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Annual planning: 12 months, explicit selection, local-only definition files. */
+.annual-intro h1{font-size:22px;margin:12px 0 6px;line-height:1.4}.annual-intro h2,.annual-map h2,.annual-month-detail h2{font-size:17px;margin:10px 0 7px}.annual-intro p,.annual-map p,.annual-month-detail p{font-size:13px;line-height:1.65;color:var(--ink-soft)}.annual-intro .field input,.annual-intro .field textarea,.annual-month-detail input,.annual-month-detail textarea{width:100%;max-width:100%;font-size:16px;line-height:1.55}.annual-year-buttons{display:flex;flex-wrap:wrap;gap:8px}.annual-year-buttons button{min-height:48px;min-width:48px}.annual-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}.annual-actions .btn{width:100%;min-height:48px}.annual-fill-button{width:100%;min-height:48px}.annual-month-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.annual-month-choice{min-width:0;min-height:94px;display:flex;flex-direction:column;gap:5px;padding:10px;background:#fff;border:1px solid var(--cta-border);border-radius:10px;text-align:left;overflow-wrap:anywhere}.annual-month-choice small,.annual-month-choice span{font-size:11px;color:var(--ink-soft)}.annual-month-choice b{font-size:13px;line-height:1.45}.annual-month-choice span{margin-top:auto}.annual-month-choice.selected,.annual-course-picker .template-choice.selected{border:2px solid var(--cta-primary);background:#e8f2eb;padding:9px}.annual-linked-course{border:1px solid var(--line);border-radius:10px;background:#f3f6f3;padding:12px;margin:12px 0}.annual-linked-course>b{font-size:12px;color:var(--cta-primary)}.annual-linked-course .controls{display:grid;gap:8px}.annual-linked-course p{font-size:14px;margin:6px 0}.annual-plan-print h2{font-size:19px;overflow-wrap:anywhere}.annual-print-goal{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}.annual-table-wrap{width:100%;overflow-x:auto}.annual-plan-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;line-height:1.5;min-width:540px}.annual-plan-table th,.annual-plan-table td{padding:7px 5px;border:1px solid var(--line);text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}.annual-plan-table thead th{background:#eef4ef}.annual-plan-table th:first-child{width:12%}.annual-plan-table th:nth-child(2){width:20%}.annual-plan-table th:nth-child(3){width:22%}.annual-plan-table th:nth-child(4){width:29%}.annual-plan-table th:nth-child(5){width:17%}
+@media(min-width:768px){.annual-month-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.annual-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.annual-actions .btn{white-space:normal}}
+@media(max-width:375px){.annual-month-grid{grid-template-columns:1fr}}
+@media print{
+ body.printing-annual-plan{background:#fff!important;padding:0!important}
+ body.printing-annual-plan .wrap{max-width:none;padding:0;margin:0}
+ body.printing-annual-plan .topbar,body.printing-annual-plan .mini-player,body.printing-annual-plan nav,body.printing-annual-plan .annual-intro,body.printing-annual-plan .annual-map,body.printing-annual-plan .annual-month-detail,body.printing-annual-plan #storage-status,body.printing-annual-plan #toast{display:none!important}
+ body.printing-annual-plan #main-view{margin:0;animation:none}
+ body.printing-annual-plan .annual-plan-print{box-shadow:none;border:0;margin:0;padding:0;color:#111;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body.printing-annual-plan .annual-table-wrap{overflow:visible}
+ body.printing-annual-plan .annual-plan-table{min-width:0;font-size:10px}
+ body.printing-annual-plan .annual-plan-table thead{display:table-header-group}
+}
 </style>
 </head>
 <body>
@@ -1909,7 +1924,7 @@ function renderTrainingLibrary(){
  const full=state.customTraining.courses.length>=CUSTOM_MAX_COURSES;
  const items=libraryEntries({group:libraryGroup,role:libraryRole,query:libraryQuery,preferredRole:state.profile.role});
  const filter=(key,options,selected)=>'<div class="practice-filters library-filters">'+options.map(([id,label])=>'<button type="button" data-library-'+key+'="'+id+'" class="'+(selected===id?'on':'')+'" aria-pressed="'+(selected===id)+'">'+esc(label)+'</button>').join("")+'</div>';
- return '<section class="card library-intro"><button class="btn ghost" data-tab="custom-program">← 自分の研修コースへ</button><h1>先生の研修ライブラリー</h1><p>研修の目的や担当に合わせて、必要な実践コースを選ぶ。すべて無料で内容を確認・配布できます。</p><div class="library-stats"><div><b>'+TRAINING_TEMPLATE_PRESETS.length+'</b><small>コース</small></div><div><b>'+TRAINING_TEMPLATE_PRESETS.reduce((n,p)=>n+p.template.themes.length,0)+'</b><small>実践テーマ</small></div></div><p class="note">研修担当者への個人記録の送信は行いません。正式な研修修了・能力評価を認定するものではありません。</p>'+(full?'<p class="library-capacity">8コース登録済みです。内容の閲覧・配布用JSONの保存は引き続き利用できます。</p>':'')+'</section>'
+ return '<section class="card library-intro"><button class="btn ghost" data-tab="custom-program">← 自分の研修コースへ</button><h1>先生の研修ライブラリー</h1><p>研修の目的や担当に合わせて、必要な実践コースを選ぶ。すべて無料で内容を確認・配布できます。</p><button class="btn ghost template-import-button" data-tab="annual-training">年間校内研修計画を作る →</button><div class="library-stats"><div><b>'+TRAINING_TEMPLATE_PRESETS.length+'</b><small>コース</small></div><div><b>'+TRAINING_TEMPLATE_PRESETS.reduce((n,p)=>n+p.template.themes.length,0)+'</b><small>実践テーマ</small></div></div><p class="note">研修担当者への個人記録の送信は行いません。正式な研修修了・能力評価を認定するものではありません。</p>'+(full?'<p class="library-capacity">8コース登録済みです。内容の閲覧・配布用JSONの保存は引き続き利用できます。</p>':'')+'</section>'
  +'<section class="card library-results"><h2>目的から研修を探す</h2><div class="field"><label for="library-query">キーワード</label><input id="library-query" maxlength="100" value="'+esc(libraryQuery)+'" placeholder="例：理科、発問、人権、支援"></div><div class="controls"><button class="btn primary" data-library-search>検索する</button><button class="btn ghost" data-library-reset>絞り込みを解除</button></div><h3>研修の目的</h3>'+filter("group",[["all","すべて"],...Object.entries(TRAINING_LIBRARY_GROUPS)],libraryGroup)+'<details class="library-role-panel"'+(libraryRole!=="all"?' open':'')+'><summary>担当で絞り込む</summary>'+filter("role",[["all","全担当"],...Object.entries(ROLES).map(([k,r])=>[k,r.label])],libraryRole)+'</details><p class="record-result" role="status">'+items.length+' コース中 '+Math.min(items.length,libraryLimit)+' 件表示</p><div class="template-grid">'+items.slice(0,libraryLimit).map(p=>libraryCard(p)).join("")+'</div>'+(!items.length?'<p class="empty">条件に合う研修がありません。別のキーワードや絞り込みを試してください。</p>':'')+(items.length>libraryLimit?'<button class="btn ghost record-more" data-library-more>さらに6コースを見る</button>':'')+'</section>';
 }
 function bindTrainingLibrary(){
@@ -2060,6 +2075,190 @@ function bindCustomTraining(){
  if(archive)archive.onclick=()=>{persistInputs();const c=customCurrent(training),on=archive.dataset.customArchive==="true";if(on&&!confirm("記録を残したままコースを保管しますか？"))return;if(setCustomArchived(c,on))change();};
 }
 
+
+/* Annual school training planning is independent of each teacher's personal records. */
+const ANNUAL_MONTHS=["04","05","06","07","08","09","10","11","12","01","02","03"];
+const ANNUAL_MAX_YEARS=12,ANNUAL_DEFAULT_TITLE="校内研修年間計画";
+const ANNUAL_DRAFT_IDS=["early-career","class-safety","lesson-study","inclusive-support","sustainable-work","school-research","human-rights","science-safety","digital-citizenship","grade-team","mentor","school-leadership"];
+function annualValidYear(year){return Number.isInteger(year)&&year>=2000&&year<=2100;}
+function annualCourse(id){return TRAINING_TEMPLATE_PRESETS.find(p=>p.id===id)||null;}
+function defaultAnnualMonth(){return {theme:"",objective:"",activity:"",course:""};}
+function defaultAnnualPlan(year){
+ if(!annualValidYear(year))throw Error("annual year");
+ return {year,title:ANNUAL_DEFAULT_TITLE,goal:"",months:Object.fromEntries(ANNUAL_MONTHS.map(k=>[k,defaultAnnualMonth()]))};
+}
+function defaultAnnualTraining(){return {version:1,selectedYear:null,plans:{}};}
+function annualMonthBlank(row){return !row.theme.trim()&&!row.objective.trim()&&!row.activity.trim()&&!row.course;}
+function annualPlanBlank(plan){return plan.title===ANNUAL_DEFAULT_TITLE&&!plan.goal.trim()&&ANNUAL_MONTHS.every(k=>annualMonthBlank(plan.months[k]));}
+function validAnnualPlan(value){
+ if(!exactTemplateKeys(value,["year","title","goal","months"])||!annualValidYear(value.year)||!exactTemplateKeys(value.months,ANNUAL_MONTHS))throw Error("annual plan format");
+ const plan=defaultAnnualPlan(value.year);
+ plan.title=templateString(value.title,100,true);plan.goal=templateString(value.goal,1000);
+ for(const k of ANNUAL_MONTHS){
+  const row=value.months[k];
+  if(!exactTemplateKeys(row,["theme","objective","activity","course"])||typeof row.course!=="string"||(row.course&&!annualCourse(row.course)))throw Error("annual month format");
+  plan.months[k]={theme:templateString(row.theme,120),objective:templateString(row.objective,400),activity:templateString(row.activity,800),course:row.course};
+ }
+ return plan;
+}
+function normalizeAnnualTraining(value){
+ const out=defaultAnnualTraining();
+ if(value==null)return out;
+ if(!isObj(value)||value.version!==1||!isObj(value.plans)||Object.keys(value.plans).length>ANNUAL_MAX_YEARS)throw Error("annual training format");
+ for(const [key,raw] of Object.entries(value.plans)){
+  const plan=validAnnualPlan(raw);
+  if(String(plan.year)!==key)throw Error("annual year mismatch");
+  out.plans[key]=plan;
+ }
+ if(annualValidYear(value.selectedYear))out.selectedYear=value.selectedYear;
+ return out;
+}
+function annualCurrentYear(training,date=todayStr()){
+ const current=practiceYear(date);
+ return annualValidYear(training.selectedYear)?training.selectedYear:annualValidYear(current)?current:2026;
+}
+function annualCurrentPlan(training,date=todayStr()){
+ const year=annualCurrentYear(training,date);
+ return training.plans[year]||defaultAnnualPlan(year);
+}
+function annualSetPlan(training,plan){
+ const candidate=validAnnualPlan(plan);
+ if(!Object.hasOwn(training.plans,candidate.year)&&Object.keys(training.plans).length>=ANNUAL_MAX_YEARS)return false;
+ training.plans[candidate.year]=candidate;training.selectedYear=candidate.year;return true;
+}
+function annualFillDraft(plan){
+ let count=0;
+ for(let i=0;i<ANNUAL_MONTHS.length;i++){
+  const key=ANNUAL_MONTHS[i],p=annualCourse(ANNUAL_DRAFT_IDS[i]);
+  if(!p||!annualMonthBlank(plan.months[key]))continue;
+  plan.months[key]={theme:p.template.title,objective:p.template.goal,activity:p.template.themes[0].action,course:p.id};
+  count++;
+ }
+ return count;
+}
+function annualPlanFile(plan){return {format:"teacherchi-annual-training-plan",version:1,plan:validAnnualPlan(plan)};}
+function validateAnnualPlanFile(value){
+ if(!exactTemplateKeys(value,["format","version","plan"])||value.format!=="teacherchi-annual-training-plan"||value.version!==1)throw Error("annual file format");
+ return validAnnualPlan(value.plan);
+}
+function annualImportPlan(training,value){
+ const plan=validateAnnualPlanFile(value),existing=training.plans[plan.year];
+ if(existing&&!annualPlanBlank(existing))return false;
+ return annualSetPlan(training,plan);
+}
+function annualMonthLabel(year,key){return (Number(key)<4?year+1:year)+"年"+Number(key)+"月";}
+function annualSummary(plan){
+ return {planned:ANNUAL_MONTHS.filter(k=>!annualMonthBlank(plan.months[k])).length,linked:ANNUAL_MONTHS.filter(k=>!!annualCourse(plan.months[k].course)).length};
+}
+let annualSelectedMonth="04";
+function renderAnnualTable(plan){
+ const rows=ANNUAL_MONTHS.map(k=>{
+  const m=plan.months[k],p=annualCourse(m.course);
+  return '<tr><th scope="row">'+esc(annualMonthLabel(plan.year,k))+'</th><td>'+esc(m.theme||"未設定")+'</td><td>'+esc(m.objective||"—")+'</td><td>'+esc(m.activity||"—")+'</td><td>'+esc(p?.template.title||"—")+'</td></tr>';
+ }).join("");
+ return '<article class="card annual-plan-print" id="annual-plan-print"><h2>'+esc(plan.year+"年度 "+plan.title)+'</h2><p class="annual-print-goal"><b>年間のねらい：</b>'+esc(plan.goal||"未設定")+'</p><p class="note">4月〜翌年3月｜年間研修計画案。各学校の実情に応じて調整してください。</p><div class="annual-table-wrap"><table class="annual-plan-table"><thead><tr><th>月</th><th>重点・研修テーマ</th><th>ねらい</th><th>実践・研修の内容</th><th>関連コース</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="note">まなびたね｜先生っち　個人の実践記録・経験値・達成状況は含まれません。</p></article>';
+}
+function renderAnnualTraining(){
+ const training=state.annualTraining,plan=annualCurrentPlan(training),year=plan.year,summary=annualSummary(plan);
+ const month=ANNUAL_MONTHS.includes(annualSelectedMonth)?annualSelectedMonth:"04",row=plan.months[month],course=annualCourse(row.course);
+ const current=annualCurrentYear(defaultAnnualTraining()),years=[...new Set([current,current+1,year,...Object.keys(training.plans).map(Number)].filter(annualValidYear))].sort((a,b)=>a-b);
+ const monthButtons=ANNUAL_MONTHS.map(k=>{
+  const m=plan.months[k],on=k===month,has=!annualMonthBlank(m);
+  return '<button type="button" class="annual-month-choice'+(on?' selected':'')+'" data-annual-month="'+k+'" aria-pressed="'+on+'"><small>'+esc(annualMonthLabel(year,k))+'</small><b>'+esc(m.theme||annualCourse(m.course)?.template.title||"テーマ未設定")+'</b><span>'+(has?'✓ 計画あり':'未設定')+(on?' · 表示中':'')+'</span></button>';
+ }).join("");
+ const courseChoices=TRAINING_TEMPLATE_PRESETS.map(p=>'<button type="button" class="template-choice'+(row.course===p.id?' selected':'')+'" data-annual-course="'+p.id+'" aria-pressed="'+(row.course===p.id)+'"><small>'+esc(TRAINING_LIBRARY_GROUPS[p.group])+' · '+p.template.themes.length+' テーマ</small><b>'+esc(p.template.title)+'</b><span>'+esc(p.template.goal)+'</span><span class="template-choice-link">'+(row.course===p.id?"✓ 関連コースに設定中":"関連コースに設定する")+'</span></button>').join("");
+ const full=!Object.hasOwn(training.plans,year)&&Object.keys(training.plans).length>=ANNUAL_MAX_YEARS;
+ return '<section class="card annual-intro"><button class="btn ghost" data-tab="training-library">← 研修ライブラリーへ</button><h1>年間校内研修計画</h1><p>4月から翌年3月まで、重点・ねらい・研修内容を組み立てる。個人の達成記録とは分離した計画用の手帳です。</p><div class="annual-year-row"><h2>年度を選ぶ</h2><div class="practice-filters annual-year-buttons">'+years.map(y=>'<button type="button" data-annual-year="'+y+'" class="'+(y===year?'on':'')+'" aria-pressed="'+(y===year)+'">'+y+'年度</button>').join("")+'</div><details class="custom-form"><summary>別の年度を指定する</summary><form id="annual-year-form"><div class="field"><label for="annual-year-input">開始年度（西暦）</label><input id="annual-year-input" type="number" min="2000" max="2100" step="1" value="'+year+'" required></div><button class="btn ghost" type="submit">この年度を開く</button></form></details></div>'
+ +(full?'<p class="library-capacity">保存済み12年度に達しました。新しい年度の計画は保存できません。既存の年度を選んでください。</p>':'<div class="field"><label for="annual-title">計画名</label><input id="annual-title" maxlength="100" value="'+esc(plan.title)+'"></div><div class="field"><label for="annual-goal">年間の研修のねらい</label><textarea id="annual-goal" maxlength="1000" rows="3" placeholder="例：研究主題を日々の授業に結びつける">'+esc(plan.goal)+'</textarea></div><p class="note">入力は端末に自動保存します。児童・教職員などを特定する情報は入力しないでください。</p>')
+ +'<div class="library-stats"><div><b>'+summary.planned+' / 12</b><small>計画を設定した月</small></div><div><b>'+summary.linked+' / 12</b><small>関連コースを設定した月</small></div></div><div class="controls annual-actions"><button class="btn primary" data-act="printAnnualPlan">計画を印刷・PDF保存</button><button class="btn ghost" data-act="exportAnnualPlan">年間計画JSONを保存</button><button class="btn ghost" data-annual-import>年間計画JSONを読み込む</button><input id="annual-file" type="file" accept=".json,application/json" hidden></div><p class="note">年間計画JSONは別端末への配布・読み込み用です。既存の同年度計画は上書きしません。月別の関連コースは任意の参考教材です。</p></section>'
+ +(full?'':'<section class="card annual-map"><h2>12か月の研修マップ</h2><button class="btn ghost annual-fill-button" data-act="fillAnnualDraft">未設定の月にたたき台を入れる</button><p class="note">用意した年間案を空欄の月にだけ追加。すでに入力した月は変更しません。</p><div class="annual-month-grid">'+monthButtons+'</div></section>'
+ +'<section class="card annual-month-detail" id="annual-month-detail"><h2 id="annual-month-heading" tabindex="-1">'+esc(annualMonthLabel(year,month))+' の計画</h2><div class="field"><label for="annual-month-theme">重点・研修テーマ</label><input id="annual-month-theme" maxlength="120" value="'+esc(row.theme)+'"></div><div class="field"><label for="annual-month-objective">ねらい</label><textarea id="annual-month-objective" rows="2" maxlength="400">'+esc(row.objective)+'</textarea></div><div class="field"><label for="annual-month-activity">実践・研修の内容</label><textarea id="annual-month-activity" rows="4" maxlength="800">'+esc(row.activity)+'</textarea></div>'
+ +'<div class="annual-linked-course"><b>関連コース</b><p>'+esc(course?.template.title||"未設定")+'</p>'+(course?'<div class="controls"><button class="btn ghost" data-act="annualCourseCopy">このコースの内容を見る・配布する</button><button class="btn ghost" data-annual-course="">関連付けを解除する</button></div>':'')+'</div><details class="custom-form annual-course-picker"><summary>研修ライブラリーから関連コースを選ぶ</summary><p class="note">関連付けだけを変更します。入力済みのテーマ・ねらい・実践内容はそのままです。</p><div class="template-grid">'+courseChoices+'</div></details><button class="btn primary" data-act="saveAnnualMonth">この月の計画を保存する</button></section>')
+ +renderAnnualTable(plan);
+}
+function persistAnnualTraining(){
+ if(state.tab!=="annual-training")return;
+ const title=document.getElementById("annual-title"),goal=document.getElementById("annual-goal");
+ if(!title||!goal)return;
+ const current=annualCurrentPlan(state.annualTraining),plan=validAnnualPlan(current),k=annualSelectedMonth;
+ // Preserve in-progress spaces when typing, trim only on explicit export/print.
+ plan.title=str(title.value,100).trim()||ANNUAL_DEFAULT_TITLE;plan.goal=str(goal.value,1000);
+ const theme=document.getElementById("annual-month-theme"),objective=document.getElementById("annual-month-objective"),activity=document.getElementById("annual-month-activity");
+ if(ANNUAL_MONTHS.includes(k)&&theme&&objective&&activity){
+  const row=plan.months[k];row.theme=str(theme.value,120);row.objective=str(objective.value,400);row.activity=str(activity.value,800);
+ }
+ if(!annualPlanBlank(plan)||Object.hasOwn(state.annualTraining.plans,plan.year))annualSetPlan(state.annualTraining,plan);
+}
+function annualChangeYear(year){
+ if(!annualValidYear(year))return;
+ persistInputs();state.annualTraining.selectedYear=year;annualSelectedMonth="04";save();render();
+}
+function bindAnnualTraining(){
+ if(state.tab!=="annual-training")return;
+ app.querySelectorAll("[data-annual-year]").forEach(btn=>btn.onclick=()=>annualChangeYear(Number(btn.dataset.annualYear)));
+ const form=document.getElementById("annual-year-form");
+ if(form)form.onsubmit=e=>{e.preventDefault();annualChangeYear(Number(document.getElementById("annual-year-input").value));};
+ app.querySelectorAll("[data-annual-month]").forEach(btn=>btn.onclick=()=>{
+  if(!ANNUAL_MONTHS.includes(btn.dataset.annualMonth))return;
+  persistInputs();annualSelectedMonth=btn.dataset.annualMonth;render();
+  const h=document.getElementById("annual-month-heading");h?.focus({preventScroll:true});h?.scrollIntoView({block:"nearest",behavior:"instant"});
+ });
+ app.querySelectorAll("[data-annual-course]").forEach(btn=>btn.onclick=()=>{
+  const id=btn.dataset.annualCourse;if(id&&!annualCourse(id))return;persistInputs();
+  const plan=annualCurrentPlan(state.annualTraining);
+  const next=validAnnualPlan(plan);next.months[annualSelectedMonth].course=id;
+  if(!annualSetPlan(state.annualTraining,next)){toast("保存できる年度数の上限です");return;}
+  save();render();document.getElementById("annual-month-heading")?.focus({preventScroll:true});
+  toast(id?"関連コースを設定しました":"関連コースを解除しました");
+ });
+ const file=document.getElementById("annual-file"),imp=app.querySelector("[data-annual-import]");
+ if(imp&&file){imp.onclick=()=>file.click();file.onchange=async()=>{
+  const picked=file.files?.[0];file.value="";if(!picked)return;
+  const training=state.annualTraining;
+  if(picked.size>TEMPLATE_MAX_BYTES){toast("256KB以内の年間計画JSONを選んでください");return;}
+  try{
+   const value=JSON.parse((await picked.text()).replace(/^\uFEFF/,"")),plan=validateAnnualPlanFile(value);
+   if(state.tab!=="annual-training"||state.annualTraining!==training)return;
+   persistInputs();
+   const existing=training.plans[plan.year];
+   if(existing&&!annualPlanBlank(existing)){toast("同年度の計画があるため読み込みを中止しました");return;}
+   const candidate=normalizeAnnualTraining(training);
+   if(!annualImportPlan(candidate,value)){toast("保存できる年度数の上限です");return;}
+   const info=annualSummary(plan);
+   if(!confirm(plan.year+"年度「"+plan.title+"」を読み込みますか？\n設定済み "+info.planned+" か月。既存の計画・個人記録は上書きしません。定義文に個人を特定する情報がないことを確認してください。"))return;
+   state.annualTraining=candidate;
+   if(!save()){state.annualTraining=training;save();toast("保存できませんでした。元の計画を保持しました");return;}
+   annualSelectedMonth="04";render();toast("年間計画を読み込みました");
+  }catch{toast("対応する年間計画JSONではありません。元の記録は変更していません");}
+ };}
+}
+function fillAnnualDraft(){
+ persistInputs();const plan=validAnnualPlan(annualCurrentPlan(state.annualTraining));
+ const count=annualFillDraft(plan);
+ if(!count){toast("すべての月に計画が設定されています");return;}
+ if(!confirm("未設定の "+count+" か月に年間研修のたたき台を入れますか？ 記入済みの月は変更しません。"))return;
+ if(!annualSetPlan(state.annualTraining,plan)){toast("保存できる年度数の上限です");return;}
+ save();render();toast(count+" か月にたたき台を追加しました");
+}
+function saveAnnualMonth(){persistInputs();render();toast(storageFailed?"端末に保存できません。バックアップを確認してください":"月別の計画を保存しました");}
+function annualCourseCopy(){
+ persistInputs();const row=annualCurrentPlan(state.annualTraining).months[annualSelectedMonth],p=annualCourse(row?.course);
+ if(p)showTemplatePreview(p.template,"library");
+}
+function exportAnnualPlan(){
+ persistInputs();const plan=annualCurrentPlan(state.annualTraining);
+ if(!confirm("年間計画の定義文に個人名・学校名や個別事案が含まれていないことを確認しましたか？ 個人の実践記録は書き出しません。"))return;
+ downloadBackup(JSON.stringify(annualPlanFile(plan),null,2),"teacherchi-annual-plan-"+plan.year+".json");
+}
+function printAnnualPlan(){
+ persistInputs();
+ if(!confirm("計画の定義文に個人を特定する情報がないことを確認しましたか？ A4横向きを推奨します。記入量により複数ページになります。"))return;
+ render();document.body.classList.add("printing-annual-plan");
+ const clear=()=>{document.body.classList.remove("printing-annual-plan");window.removeEventListener("afterprint",clear);};
+ window.addEventListener("afterprint",clear,{once:true});
+ try{window.print();}catch{clear();toast("印刷を開始できませんでした");}
+}
+
 function defaultState(){
   return {
     setup:false,
@@ -2075,7 +2274,7 @@ function defaultState(){
     weekNotes:{},    // {"2026-W23": "来週の重点テキスト"}
     monthChecks:{},  // {"2026-04": {itemId:true,...}}
     monthNotes:{},   // {"2026-04": {review:"今月の所感", outlook:"翌月の見通し"}}
-    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, evolution:"base", collectionGoal:"", portfolioNotes:{}, restDays:{}, restPolicy:{weekends:false,since:""}, program30:defaultProgram30(), customTraining:defaultCustomTraining(), version:2
+    monthBonus:{}, practiceChecks:{}, drafts:{}, profile:{...DEFAULT_PROFILE}, evolution:"base", collectionGoal:"", portfolioNotes:{}, restDays:{}, restPolicy:{weekends:false,since:""}, program30:defaultProgram30(), customTraining:defaultCustomTraining(), annualTraining:defaultAnnualTraining(), version:2
   };
 }
 const isObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
@@ -2100,12 +2299,13 @@ function normalizeState(v){
  d.setup=v.setup;d.profile=normalizeProfile(v.profile);d.evolution=typeof v.evolution==='string'&&(v.evolution==='base'||Object.hasOwn(EVOLUTIONS,v.evolution))?v.evolution:'base';
  d.program30=normalizeProgram30(v.program30);
  d.customTraining=normalizeCustomTraining(v.customTraining);
+ d.annualTraining=normalizeAnnualTraining(v.annualTraining);
  d.collectionGoal=typeof v.collectionGoal==='string'&&ORDER.includes(v.collectionGoal)?v.collectionGoal:'';
  d.player={...d.player,name:str(p.name,12)||"たまちゃん",teacher:str(p.teacher,20),schoolType:["小","中","高","特"].includes(p.schoolType)?p.schoolType:"小",startDate:p.startDate,lastDone:validDate(p.lastDone)?p.lastDone:"",totalXp:p.totalXp};
  for(const k of ["streak","bestStreak","daysDone","perfectDays","reflections"])d.player[k]=nat(p[k]);
  syncXp(d.player);
  for(const c of ORDER)d.stats[c]=nat(v.stats?.[c]);
- d.tab=["home","today","records","growth","monthly","practice","portfolio","program","program-report","custom-program","training-library"].includes(v.tab)?v.tab:"home";
+ d.tab=["home","today","records","growth","monthly","practice","portfolio","program","program-report","custom-program","training-library","annual-training"].includes(v.tab)?v.tab:"home";
  if(v.today!=null)d.today=normalizeDay(v.today);
  if(v.tomorrow!=null)d.tomorrow=normalizeMissions(v.tomorrow);
  function entries(value){if(value==null)return [];if(!isObj(value))throw Error("record map");return Object.entries(value);}
@@ -2394,6 +2594,7 @@ function render(){
   else if(state.tab==="program-report") html += renderProgramReport(state.program30);
   else if(state.tab==="custom-program") html += renderCustomTraining();
   else if(state.tab==="training-library") html += renderTrainingLibrary();
+  else if(state.tab==="annual-training") html += renderAnnualTraining();
   html += '</main><p id="storage-status" class="storage-status" role="status"></p>';
   app.innerHTML = html;
   storageStatus();
@@ -2996,11 +3197,13 @@ function bind(){
   bindCustomTraining();
   bindTrainingTemplates();
   bindTrainingLibrary();
+  bindAnnualTraining();
   app.querySelectorAll("[data-pace]").forEach(b=>b.onclick=()=>setTodayPace(b.dataset.pace));
   app.querySelectorAll("[data-focus-mission]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.focusMission),m=state.today.missions[i];if(!m)return;persistInputs();state.today.focusId=m.id;save();render();});
   app.querySelectorAll("[data-evolution]").forEach(b=>b.onclick=()=>{const key=b.dataset.evolution;if(key!=="base"&&(!Object.hasOwn(EVOLUTIONS,key)||evolutionProgress(state)[key]<EVOLUTION_GOAL))return;state.evolution=key;save();render();toast("先生っちのすがたを変更しました");});
   const map={
     settings:()=>{persistInputs();openSettings();}, reroll:rerollToday, goReflect:goReflect, backActive:()=>{ persistInputs(); state.today.phase="active"; save(); render(); },
+    printAnnualPlan, exportAnnualPlan, fillAnnualDraft, saveAnnualMonth, annualCourseCopy,
     printPortfolio, exportPortfolio, printProgramReport:()=>printProgramDocument('report'), printProgramCard:()=>printProgramDocument('card'), exportProgramReport,
     commit:commitDay, setupTmr:()=>{ state.tomorrow=generateMissions(shift(state.today.date,1)); save(); render(); },
     rerollTmr:()=>{ state.tomorrow=generateMissions(shift(state.today.date,1)); save(); render(); },
@@ -3047,6 +3250,7 @@ function persistInputs(){
   persistPortfolioNotes();
   persistProgram30();
   persistCustomTraining();
+  persistAnnualTraining();
   if(state.today){saveActiveInputs();saveKpt();}
   app.querySelectorAll("textarea[id^='wn_']").forEach(el=>{state.weekNotes[el.id.slice(3)]=el.value;});
   app.querySelectorAll("textarea[id^='mrev_']").forEach(el=>{const key=el.id.slice(5),out=document.getElementById("mout_"+key);state.monthNotes[key]={review:el.value,outlook:out?.value||""};});
