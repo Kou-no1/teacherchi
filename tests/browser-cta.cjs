@@ -5,8 +5,9 @@ fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,"http://localhost");
  const pathname=url.pathname.startsWith("/teacherchi/")?url.pathname.slice("/teacherchi".length):url.pathname;
- const routes={"/": ["index.html","text/html; charset=utf-8"],"/index.html":["index.html","text/html; charset=utf-8"],"/pwa.js":["pwa.js","text/javascript"],"/sw.js":["sw.js","text/javascript"],"/manifest.webmanifest":["manifest.webmanifest","application/manifest+json"],"/icons/icon-192.png":["icons/icon-192.png","image/png"],"/icons/icon-512.png":["icons/icon-512.png","image/png"]};
+ const routes={"/": ["index.html","text/html; charset=utf-8"],"/index.html":["index.html","text/html; charset=utf-8"],"/guide.html":["guide.html","text/html; charset=utf-8"],"/pwa.js":["pwa.js","text/javascript"],"/character-art.js":["character-art.js","text/javascript"],"/assets/characters/manifest.json":["assets/characters/manifest.json","application/json"],"/sw.js":["sw.js","text/javascript"],"/manifest.webmanifest":["manifest.webmanifest","application/manifest+json"],"/icons/icon-192.png":["icons/icon-192.png","image/png"],"/icons/icon-512.png":["icons/icon-512.png","image/png"]};
  if(pathname==="/before"){res.setHeader("Content-Type","text/html; charset=utf-8");res.end(fs.readFileSync(path.join(out,"before.html")));return;}
+ if(/^\/assets\/characters\/(jugyo|seito|gakkyu|ningen|team|anzen)\.webp$/.test(pathname)){const file=path.join(root,pathname.slice(1));if(!fs.existsSync(file)){res.statusCode=404;res.end();return;}res.setHeader("Content-Type","image/webp");res.end(fs.readFileSync(file));return;}
  const match=routes[pathname];if(!match){res.statusCode=404;res.end();return;}
  res.setHeader("Content-Type",match[1]);res.end(fs.readFileSync(path.join(root,match[0])));
 });
@@ -26,6 +27,13 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator(".setup-options").getAttribute("open"),null);
    await page.screenshot({path:path.join(out,"after-setup-"+width+".png"),fullPage:true});
    await page.locator('[data-act="start"]').click();
+   await page.locator(".action-primary").waitFor();
+   await page.locator('.teacher-guide-link a').click();
+   await page.locator('h1').filter({hasText:'小さな実践を、確かな成長へ'}).waitFor();
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"guide overflow "+width);
+   assert.equal(await page.locator('[data-guide-primary]').count(),1);
+   await page.screenshot({path:path.join(out,"after-guide-"+width+".png"),fullPage:true});
+   await page.locator('[data-guide-primary]').click();
    await page.locator(".action-primary").waitFor();
    const box=await page.locator(".action-primary").boundingBox();
    assert.ok(box.height>=48&&box.width>=48&&box.y<350,"primary position "+width);
@@ -69,6 +77,20 @@ const server=http.createServer((req,res)=>{
    await page.locator(".brand-home").click();await page.locator('.action-card[data-tab="practice"]').click();
    await page.locator("[data-practice-key]").first().waitFor();await overflow();
    await page.locator(".brand-home").click();await page.locator('.action-card[data-tab="records"]').click();await overflow();
+   const weekNote=page.locator('textarea[id^="wn_"]').first();
+   await weekNote.fill("Anonymous weekly plan");
+   await page.reload();
+   assert.equal(await page.locator('textarea[id^="wn_"]').first().inputValue(),"Anonymous weekly plan");
+   await page.locator('#record-search').fill('___no_match___');
+   await page.locator('[data-record-search]').click();
+   assert.match(await page.locator('.record-result').innerText(),/0 件中 0 件表示/);
+   await page.locator('[data-record-reset]').click();
+   await page.locator('.record-filter-panel summary').click();
+   await page.locator('[data-record-category="jugyo"]').click();
+   assert.equal(await page.locator('[data-record-category="jugyo"]').getAttribute('aria-pressed'),'true');
+   await page.locator('[data-record-reset]').click();
+   await overflow();
+   await page.screenshot({path:path.join(out,"after-record-search-"+width+".png"),fullPage:true});
    await page.locator(".brand-home").click();await page.locator('.action-card[data-tab="growth"]').click();await overflow();
    // No unlocked appearance before actual distinct missions; base is selectable.
    assert.equal(await page.locator('[data-evolution]').count(),7);
@@ -135,11 +157,55 @@ const server=http.createServer((req,res)=>{
   await offlinePage.reload({waitUntil:"domcontentloaded"});
   assert.equal(await offlinePage.locator('#k_k').inputValue(),"Offline reflection");
   const keys=await offlinePage.evaluate(async()=>{const names=await caches.keys();const name=names.find(n=>n.startsWith("teacherchi-shell:"));const cache=await caches.open(name);return (await cache.keys()).map(r=>new URL(r.url).pathname).sort();});
-  assert.deepEqual(keys,["/icons/icon-192.png","/icons/icon-512.png","/index.html","/manifest.webmanifest","/pwa.js"].map(p=>"/teacherchi"+p).sort());
+  const manifest=JSON.parse(fs.readFileSync(path.join(root,"assets/characters/manifest.json"),"utf8"));
+  const expected=["/icons/icon-192.png","/icons/icon-512.png","/index.html","/guide.html","/manifest.webmanifest","/pwa.js","/character-art.js","/assets/characters/manifest.json"];
+  if(manifest.enabled)for(const f of manifest.forms)expected.push("/assets/characters/"+f.file);
+  assert.deepEqual(keys,expected.map(p=>"/teacherchi"+p).sort());
   assert.equal(await offlinePage.evaluate(async()=>{try{await fetch("/unrelated-app/");return false;}catch{return true;}}),true,"unrelated paths must not be cached");
   await offlinePage.screenshot({path:path.join(out,"after-offline-390.png"),fullPage:true});
+  await offlinePage.locator('.teacher-guide-link a').click();
+  await offlinePage.locator('h1').filter({hasText:'小さな実践を、確かな成長へ'}).waitFor();
+  await offlinePage.locator('[data-guide-primary]').click();
+  assert.equal(await offlinePage.locator('#k_k').inputValue(),"Offline reflection");
   await offlineContext.close();
   console.log("PWA offline reload, data persistence and scoped cache passed");
+  // Test enabled art and load failure using a small local fixture, not the production artwork.
+  const artContext=await browser.newContext({viewport:{width:390,height:780},serviceWorkers:"block",reducedMotion:"reduce"});
+  const artPage=await artContext.newPage();
+  await artPage.route("**/*",route=>{
+   const url=new URL(route.request().url());
+   if(url.pathname==="/assets/characters/manifest.json")return route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({version:1,enabled:true,forms:[{id:"jugyo",file:"jugyo.webp",width:384,height:384},{id:"seito",file:"seito.webp",width:384,height:384}]})});
+   if(url.pathname==="/assets/characters/jugyo.webp")return route.fulfill({status:200,contentType:"image/png",body:fs.readFileSync(path.join(root,"icons/icon-192.png"))});
+   if(url.pathname==="/assets/characters/seito.webp")return route.fulfill({status:404,body:"not found"});
+   return route.request().url().startsWith(base)?route.continue():route.abort();
+  });
+  await artPage.goto(base);
+  await artPage.locator('[data-act="start"]').click();
+  await artPage.locator('.action-card[data-tab="growth"]').click();
+  await artPage.locator('[data-character-art="jugyo"].has-character-art .character-portrait').waitFor();
+  await artPage.locator('[data-character-art="seito"][data-art-failed="true"] svg').waitFor();
+  assert.equal(await artPage.locator('[data-character-art="seito"].has-character-art').count(),0);
+  await artContext.close();
+  console.log("Character art loading and fallback passed");
+  // Synthetic history only: check that older records are reachable and search stays local.
+  const searchContext=await browser.newContext({viewport:{width:390,height:780},serviceWorkers:"block"});
+  const searchPage=await searchContext.newPage();
+  await searchPage.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
+  await searchPage.goto(base);await searchPage.locator('[data-act="start"]').click();
+  await searchPage.evaluate(()=>{
+   const s=JSON.parse(localStorage.getItem("sensei_egg_v1"));s.history={};s.tab="records";
+   for(let i=0;i<45;i++){const date=new Date(Date.UTC(2025,3,1+i)).toISOString().slice(0,10);s.history[date]={xp:10,doneCount:1,total:1,missions:[{id:"j1",done:true}],kpt:{k:i===0?"Older anonymous finding":"Sample",p:"",t:""},rating:0,intention:""};}
+   localStorage.setItem("sensei_egg_v1",JSON.stringify(s));
+  });
+  await searchPage.reload();assert.equal(await searchPage.locator(".record-entry").count(),20);
+  await searchPage.locator("[data-record-more]").click();assert.equal(await searchPage.locator(".record-entry").count(),40);
+  await searchPage.locator("[data-record-more]").click();assert.equal(await searchPage.locator(".record-entry").count(),45);
+  await searchPage.locator("#record-search").fill("older anonymous");await searchPage.locator("[data-record-search]").click();
+  assert.equal(await searchPage.locator(".record-entry").count(),1);
+  assert.equal(await searchPage.locator(".record-entry").getAttribute("data-record-date"),"2025-04-01");
+  await searchPage.locator("[data-record-reset]").click();
+  assert.equal(await searchPage.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem("sensei_egg_v1")).history).length),45);
+  await searchContext.close();console.log("Full-history search, pagination and unchanged records passed");
   fs.writeFileSync(path.join(out,"layout-results.json"),JSON.stringify(checks,null,2));
   console.log(JSON.stringify(checks));
  }finally{await browser.close();server.close();}
