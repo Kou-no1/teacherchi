@@ -194,3 +194,23 @@ test("meeting records have bounded capacity and invalid month keys are rejected"
  assert.equal(run("(()=>{const x=defaultMeetingTraining();for(let y=2000;y<2012;y++)for(const m of ANNUAL_MONTHS){if(!ensureTrainingMeeting(x,meetingKey(y,m),defaultAnnualMonth()))return false;}const before=JSON.stringify(x);return !ensureTrainingMeeting(x,'2012-04',defaultAnnualMonth())&&!ensureTrainingMeeting(x,'2026-13',defaultAnnualMonth())&&JSON.stringify(x)===before})()"),true);
  assert.throws(()=>run("normalizeMeetingTraining({version:1,selected:'',entries:{'2026-13':defaultTrainingMeeting()}})"));
 });
+
+test("research lessons support multiple entries per month and copy annual content only at creation",()=>{
+ assert.equal(run("(()=>{const s=defaultState(),x=s.researchTraining,p=defaultAnnualPlan(2026),row=p.months['04'];row.theme='Theme';row.objective='Goal';if(!addResearchLesson(x,2026,'04',row))return false;const first=researchCurrent(x);first.observation.facts='Keep';row.theme='Changed';if(!addResearchLesson(x,2026,'04',row))return false;return first.title==='Theme'&&first.observation.facts==='Keep'&&researchCurrent(x).title==='Changed'&&researchMonthLessons(x).length===2&&first.id!==researchCurrent(x).id})()"),true);
+});
+test("research observation definition and blank print sheet exclude private notes",()=>{
+ assert.equal(run("(()=>{const x=defaultResearchTraining();addResearchLesson(x,2026,'04');const e=researchCurrent(x);e.observation.facts='SECRET_OBSERVATION';e.discussion.decision='PRIVATE_DISCUSSION';e.held=true;const raw=JSON.stringify(researchPublicDefinition(e)),html=renderResearchObservationSheet(e);return !/SECRET|PRIVATE|held|discussion|observation/.test(raw)&&!/SECRET|PRIVATE/.test(html)&&html.includes('研究授業 参観シート')&&renderResearchDiscussionSheet(e).includes('PRIVATE_DISCUSSION')})()"),true);
+});
+test("year-end counts use fiscal month boundaries and distinguish registered from held records",()=>{
+ assert.equal(run("(()=>{const s=defaultState(),x=s.researchTraining,p=defaultAnnualPlan(2026);p.months['04'].theme='Public';annualSetPlan(s.annualTraining,p);ensureTrainingMeeting(s.meetingTraining,'2026-04',p.months['04']);s.meetingTraining.entries['2026-04'].held=true;addResearchLesson(x,2026,'04');researchCurrent(x).held=true;researchCurrent(x).observation.facts='Recorded';addResearchLesson(x,2026,'03');researchCurrent(x).discussion.issue='Recorded';addResearchLesson(x,2027,'04');const a=researchAnnualSummary(s,2026);return a.months.length===12&&a.totals.planned===1&&a.totals.meetingHeld===1&&a.totals.lessons===2&&a.totals.held===1&&a.totals.observations===1&&a.totals.discussions===1&&a.months[11].lessons===1})()"),true);
+});
+test("research backup migration preserves notes and selection while rejecting duplicate IDs",()=>{
+ assert.equal(run("(()=>{const s=defaultState();delete s.researchTraining;const old=normalizeState(s);if(old.researchTraining.lessons.length!==0)return false;const x=old.researchTraining;addResearchLesson(x,2026,'03');researchCurrent(x).discussion.next='Keep';researchSaveYearNote(x,2026,{findings:'Result',challenges:'Issue',next:'Plan'});old.tab='research-summary';old.player.totalXp=123;const n=normalizeState(old);return n.tab==='research-summary'&&n.player.totalXp===123&&researchCurrent(n.researchTraining).discussion.next==='Keep'&&n.researchTraining.yearNotes[2026].findings==='Result'&&n.researchTraining.selected==='r1'})()"),true);
+ assert.throws(()=>run("(()=>{const x=defaultResearchTraining();addResearchLesson(x,2026,'04');x.lessons.push(x.lessons[0]);return normalizeResearchTraining(x)})()"));
+});
+test("research records and annual notes respect capacity without overwriting existing entries",()=>{
+ assert.equal(run("(()=>{const x=defaultResearchTraining();for(let i=0;i<144;i++)if(!addResearchLesson(x,2026,'04'))return false;for(let y=2020;y<2032;y++)if(!researchSaveYearNote(x,y,{findings:'Keep'}))return false;const before=JSON.stringify(x);return !addResearchLesson(x,2026,'04')&&!researchSaveYearNote(x,2032,{findings:'Extra'})&&JSON.stringify(x)===before})()"),true);
+});
+test("year-end print markup does not copy any private text from observations or discussion",()=>{
+ assert.equal(run("(()=>{const s=defaultState();addResearchLesson(s.researchTraining,2026,'04');researchCurrent(s.researchTraining).observation.facts='SECRET';researchCurrent(s.researchTraining).discussion.decision='PRIVATE';researchSaveYearNote(s.researchTraining,2026,{findings:'YEAR_NOTE'});const html=renderResearchSummaryPrint(researchAnnualSummary(s,2026));return !/SECRET|PRIVATE|YEAR_NOTE/.test(html)&&html.includes('research-year-print-notes')})()"),true);
+});
