@@ -155,3 +155,22 @@ test("a full training library remains browsable and exportable without additiona
 test("library tab and existing custom courses survive normalization",()=>{
  assert.equal(run("(()=>{const s=defaultState();addCustomCourse(s.customTraining,'Saved','');s.tab='training-library';const before=JSON.stringify(s.customTraining),n=normalizeState(s);return n.tab==='training-library'&&JSON.stringify(n.customTraining)===before})()"),true);
 });
+
+test("annual plan uses a fiscal year from April through next March and migrates old saves",()=>{
+ assert.equal(run("(()=>{const s=defaultState();delete s.annualTraining;const n=normalizeState(s),p=annualCurrentPlan(n.annualTraining,'2026-12-09');return p.year===2026&&Object.keys(p.months).sort().join(',')==='01,02,03,04,05,06,07,08,09,10,11,12'&&ANNUAL_MONTHS.join(',')==='04,05,06,07,08,09,10,11,12,01,02,03'&&annualMonthLabel(2026,'01')==='2027年1月'&&annualCurrentYear(n.annualTraining,'2027-01-03')===2026})()"),true);
+});
+test("annual draft fills only empty months and never changes existing plan fields",()=>{
+ assert.equal(run("(()=>{const p=defaultAnnualPlan(2026);p.title='研修計画';p.goal='keep';p.months['04'].activity='existing';p.months['05'].course='lesson-study';const a=JSON.stringify(p.months['04']),b=JSON.stringify(p.months['05']);return annualFillDraft(p)===10&&JSON.stringify(p.months['04'])===a&&JSON.stringify(p.months['05'])===b&&p.title==='研修計画'&&p.goal==='keep'&&annualSummary(p).planned===12&&annualFillDraft(p)===0})()"),true);
+});
+test("annual plan exports definition only and imports into a separate year without replacing saved plans",()=>{
+ assert.equal(run("(()=>{const s=defaultState(),a=s.annualTraining,p=defaultAnnualPlan(2026);p.months['04'].theme='Public topic';s.player.teacher='SECRET';s.history['2026-12-01']={xp:5,missions:[],kpt:{k:'PRIVATE'}};annualSetPlan(a,p);const before=JSON.stringify(a),file=annualPlanFile(p),raw=JSON.stringify(file);if(raw.includes('SECRET')||raw.includes('PRIVATE')||raw.includes('history')||annualImportPlan(a,file)||JSON.stringify(a)!==before)return false;const q=defaultAnnualPlan(2027);q.goal='New plan';return annualImportPlan(a,annualPlanFile(q))&&a.plans['2027'].goal==='New plan'&&a.plans['2026'].months['04'].theme==='Public topic'&&s.player.teacher==='SECRET'})()"),true);
+});
+test("annual plan validation rejects invalid keys, year, references, and private records",()=>{
+ assert.throws(()=>run("validateAnnualPlanFile(defaultState())"));
+ assert.throws(()=>run("(()=>{const f=annualPlanFile(defaultAnnualPlan(2026));f.plan.months['04'].note='private';return validateAnnualPlanFile(f)})()"));
+ assert.throws(()=>run("(()=>{const f=annualPlanFile(defaultAnnualPlan(2026));f.plan.months['04'].course='__proto__';return validateAnnualPlanFile(f)})()"));
+ assert.throws(()=>run("(()=>{const f=annualPlanFile(defaultAnnualPlan(2026));f.plan.year=2101;return validateAnnualPlanFile(f)})()"));
+});
+test("annual plan year capacity and roundtrip preserve all previous personal data",()=>{
+ assert.equal(run("(()=>{const s=defaultState();s.tab='annual-training';s.player.totalXp=123;for(let i=0;i<12;i++){const p=defaultAnnualPlan(2020+i);p.goal='Plan '+i;if(!annualSetPlan(s.annualTraining,p))return false;}const before=JSON.stringify(s.annualTraining);if(annualSetPlan(s.annualTraining,defaultAnnualPlan(2032))||JSON.stringify(s.annualTraining)!==before)return false;const n=normalizeState(s);return n.tab==='annual-training'&&JSON.stringify(n.annualTraining)===before&&n.player.totalXp===123})()"),true);
+});
