@@ -121,8 +121,8 @@ test("custom course and theme limits preserve prior entries",()=>{
  assert.equal(run("(()=>{const p=defaultCustomTraining();for(let i=0;i<8;i++)addCustomCourse(p,'course '+i,'');const c=customCurrent(p);for(let i=0;i<30;i++)addCustomTheme(c,'team','theme '+i,'action','');return !addCustomCourse(p,'extra','')&&!addCustomTheme(c,'team','extra','action','')&&p.courses.length===8&&c.themes.length===30})()"),true);
 });
 
-test("three presets are valid, each with six practice themes",()=>{
- assert.equal(run("TRAINING_TEMPLATE_PRESETS.length===3&&TRAINING_TEMPLATE_PRESETS.every(p=>validateTrainingTemplate(p.template).themes.length===6)"),true);
+test("twelve presets are valid, each with six practice themes",()=>{
+ assert.equal(run("TRAINING_TEMPLATE_PRESETS.length===12&&TRAINING_TEMPLATE_PRESETS.every(p=>validateTrainingTemplate(p.template).themes.length===6)"),true);
 });
 test("course distribution excludes all personal record fields and creates a new blank copy",()=>{
  assert.equal(run("(()=>{const x=defaultCustomTraining();addCustomCourse(x,'Study','Goal');const c=customCurrent(x);addCustomTheme(c,'jugyo','Topic','Action','Question');const m=customTheme(c);m.note='SECRET';m.next='PRIVATE';setCustomCompletion(c,m.id,true,'2026-12-09');const before=JSON.stringify(c),v=courseTemplate(c),raw=JSON.stringify(v);if(raw.includes('SECRET')||raw.includes('PRIVATE')||raw.includes('completedOn')||raw.includes('definitionLocked')||Object.keys(v.themes[0]).length!==4)return false;if(!importTrainingTemplate(x,v))return false;const copy=customCurrent(x);return x.courses.length===2&&copy.id!==c.id&&copy.themes[0].note===''&&!copy.themes[0].done&&copy.themes[0].completedOn===''&&before===JSON.stringify(c)})()"),true);
@@ -138,4 +138,20 @@ test("import is atomic at the course limit and rejects malformed definitions",()
 });
 test("theme edits are permitted only before a theme has been used and preserve stable IDs",()=>{
  assert.equal(run("(()=>{const x=defaultCustomTraining();addCustomCourse(x,'Course','');const c=customCurrent(x);addCustomTheme(c,'jugyo','Old','Action','');const m=customTheme(c);if(!editCustomTheme(c,m.id,'seito','New','New action','Why?')||m.id!=='t1'||m.title!=='New')return false;setCustomCompletion(c,m.id,true,'2026-12-09');setCustomCompletion(c,m.id,false);if(editCustomTheme(c,m.id,'jugyo','Again','Action',''))return false;const a=normalizeCustomTraining(x);return a.courses[0].themes[0].definitionLocked===true&&!themeCanEdit(a.courses[0],a.courses[0].themes[0])})()"),true);
+});
+
+test("library catalog has 12 courses and 72 complete, shareable themes with valid metadata",()=>{
+ assert.equal(run("TRAINING_TEMPLATE_PRESETS.length===12&&new Set(TRAINING_TEMPLATE_PRESETS.map(p=>p.id)).size===12&&TRAINING_TEMPLATE_PRESETS.reduce((n,p)=>n+p.template.themes.length,0)===72&&TRAINING_TEMPLATE_PRESETS.every(p=>Object.hasOwn(TRAINING_LIBRARY_GROUPS,p.group)&&p.roles.length>0&&p.roles.every(r=>Object.hasOwn(ROLES,r))&&p.template.themes.every(m=>m.reflection.trim()))"),true);
+});
+test("library keyword, group and role filters compose without changing the catalog",()=>{
+ assert.equal(run("(()=>{const before=JSON.stringify(TRAINING_TEMPLATE_PRESETS),x=libraryEntries({query:'ＩＣＴ'}),y=libraryEntries({group:'lesson',role:'specialist',query:'理科'});return x.some(p=>p.id==='digital-citizenship')&&y.length===1&&y[0].id==='science-safety'&&libraryEntries({group:'support',query:'理科'}).length===0&&libraryEntries({query:'__no_match__'}).length===0&&JSON.stringify(TRAINING_TEMPLATE_PRESETS)===before})()"),true);
+});
+test("role recommendation sorts relevant courses first without excluding the rest",()=>{
+ assert.equal(run("(()=>{const p=libraryEntries({preferredRole:'support'});let unrelated=false;for(const x of p){if(!x.roles.includes('support'))unrelated=true;else if(unrelated)return false;}return p.length===12&&libraryEntries({preferredRole:'general'})[0].id==='class-safety'})()"),true);
+});
+test("a full training library remains browsable and exportable without additional course capacity",()=>{
+ assert.equal(run("(()=>{state=defaultState();for(let i=0;i<8;i++)addCustomCourse(state.customTraining,'Course '+i,'');const html=renderTrainingLibrary();return html.includes('8コース登録済み')&&html.includes('data-library-preset')&&libraryEntries().length===12&&courseTemplate({title:'test',goal:'',themes:TRAINING_TEMPLATE_PRESETS[0].template.themes}).themes.length===6})()"),true);
+});
+test("library tab and existing custom courses survive normalization",()=>{
+ assert.equal(run("(()=>{const s=defaultState();addCustomCourse(s.customTraining,'Saved','');s.tab='training-library';const before=JSON.stringify(s.customTraining),n=normalizeState(s);return n.tab==='training-library'&&JSON.stringify(n.customTraining)===before})()"),true);
 });
