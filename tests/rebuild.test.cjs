@@ -255,3 +255,7 @@ test("modal paths use one shared keyboard and background-inert implementation",(
  assert.ok(html.includes('sheet.setAttribute("aria-modal","true")'));
  assert.ok(html.includes('activateModal(focusFilter?')&&html.includes('const close=document.getElementById("pclose");close.onclick=closeModal;activateModal()'));
 });
+
+test("modal tab traversal handles collapsed details and native summary elements",()=>{
+ assert.ok(html.includes('ancestor.tagName==="DETAILS"&&!ancestor.open')&&html.includes('el.tagName==="SUMMARY"')&&html.includes('items[nextIndex].focus()'));
+});

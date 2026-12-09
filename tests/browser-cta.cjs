@@ -590,7 +590,13 @@ const server=http.createServer((req,res)=>{
   assert.equal(await first.locator('#app').evaluate(el=>el.inert),true);
   assert.equal(await first.evaluate(()=>document.activeElement.id),"pclose");
   await first.keyboard.press("Shift+Tab");
+  assert.equal(await first.evaluate(()=>document.activeElement.matches(".danger-zone > summary")),true,"closed details summary must be the last focusable control");
   assert.equal(await first.evaluate(()=>!!document.activeElement.closest('[role="dialog"]')),true);
+  await first.keyboard.press("Tab");
+  assert.equal(await first.evaluate(()=>document.activeElement.id),"pclose");
+  await first.keyboard.press("Shift+Tab");await first.keyboard.press("Enter");
+  await first.keyboard.press("Tab");
+  assert.equal(await first.evaluate(()=>document.activeElement.id),"set_reset");
   await first.keyboard.press("Tab");
   assert.equal(await first.evaluate(()=>document.activeElement.id),"pclose");
   await first.keyboard.press("Escape");
