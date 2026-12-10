@@ -1,9 +1,9 @@
-# v2.7.1 先生向けガイドと素材登録手順
+# v2.18.1 先生向けガイドと素材登録手順
 
 ## 画像登録
-公開先の本番mainではなく、PR #7のブランチ rebuild/teacherchi-v2.7-art を開く。
-配布された teacherchi-v2.7-character-assets.zip を端末で解凍する。
-ZIP内の assets/characters/ にある6枚のWebPとmanifest.jsonの計7ファイルを、ブランチの同名フォルダにアップロードし、既存manifest.jsonを置き換える。
+公開先の本番mainではなく、PR #8のブランチ rebuild/teacherchi-v2.8.1-art を開く。このブランチはv2.18を取り込んだ画像登録専用ブランチです。
+配布された teacherchi-character-upload-seven-files.zip を端末で解凍する。
+最上位の6枚のWebPとmanifest.jsonの計7ファイルを、ブランチの assets/characters/ フォルダにアップロードし、既存manifest.jsonを置き換える。
 ZIP自体や元の高解像度PNG、販売用PDFはリポジトリへ入れない。
 画像が有効になったかは node tests/check-character-assets.cjs --require-art とブラウザ・オフライン試験で確認する。ハッシュ・サイズ・IDを検査し、実画像の目視確認後に公開する。失敗した場合はmanifestを無効化して従来のドット絵を維持できる。
 

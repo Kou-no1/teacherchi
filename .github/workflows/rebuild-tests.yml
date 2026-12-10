@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/rebuild.test.cjs
-      - run: node tests/check-character-assets.cjs
+      - run: node tests/check-character-assets.cjs --require-art
   browser-cta:
     runs-on: ubuntu-24.04
     steps:

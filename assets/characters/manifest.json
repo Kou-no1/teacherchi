@@ -1,6 +1,56 @@
 {
   "version": 1,
-  "enabled": false,
-  "forms": [],
-  "note": "Generated asset upload pending. Keep fallback sprites active until the reviewed WebP files and manifest are installed."
+  "enabled": true,
+  "forms": [
+    {
+      "id": "jugyo",
+      "file": "jugyo.webp",
+      "width": 384,
+      "height": 384,
+      "bytes": 50768,
+      "sha256": "30d2cf72758ae4958fd869584ba31905388ac38b17365df5099da8304c72cd1c"
+    },
+    {
+      "id": "seito",
+      "file": "seito.webp",
+      "width": 384,
+      "height": 384,
+      "bytes": 49608,
+      "sha256": "fb5b0f3701266b812ba215bf952096df4de917483e710280efc191e2e8db024d"
+    },
+    {
+      "id": "gakkyu",
+      "file": "gakkyu.webp",
+      "width": 384,
+      "height": 384,
+      "bytes": 50808,
+      "sha256": "cde2e0ef14fd1e72efa67ab941394fb0009903ab15995e9e7178a5649c3eb917"
+    },
+    {
+      "id": "ningen",
+      "file": "ningen.webp",
+      "width": 384,
+      "height": 384,
+      "bytes": 49372,
+      "sha256": "ea06c31847c5d0b1f4ee4b425a9f47cea26bff00c691feae34c05454843a4c74"
+    },
+    {
+      "id": "team",
+      "file": "team.webp",
+      "width": 384,
+      "height": 384,
+      "bytes": 50740,
+      "sha256": "eada6aeccb1867ff3bde7246ea817ea53d0099ccd6aaf99d5ede8d0203690316"
+    },
+    {
+      "id": "anzen",
+      "file": "anzen.webp",
+      "width": 384,
+      "height": 384,
+      "bytes": 50674,
+      "sha256": "46b92578fd5518d0d7e79cc3137ddf475c572027d78ceaf932610c7bc504647a"
+    }
+  ],
+  "source": "GPT Images / 2026-12-09",
+  "review": "image sheet checked; app visual QA pending"
 }
